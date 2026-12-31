@@ -1,0 +1,2035 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230f766e'/%3E%3Cpath d='M42 22h16v20h20v16H58v20H42V58H22V42h20z' fill='white'/%3E%3C/svg%3E">
+<title>Conduites aux urgences</title>
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f7f8; --surface:#ffffff; --surface2:#eef3f4;
+    --text:#0f1c24; --dim:#54687a; --border:#d9e3e8;
+    --accent:#0f766e; --accent-strong:#0b5e57; --on-accent:#ffffff;
+    --red-bg:#fef2f2; --red-text:#b91c1c; --red-border:#fecaca; --red-dot:#dc2626;
+    --amber-bg:#fffbeb; --amber-text:#92400e; --amber-border:#fde68a; --amber-dot:#f59e0b;
+    --green-bg:#ecfdf5; --green-text:#047857; --green-border:#a7f3d0; --green-dot:#059669;
+    --warn-bg:#fffbeb; --warn-text:#78350f; --warn-border:#fde68a;
+    --done-bg:#ecfdf5; --done-border:#6ee7b7;
+    --shadow:0 1px 2px rgba(15,28,36,.06),0 4px 14px rgba(15,28,36,.05);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1114; --surface:#131e24; --surface2:#0f181d;
+      --text:#edf4f6; --dim:#9db2bf; --border:#26363f;
+      --accent:#2dd4bf; --accent-strong:#5eead4; --on-accent:#03211c;
+      --red-bg:#2a1215; --red-text:#fca5a5; --red-border:#5b2126; --red-dot:#f87171;
+      --amber-bg:#2a2110; --amber-text:#fcd34d; --amber-border:#57451a; --amber-dot:#fbbf24;
+      --green-bg:#0c241c; --green-text:#6ee7b7; --green-border:#1d4a3a; --green-dot:#34d399;
+      --warn-bg:#2a2110; --warn-text:#fde68a; --warn-border:#57451a;
+      --done-bg:#0c241c; --done-border:#1d4a3a;
+      --shadow:none;
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-variant-numeric:tabular-nums; line-height:1.5;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  button,input:not([type="checkbox"]),textarea{min-height:2.75rem}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+  .wrap-narrow{max-width:840px;margin:0 auto;padding:0 16px}
+
+  header.top{
+    position:sticky;top:0;z-index:30;
+    background:color-mix(in srgb,var(--bg) 94%,transparent);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+    padding-top:env(safe-area-inset-top,0px);
+  }
+  .top-inner{padding-top:12px;padding-bottom:12px}
+  .search-row{display:flex;gap:8px;align-items:stretch}
+  .search-box{position:relative;flex:1;min-width:0}
+  .search-box svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--dim);pointer-events:none}
+  .search-box input{
+    width:100%;height:52px;padding:0 40px 0 42px;border-radius:16px;
+    border:1px solid var(--border);background:var(--surface);
+    font-size:16px;box-shadow:var(--shadow);outline:none;
+  }
+  .search-box input:focus{border-color:var(--accent)}
+  input[type="search"]::-webkit-search-cancel-button{display:none}
+  .clear-btn{
+    position:absolute;right:4px;top:50%;transform:translateY(-50%);
+    width:40px;height:40px;min-height:40px;border:0;border-radius:12px;
+    background:transparent;color:var(--dim);font-size:20px;line-height:1;display:none;
+  }
+  .search-box.has-value .clear-btn{display:block}
+  .icon-btn{
+    width:52px;height:52px;flex:0 0 52px;display:flex;align-items:center;justify-content:center;
+    border-radius:16px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);
+  }
+  .icon-btn svg{width:22px;height:22px}
+  .icon-btn[aria-pressed="true"].calc{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+  .icon-btn[aria-pressed="true"].fav{background:#f59e0b;border-color:#f59e0b;color:#fff}
+  .pop-row{display:flex;gap:8px;margin-top:10px}
+  .pop-btn{
+    flex:1 1 auto;min-width:0;padding:8px 4px;border-radius:999px;border:1px solid var(--border);
+    background:var(--surface);font-weight:700;font-size:12.5px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .pop-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+  main{padding-bottom:40px}
+  h2.section-title{font-size:19px;margin:28px 0 12px;display:flex;align-items:center;gap:8px}
+  h2.section-title svg{width:22px;height:22px;color:var(--red-dot);flex:0 0 auto}
+  .muted{color:var(--dim)}
+  .small{font-size:13px}
+
+  .triage{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+  .triage button{
+    text-align:left;border-radius:var(--radius);border:1px solid;padding:12px;min-height:44px;
+  }
+  .triage .code{font-size:20px;font-weight:800;display:flex;align-items:center;gap:7px}
+  .triage .label{display:block;font-size:12.5px;font-weight:700;line-height:1.3;margin-top:2px}
+  .triage .delai{display:block;font-size:12.5px;margin-top:5px;font-weight:600}
+  .dot{width:10px;height:10px;border-radius:50%;flex:0 0 auto;display:inline-block}
+  .g-vital{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+  .g-vital .dot{background:var(--red-dot)}
+  .g-grave{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border)}
+  .g-grave .dot{background:var(--amber-dot)}
+  .g-courant{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+  .g-courant .dot{background:var(--green-dot)}
+
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow)}
+  .abcde{margin-top:20px}
+  .abcde h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:0 0 12px}
+  .abcde-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+  .abcde-grid div{background:var(--surface2);border-radius:12px;padding:10px 3px;min-width:0}
+  .abcde-grid b{display:block;font-size:22px;color:var(--accent-strong)}
+  .abcde-grid span{display:block;font-size:11px;overflow-wrap:break-word;color:var(--dim);line-height:1.35;margin-top:2px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1px solid var(--border);background:var(--surface);border-radius:999px;
+    padding:8px 14px;font-weight:700;font-size:14px;min-height:40px;
+  }
+  .chip[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
+  .chip .count{font-weight:600;opacity:.65;font-size:12.5px}
+
+  .grid{display:grid;gap:10px;margin-top:14px}
+  @media (min-width:680px){.grid{grid-template-columns:1fr 1fr}}
+  .card{
+    position:relative;background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;
+  }
+  .card-main{display:block;width:100%;text-align:left;background:none;border:0;padding:16px 48px 16px 16px;min-height:44px}
+  .card-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;border:1px solid;border-radius:999px;
+    padding:2px 10px;font-size:12.5px;font-weight:800;
+  }
+  .badge .dot{width:8px;height:8px}
+  .spec{font-size:12.5px;font-weight:700;color:var(--dim)}
+  .card h3{margin:9px 0 0;font-size:16.5px;line-height:1.35}
+  .card .reflexe{margin:6px 0 0;font-size:14px;color:var(--dim);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .open{margin-top:10px;font-size:14px;font-weight:800;color:var(--accent-strong)}
+  .star-btn{
+    position:absolute;top:8px;right:8px;width:40px;height:40px;min-height:40px;
+    border:0;border-radius:12px;background:transparent;color:var(--dim);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .star-btn svg{width:21px;height:21px}
+  .star-btn[aria-pressed="true"]{color:#f59e0b}
+  .star-btn[aria-pressed="true"] svg{fill:#f59e0b}
+
+  .empty{margin-top:16px;text-align:center;padding:28px 16px}
+  .reset-link{background:none;border:0;color:var(--accent-strong);font-weight:800;padding:8px;min-height:40px}
+  .head-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .head-row h2{margin-bottom:0}
+
+  .calc-panel{margin-top:16px}
+  .calc-grid{display:grid;gap:20px;margin-top:12px}
+  @media (min-width:680px){.calc-grid{grid-template-columns:1fr 1fr}}
+  .calc-panel h2{margin:0;font-size:17px;display:flex;gap:8px;align-items:center}
+  .calc-panel h2 svg{width:21px;height:21px;color:var(--accent-strong)}
+  label.f-label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+  .num-input{
+    width:100%;height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--border);
+    background:var(--surface2);font-size:16px;outline:none;
+  }
+  .num-input:focus{border-color:var(--accent)}
+  .dose-list{list-style:none;margin:10px 0 0;padding:0}
+  .dose-list li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px solid var(--border);font-size:14px}
+  .dose-list li span:first-child{color:var(--dim)}
+  .dose-list li b{text-align:right}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .shock-result{margin-top:12px;border:1px solid;border-radius:12px;padding:12px;font-weight:700;font-size:14.5px}
+
+  .warn{
+    margin-top:32px;border:1px solid var(--warn-border);background:var(--warn-bg);color:var(--warn-text);
+    border-radius:var(--radius);padding:16px;font-size:14.5px;display:flex;gap:10px;
+  }
+  .warn svg{width:22px;height:22px;flex:0 0 auto;margin-top:1px}
+  .offline-bar{
+    margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+    border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);padding:14px 16px;
+  }
+  .btn{
+    border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);
+    border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px;
+  }
+  .btn.secondary{background:var(--surface);color:var(--accent-strong)}
+  .btn:disabled{opacity:.45;cursor:default}
+
+  /* Détail fiche */
+  .detail-head{display:flex;align-items:center;gap:10px}
+  .back-btn{
+    width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:1px solid var(--border);
+    background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);
+  }
+  .back-btn svg{width:22px;height:22px}
+  .detail-head .titles{min-width:0;flex:1}
+  .detail-head .kicker{font-size:13px;font-weight:700;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .detail-head h1{font-size:19px;line-height:1.25;margin:1px 0 0}
+  .fav-btn{
+    width:48px;height:48px;flex:0 0 48px;border-radius:50%;border:1px solid var(--border);
+    background:var(--surface);display:flex;align-items:center;justify-content:center;color:var(--dim);box-shadow:var(--shadow);
+  }
+  .fav-btn svg{width:23px;height:23px}
+  .fav-btn[aria-pressed="true"]{background:#f59e0b;border-color:#f59e0b;color:#fff}
+  .fav-btn[aria-pressed="true"] svg{fill:#fff}
+  .reflexe-box{margin-top:16px;border:1px solid;border-radius:var(--radius);padding:16px}
+  .reflexe-box .triage-line{font-weight:800;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .reflexe-box .reflexe-text{margin:8px 0 0;font-size:17px;font-weight:700;line-height:1.45}
+  .fiche-section{margin-top:14px}
+  .fiche-section>h2{margin:0 0 12px;font-size:16.5px}
+  ul.bullets{list-style:none;margin:0;padding:0}
+  ul.bullets li{display:flex;gap:10px;padding:4px 0}
+  ul.bullets li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:0 0 auto;margin-top:9px}
+  .diff-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .diff-chips span{border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:7px 13px;font-size:14px}
+  ol.cat{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  ol.cat label{
+    display:flex;gap:12px;align-items:flex-start;border:1px solid var(--border);
+    background:var(--surface2);border-radius:12px;padding:13px;cursor:pointer;min-height:44px;
+  }
+  ol.cat label.done{background:var(--done-bg);border-color:var(--done-border)}
+  ol.cat label.done .step-text{color:var(--dim);text-decoration:line-through}
+  ol.cat input[type="checkbox"]{width:22px;height:22px;flex:0 0 auto;margin-top:2px;accent-color:var(--accent)}
+  .cat-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .progress{font-weight:800;font-size:14px;color:var(--accent-strong)}
+  .med{border:1px solid var(--border);background:var(--surface2);border-radius:14px;padding:14px;margin-top:10px}
+  .med:first-of-type{margin-top:0}
+  .med h3{margin:0;font-size:16px;display:flex;gap:8px;align-items:flex-start}
+  .med h3 svg{width:20px;height:20px;color:var(--accent-strong);flex:0 0 auto;margin-top:2px}
+  .med .dz{display:block;font-size:14px;font-weight:800;color:var(--accent-strong);margin-top:1px}
+  .med dl{display:grid;gap:10px;margin:12px 0 0}
+  @media (min-width:620px){.med dl{grid-template-columns:1fr 1fr}}
+  .med dt{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--dim)}
+  .med dd{margin:2px 0 0;font-size:15px}
+  .med dd.dose{font-weight:800}
+  ul.pieges{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  ul.pieges li{display:flex;gap:10px}
+  ul.pieges svg{width:20px;height:20px;color:var(--amber-dot);flex:0 0 auto;margin-top:2px}
+  textarea.note{
+    width:100%;border:1px solid var(--border);background:var(--surface2);border-radius:12px;
+    padding:12px;font-size:16px;outline:none;resize:vertical;
+  }
+  textarea.note:focus{border-color:var(--accent)}
+  .note-tools{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+  .saved{color:var(--green-text);font-weight:800;font-size:14px}
+  .sources{margin-top:22px;font-size:13px;color:var(--dim)}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  @media (max-width:480px){.abcde-grid span{font-size:10px}.abcde-grid{gap:5px}}
+  @media print{
+    header.top,.offline-bar,.cat-tools,.note-tools,.star-btn,.fav-btn,.back-btn{display:none !important}
+    body{background:#fff}
+    .panel,.card{box-shadow:none;break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript><p style="padding:20px;font-family:system-ui,sans-serif">Cette page a besoin de JavaScript pour afficher les fiches de conduites aux urgences.</p></noscript>
+<script>
+"use strict";
+var PART1 = [
+  {
+    id: "sca",
+    titre: "Douleur thoracique — syndrome coronarien aigu",
+    specialite: "Cardiologie",
+    gravite: "vital",
+    reflexe: "ECG 12 dérivations en < 10 min, aspirine 250–300 mg dès suspicion, alerter cardiologie / transfert si ST+.",
+    motsCles: "douleur thoracique infarctus STEMI NSTEMI angor troponine aspirine thrombolyse",
+    signesGravite: ["Douleur rétrosternale constrictive > 20 min, irradiation bras/mâchoire, sueurs, nausées", "Hypotension, signes de choc, OAP, trouble du rythme, arrêt cardiaque", "ECG : sus-décalage ST ≥ 1 mm (≥ 2 mm en V2-V3) dans 2 dérivations contiguës"],
+    examen: ["ABCDE, constantes, SpO2, scope, 2 VVP", "Caractériser la douleur : début (heure exacte !), siège, irradiation, facteurs déclenchants, trinitrine déjà prise", "Auscultation cardiaque et pulmonaire, pouls périphériques, TA aux 2 bras si doute dissection", "Antécédents coronariens, FRCV, traitements, allergies, risque hémorragique"],
+    bilan: ["ECG 12 dérivations immédiat, répété si douleur persistante ou ECG initial normal", "Troponine (ne retarde jamais la reperfusion si ST+)", "NFS, ionogramme, créatinine, glycémie, bilan de coagulation", "Radio thorax si doute diagnostic différentiel, sans retarder la reperfusion"],
+    differentiels: ["Dissection aortique (douleur migratrice, asymétrie tensionnelle)", "Embolie pulmonaire", "Pneumothorax", "Péricardite aiguë", "Douleur pariétale / reflux"],
+    cat: [
+      "Repos strict, position demi-assise, O2 seulement si SpO2 < 90 % (cible 90–94 %)",
+      "Aspirine dose de charge dès suspicion, avant confirmation biologique",
+      "ST+ : reperfusion immédiate — angioplastie primaire si accessible < 120 min, sinon thrombolyse IV < 30 min si pas de contre-indication, puis transfert",
+      "ST− / NSTEMI : anticoagulation + antiagrégation selon avis cardiologique, stratification du risque",
+      "Douleur persistante : morphine titrée IV ; trinitrine seulement si TA conservée, pas d'infarctus inférieur/V D, pas d'IPDE5 récent",
+      "Surveillance rythmique continue, défibrillateur à portée ; traiter FV/TV sans pouls selon RCP",
+    ],
+    medicaments: [
+      { dci: "Aspirine (acide acétylsalicylique)", dz: "ASPIRINE / ASPEGIC® (lysine, injectable)", dose: "250–300 mg dose de charge (150–300 mg per os selon reco ESC ; 250 mg IV si voie orale impossible)", voie: "Per os (à croquer) ou IV", rythme: "Dose unique de charge, puis 75–100 mg/j", precautions: "Allergie vraie = clopidogrel seul. Ne pas retarder pour l'ECG si forte suspicion." },
+      { dci: "Clopidogrel", dz: "PLAVIX® / génériques DZ (Clopidogrel Saidal…)", dose: "300 mg (600 mg si angioplastie primaire imminente) ; 75 mg si > 75 ans et thrombolyse", voie: "Per os", rythme: "Charge unique, puis 75 mg/j", precautions: "Ticagrélor 180 mg alternative selon plateau technique et avis cardio." },
+      { dci: "Énoxaparine", dz: "LOVENOX®", dose: "Thrombolyse : 30 mg IV bolus si < 75 ans puis 1 mg/kg SC/12 h ; NSTEMI : 1 mg/kg SC/12 h", voie: "IV puis SC", rythme: "Toutes les 12 h", precautions: "Réduire si IR sévère, sujet âgé, faible poids. HNF IV alternative en salle de cathétérisme." },
+      { dci: "Ténectéplase (thrombolyse si ST+ sans angioplastie < 120 min)", dz: "METALYSE®", dose: "Selon poids : 30 mg (<60 kg) à 50 mg (≥90 kg) ; demi-dose si ≥ 75 ans", voie: "IV bolus unique en 5–10 s", rythme: "Dose unique, début douleur < 12 h (idéal < 3 h)", precautions: "Contre-indications : hémorragie active, AVC hémorragique, chirurgie/trauma récent, HTA sévère non contrôlée. Vérifier la liste avant injection." },
+      { dci: "Trinitrine", dz: "NATISPRAY® / RISORDAN® (isosorbide)", dose: "0,3–0,4 mg sublingual, renouvelable q5 min × 3 si TA ≥ 110 mmHg", voie: "Sublinguale", rythme: "q5 min, max 3 doses", precautions: "Éviter si infarctus inférieur, hypotension, sildénafil < 24 h." },
+      { dci: "Morphine", dz: "Morphine chlorhydrate ampoules (hospitalier)", dose: "2–4 mg IV, titration 2 mg q5–10 min selon douleur", voie: "IV lente", rythme: "Titration", precautions: "Nausées, hypotension, retard d'absorption des antiagrégants oraux : réserver à douleur sévère réfractaire." },
+    ],
+    orientation: "USIC / cardiologie interventionnelle. Tout ST+ = transfert immédiat vers centre de coronarographie après thrombolyse si réalisée. NSTEMI à haut risque : hospitalisation en cardiologie.",
+    pieges: ["ECG normal n'élimine pas un SCA : répéter et doser la troponine", "Formes atypiques : diabétique, femme, sujet âgé (dyspnée, épigastralgie, malaise)", "Ne pas donner d'O2 systématique si SpO2 normale", "Noter l'heure de début de la douleur : elle conditionne la stratégie"],
+    sources: ["ESC — Syndromes coronariens aigus 2023", "SFMU — Recommandations de médecine d'urgence"],
+  },
+  {
+    id: "oap",
+    titre: "Dyspnée aiguë — œdème aigu du poumon (OAP)",
+    specialite: "Cardiologie",
+    gravite: "vital",
+    reflexe: "Assis jambes pendantes, O2 titré, furosémide IV, trinitrine si TA élevée, VNI si détresse respiratoire.",
+    motsCles: "dyspnée OAP insuffisance cardiaque orthopnée furosémide lasilix VNI",
+    signesGravite: ["Orthopnée, polypnée > 30/min, SpO2 < 90 %, tirage, cyanose", "Crépitants bilatéraux, expectoration mousseuse rosée", "Hypotension / choc cardiogénique, trouble de conscience, acidose"],
+    examen: ["ABCDE, position assise, constantes, SpO2, scope", "Auscultation : crépitants, sibilants (« asthme cardiaque »), souffle, galop", "Signes droits : turgescence jugulaire, hépatomégalie, œdèmes", "Rechercher le facteur déclenchant : SCA, poussée HTA, FA rapide, écart de régime/traitement, infection"],
+    bilan: ["ECG (ischémie, FA, HVG)", "Gaz du sang si détresse ou SpO2 basse", "BNP/NT-proBNP, troponine, NFS, ionogramme, créatinine", "Radio thorax : cardiomégalie, redistribution, épanchements", "Échocardiographie dès que possible"],
+    differentiels: ["Asthme aigu grave / BPCO", "Pneumonie", "Embolie pulmonaire", "SDRA, pneumothorax"],
+    cat: [
+      "Position assise, jambes pendantes ; O2 pour SpO2 94–98 % (88–92 % si hypercapnie chronique)",
+      "VNI (CPAP) si détresse respiratoire, hypoxémie persistante ou acidose respiratoire, TA conservée",
+      "Furosémide IV précoce ; trinitrine IV si PAS > 110 mmHg (surtout si poussée hypertensive)",
+      "Traiter la cause : SCA → reperfusion ; FA rapide → contrôle fréquence ; HTA → vasodilatateur",
+      "Éviter remplissage ; morphine non systématique (réservée anxiété/douleur, petites doses)",
+      "Réévaluer à 30–60 min : diurèse, SpO2, FR, TA, conscience",
+    ],
+    medicaments: [
+      { dci: "Furosémide", dz: "LASILIX® / Furosémide générique", dose: "40–80 mg IV (1–2× la dose orale habituelle si déjà sous diurétique)", voie: "IV lente", rythme: "Renouvelable après 1–2 h selon diurèse ; puis perfusion ou bolus q6–8 h", precautions: "Surveiller K+, créatinine, TA. Sonde urinaire si diurèse à quantifier." },
+      { dci: "Trinitrine (dérivé nitré IV)", dz: "RISORDAN® IV (isosorbide dinitrate) / Lénitral®", dose: "Début 1–2 mg/h IVSE, titration par paliers de 1 mg/h selon TA et dyspnée", voie: "IVSE", rythme: "Perfusion continue titrée", precautions: "Arrêter/réduire si PAS < 110 mmHg. Céphalées fréquentes." },
+      { dci: "Oxygène / VNI-CPAP", dz: "—", dose: "O2 titré SpO2 94–98 % ; CPAP 5–10 cmH2O si détresse", voie: "Masque", rythme: "Continu, réévaluation q15 min", precautions: "VNI contre-indiquée si vomissements, trouble de conscience majeur, choc." },
+    ],
+    orientation: "Réanimation / USIC si VNI, choc ou SCA associé ; sinon cardiologie. Sortie impossible sans stabilisation et plan de relais diurétique oral.",
+    pieges: ["Sibilants ≠ asthme : penser OAP chez le cardiaque hypertendu", "Furosémide retardé = aggravation ; ne pas attendre le BNP pour traiter si tableau typique", "Hypotension + OAP = choc cardiogénique : pas de vasodilatateur, avis réa immédiat"],
+    sources: ["ESC — Insuffisance cardiaque 2021, mise à jour 2023", "SRLF-SFMU — Dyspnée aiguë en urgence 2025"],
+  },
+  {
+    id: "fa-rapide",
+    titre: "Tachycardie — fibrillation atriale rapide / tachycardie régulière",
+    specialite: "Cardiologie",
+    gravite: "grave",
+    reflexe: "Instabilité hémodynamique = choc électrique synchronisé immédiat. Stable : ECG, chercher la cause, ralentir.",
+    motsCles: "FA fibrillation tachycardie palpitations amiodarone cordarone adénosine cardioversion",
+    signesGravite: ["Hypotension, douleur thoracique, OAP, trouble de conscience liés à la tachycardie", "FC > 150/min persistante, QRS larges", "Syncope, signes de choc"],
+    examen: ["ABCDE, TA, SpO2, scope, ECG 12 dérivations", "Régulier ou irrégulier ? QRS fins ou larges ? Ondes P ?", "Cause : fièvre, sepsis, hyperthyroïdie, hypovolémie, douleur, anémie, EP, SCA, alcool", "Antécédents FA, anticoagulant, cardiopathie, WPW connu"],
+    bilan: ["ECG, ionogramme (K+, Mg2+), NFS, TSH, troponine selon contexte", "Échocardiographie si cardiopathie ou instabilité"],
+    differentiels: ["Tachycardie sinusale (traiter la cause)", "Flutter atrial", "Tachycardie jonctionnelle (Bouveret)", "TV si QRS larges réguliers", "FA pré-excitée (WPW) : QRS larges irréguliers"],
+    cat: [
+      "Instable : cardioversion électrique synchronisée sous sédation brève, anticoagulation dès que possible",
+      "Stable, FA rapide : contrôle de fréquence (bêtabloquant ou inhibiteur calcique si pas d'IC décompensée), corriger K+/Mg2+, traiter la cause",
+      "Tachycardie régulière à QRS fins : manœuvres vagales puis adénosine IV flash",
+      "QRS larges : considérer TV jusqu'à preuve contraire, avis cardio/réa, amiodarone si stable",
+      "Anticoagulation selon CHA2DS2-VASc et durée de FA ; ne pas cardiovertir une FA > 48 h sans anticoagulation/ETO sauf instabilité",
+    ],
+    medicaments: [
+      { dci: "Métoprolol / Esmolol", dz: "LOPRESSOR® / BREVIBLOC® (esmolol)", dose: "Métoprolol 2,5–5 mg IV q5 min, max 15 mg ; esmolol 500 µg/kg IV puis 50 µg/kg/min", voie: "IV lente", rythme: "Titration q5 min", precautions: "Éviter si IC aiguë décompensée, bronchospasme, hypotension." },
+      { dci: "Diltiazem", dz: "TILDIEM®", dose: "0,25 mg/kg IV en 2 min (habituellement 15–20 mg), renouvelable 0,35 mg/kg après 15 min", voie: "IV", rythme: "1–2 bolus", precautions: "Alternative au bêtabloquant ; éviter si IC systolique décompensée ou WPW." },
+      { dci: "Amiodarone", dz: "CORDARONE®", dose: "300 mg IV en 30–60 min (charge), puis 900 mg/24 h IVSE si besoin", voie: "IV (voie centrale si prolongé)", rythme: "Charge unique puis entretien", precautions: "Hypotension si injection rapide ; allonge QT ; choix si IC ou WPW." },
+      { dci: "Adénosine", dz: "KRENOSIN®", dose: "6 mg IV flash + rinçage, puis 12 mg si échec, puis 12 mg", voie: "IV flash bras levé", rythme: "q1–2 min", precautions: "Prévenir le patient (oppression brève) ; éviter si asthme sévère ; scope + ECG pendant injection." },
+      { dci: "Digoxine", dz: "DIGOXINE®", dose: "0,5 mg IV lent, puis 0,25 mg q6 h, max 1–1,5 mg/24 h", voie: "IV lente", rythme: "q6 h", precautions: "Utile si IC + hypotension ; lente d'action ; surveiller kaliémie et fonction rénale." },
+    ],
+    orientation: "Cardiologie si instabilité, cardiopathie, FA nouvelle ou fréquence non contrôlée. Sortie possible si cause traitée, FC contrôlée, anticoagulation décidée et suivi organisé.",
+    pieges: ["FA rapide sur sepsis/hypovolémie : ralentir sans traiter la cause aggrave", "WPW + FA : ni bêtabloquant ni diltiazem ni digoxine — amiodarone ou cardioversion", "QRS larges réguliers = TV jusqu'à preuve du contraire"],
+    sources: ["ESC — Fibrillation atriale 2024", "ERC — Tachycardies péri-arrêt"],
+  },
+  {
+    id: "urgence-hypertensive",
+    titre: "Poussée hypertensive / urgence hypertensive",
+    specialite: "Cardiologie",
+    gravite: "grave",
+    reflexe: "Chercher l'atteinte d'organe cible : c'est elle, pas le chiffre, qui fait l'urgence. Baisse progressive, jamais brutale.",
+    motsCles: "hypertension HTA poussée nicardipine loxen urgence hypertensive",
+    signesGravite: ["Douleur thoracique, dyspnée/OAP, déficit neurologique, trouble visuel, confusion", "TA ≥ 180/110 mmHg avec atteinte d'organe = urgence hypertensive", "Grossesse + HTA = prééclampsie jusqu'à preuve contraire (voir fiche obstétrique)"],
+    examen: ["TA répétée aux 2 bras, après repos, brassard adapté", "Neuro : conscience, déficit, fond d'œil si possible", "Cardio-pulmonaire, pouls, signes de dissection", "Traitements habituels, observance, toxiques (cocaïne), AINS, corticoïdes"],
+    bilan: ["ECG, créatinine, ionogramme, NFS, troponine si douleur", "Bandelette urinaire (protéinurie, hématurie)", "Scanner cérébral si signe neurologique ; radio thorax si dyspnée"],
+    differentiels: ["Douleur/anxiété/rétention urinaire majorant la TA", "Dissection aortique", "Phéochromocytome (rare)", "Sevrage antihypertenseur (clonidine…)"],
+    cat: [
+      "Sans atteinte d'organe : pas de baisse IV rapide ; reprise/ajustement du traitement oral, repos, contrôle à distance rapprochée",
+      "Avec atteinte d'organe : nicardipine IVSE titrée, objectif −20 à −25 % de PAM la 1re heure (sauf dissection : baisse rapide et profonde, avis spécialisé)",
+      "OAP hypertensif : vasodilatateur + furosémide (voir fiche OAP)",
+      "Traiter douleur, anxiété, rétention urinaire qui entretiennent la poussée",
+      "Éviter nifédipine sublinguale (baisse imprévisible)",
+    ],
+    medicaments: [
+      { dci: "Nicardipine", dz: "LOXEN® IV", dose: "Début 1–3 mg/h IVSE, paliers de 0,5–1 mg/h q15–30 min selon TA", voie: "IVSE", rythme: "Perfusion titrée", precautions: "Surveillance TA q15 min ; tachycardie réflexe possible." },
+      { dci: "Urapidil", dz: "EUPRESSYL®", dose: "12,5–25 mg IV lent, puis 5–40 mg/h IVSE", voie: "IV / IVSE", rythme: "Bolus puis perfusion", precautions: "Alternative à la nicardipine selon disponibilité locale." },
+      { dci: "Amlodipine (relais oral)", dz: "AMLOR® / génériques DZ", dose: "5–10 mg per os 1×/j", voie: "Per os", rythme: "Quotidien, le matin", precautions: "Relais après stabilisation ; œdèmes des membres inférieurs." },
+    ],
+    orientation: "Réanimation/USI si atteinte d'organe ; sinon sortie avec ordonnance ajustée, contrôle TA sous 24–72 h et consignes écrites.",
+    pieges: ["Baisser trop vite un chiffre sans atteinte d'organe provoque ischémie cérébrale/coronaire", "TA élevée + douleur thoracique migratrice = dissection : ne pas anticoaguler", "Vérifier la grossesse chez toute femme en âge de procréer"],
+    sources: ["ESC — Hypertension artérielle 2024"],
+  },
+  {
+    id: "asthme-grave",
+    titre: "Asthme aigu grave (adulte)",
+    specialite: "Pneumologie",
+    gravite: "vital",
+    reflexe: "Nébulisations salbutamol + ipratropium répétées, corticoïde systémique précoce, O2 titré 93–95 %, pas de sédatif.",
+    motsCles: "asthme crise dyspnée sibilants salbutamol ventoline nébulisation corticoïde",
+    signesGravite: ["Parole impossible / mots isolés, FR > 30/min, FC > 120/min", "SpO2 < 92 %, DEP < 50 % du théorique/personnel", "Silence auscultatoire, cyanose, épuisement, trouble de conscience, bradycardie = menace vitale"],
+    examen: ["ABCDE, SpO2, FR, FC, TA, conscience, DEP si possible sans retarder le traitement", "Signes de lutte, auscultation, recherche pneumothorax", "Déclenchant : infection, allergène, écart de traitement, AINS/bêtabloquant", "Asthme connu, hospitalisations/réa antérieures, traitement de fond"],
+    bilan: ["Gaz du sang si grave ou SpO2 basse (hypercapnie = gravité)", "Radio thorax seulement si doute (pneumothorax, pneumonie) ou non-amélioration", "Ionogramme si salbutamol répété (hypokaliémie)"],
+    differentiels: ["OAP (asthme cardiaque)", "Anaphylaxie", "Pneumothorax", "Corps étranger, dysfonction des cordes vocales"],
+    cat: [
+      "O2 titré SpO2 93–95 % ; position assise",
+      "Salbutamol nébulisé répété q20 min la 1re heure + ipratropium",
+      "Corticoïde systémique dès la 1re heure (per os si possible)",
+      "Sulfate de magnésium IV si grave ou mauvaise réponse",
+      "Réévaluer à 1 h : parole, FR, SpO2, DEP ; si épuisement/hypercapnie : avis réa, préparation intubation",
+      "Plan de sortie : corticoïde oral 5 jours, inhalateur de secours + chambre, technique vérifiée, traitement de fond, consignes",
+    ],
+    medicaments: [
+      { dci: "Salbutamol nébulisation", dz: "VENTOLINE® solution nébulisation / SALBUTAMOL-SAIDAL®", dose: "5 mg en nébulisation (O2 6–8 L/min)", voie: "Nébulisation", rythme: "q20 min × 3 la 1re heure, puis q1–4 h selon réponse", precautions: "Tremblements, tachycardie, hypokaliémie si répété." },
+      { dci: "Ipratropium nébulisation", dz: "ATROVENT®", dose: "0,5 mg en nébulisation, mélangé au salbutamol", voie: "Nébulisation", rythme: "q20 min × 3 la 1re heure, puis q4–6 h", precautions: "Sécheresse buccale ; éviter projection oculaire." },
+      { dci: "Prednisolone / Méthylprednisolone", dz: "SOLUPRED® / SOLUMEDROL®", dose: "Prednisolone 40–50 mg per os (ou méthylprednisolone 40 mg IV si vomissements/grave)", voie: "Per os ou IV", rythme: "1×/j pendant 5 jours", precautions: "Hyperglycémie ; per os aussi efficace que IV si absorption possible." },
+      { dci: "Sulfate de magnésium", dz: "Sulfate de magnésium ampoules (hospitalier)", dose: "2 g IV en 20 min", voie: "IV lente", rythme: "Dose unique", precautions: "Si crise grave ou réponse insuffisante ; surveiller TA et réflexes." },
+      { dci: "Adrénaline (si menace vitale / anaphylaxie associée)", dz: "Adrénaline 1 mg/ml ampoules", dose: "0,5 mg IM (0,5 ml de 1 mg/ml)", voie: "IM cuisse", rythme: "Renouvelable q5 min", precautions: "Voir fiche anaphylaxie ; ne remplace pas les nébulisations." },
+    ],
+    orientation: "Réanimation si épuisement, hypercapnie, trouble de conscience. Hospitalisation si DEP < 50 % après traitement, SpO2 basse ou facteurs de risque. Sortie si DEP > 75 %, parole normale, plan d'action remis.",
+    pieges: ["Sédatif/anxiolytique interdit pendant la crise", "SpO2 « normale » sous O2 peut masquer une hypercapnie : gaz du sang si grave", "Corticoïde retardé = rechute ; le donner tôt"],
+    sources: ["GINA — Asthme 2025", "SRLF-SFMU — Dyspnée aiguë 2025"],
+  },
+  {
+    id: "bpco",
+    titre: "Exacerbation de BPCO",
+    specialite: "Pneumologie",
+    gravite: "grave",
+    reflexe: "O2 contrôlé cible SpO2 88–92 %, bronchodilatateurs nébulisés, corticoïde, VNI si acidose respiratoire.",
+    motsCles: "BPCO exacerbation hypercapnie VNI bronchodilatateur",
+    signesGravite: ["Dyspnée de repos, cyanose, œdèmes, confusion/somnolence (hypercapnie)", "SpO2 < 88 % en air ambiant, FR > 30/min", "pH < 7,35 avec PaCO2 élevée = indication VNI"],
+    examen: ["ABCDE, SpO2, FR, conscience, signes droits", "Auscultation, encombrement, purulence des crachats", "Déclenchant : infection, pneumothorax, EP, OAP, sédatif", "Oxygénothérapie à domicile, VNI habituelle, tabac"],
+    bilan: ["Gaz du sang artériel (avant/après O2)", "Radio thorax, ECG", "NFS, ionogramme, CRP ; hémocultures si fièvre", "BNP si doute OAP associé"],
+    differentiels: ["OAP", "Pneumonie", "Embolie pulmonaire", "Pneumothorax"],
+    cat: [
+      "O2 titré 88–92 % — jamais de haut débit prolongé sans contrôle gazométrique",
+      "Salbutamol + ipratropium nébulisés (air comprimé + O2 nasal si hypercapnie)",
+      "Corticoïde systémique 40 mg/j 5 jours",
+      "Antibiotique si crachats purulents + dyspnée/volume augmentés, ou VNI/ventilation",
+      "VNI si acidose respiratoire persistante malgré traitement (pH 7,25–7,35), avis réa",
+      "Thromboprophylaxie, kinésithérapie, aide au sevrage tabagique",
+    ],
+    medicaments: [
+      { dci: "Salbutamol nébulisation", dz: "VENTOLINE® / SALBUTAMOL-SAIDAL®", dose: "2,5–5 mg nébulisé", voie: "Nébulisation", rythme: "q4–6 h, plus souvent la 1re heure si détresse", precautions: "Tachycardie, hypokaliémie." },
+      { dci: "Ipratropium nébulisation", dz: "ATROVENT®", dose: "0,5 mg nébulisé", voie: "Nébulisation", rythme: "q6 h", precautions: "Associer au salbutamol." },
+      { dci: "Prednisolone", dz: "SOLUPRED®", dose: "40 mg per os 1×/j", voie: "Per os", rythme: "5 jours", precautions: "Hyperglycémie, insomnie ; pas de décroissance nécessaire sur 5 jours." },
+      { dci: "Amoxicilline-acide clavulanique (si indication)", dz: "AUGMENTIN® / génériques DZ", dose: "1 g/125 mg per os q8 h (ou 1 g IV q8 h si grave)", voie: "Per os / IV", rythme: "Toutes les 8 h, 5–7 jours", precautions: "Adapter à l'écologie locale et aux exacerbations antérieures ; alternatives selon allergie." },
+    ],
+    orientation: "Pneumologie/réanimation si VNI, acidose, trouble de conscience. Sortie si dyspnée de base retrouvée, SpO2 habituelle, traitement et suivi organisés.",
+    pieges: ["Trop d'O2 aggrave l'hypercapnie : cible 88–92 % et gaz de contrôle", "Somnolence = hypercapnie jusqu'à preuve contraire", "Ne pas oublier pneumothorax/EP devant une aggravation brutale"],
+    sources: ["GOLD — BPCO 2025", "SRLF-SFMU — Dyspnée aiguë 2025"],
+  },
+  {
+    id: "pneumonie",
+    titre: "Pneumonie aiguë communautaire",
+    specialite: "Pneumologie",
+    gravite: "grave",
+    reflexe: "Score de gravité (CRB-65), antibiotique précoce si grave, O2 titré, ne pas retarder l'antibiothérapie chez le patient grave.",
+    motsCles: "pneumonie fièvre toux dyspnée amoxicilline ceftriaxone CRB65",
+    signesGravite: ["FR ≥ 30/min, SpO2 < 92 %, TA basse, confusion", "CRB-65 ≥ 2, âge > 65 ans, comorbidités, épanchement pleural", "Signes de sepsis / choc (voir fiche sepsis)"],
+    examen: ["ABCDE, constantes complètes, SpO2", "Auscultation : foyer crépitant, souffle tubaire, matité", "Douleur thoracique, crachats, facteurs de risque (alcool, diabète, immunodépression)"],
+    bilan: ["Radio thorax", "NFS, CRP, ionogramme, créatinine, glycémie", "Hémocultures + antigènes urinaires si grave, avant antibiotique sans le retarder", "Gaz du sang si hypoxémie ; test grippe/COVID/VRS selon saison et gravité"],
+    differentiels: ["OAP", "Embolie pulmonaire", "Exacerbation BPCO/asthme", "Tuberculose (contexte algérien : toux > 2–3 semaines, sueurs nocturnes, amaigrissement)"],
+    cat: [
+      "O2 si SpO2 < 94 % (88–92 % si hypercapnie chronique)",
+      "Antibiotique selon gravité et terrain, dans l'heure si grave/sepsis",
+      "Antipyrétique, hydratation, thromboprophylaxie si hospitalisé",
+      "Réévaluation à 48–72 h : fièvre, FR, SpO2 ; échec = chercher complication (épanchement, abcès, résistance)",
+      "Penser tuberculose et isolement si tableau évocateur ; déclarer selon procédure locale",
+    ],
+    medicaments: [
+      { dci: "Amoxicilline (pneumonie non grave, sans comorbidité)", dz: "AMOXYPEN® / génériques DZ", dose: "1 g per os q8 h", voie: "Per os", rythme: "Toutes les 8 h, 5 jours si évolution favorable (7 jours souvent en pratique locale)", precautions: "Allergie pénicilline : alternative selon reco locale." },
+      { dci: "Amoxicilline-acide clavulanique (comorbidité / sujet âgé)", dz: "AUGMENTIN®", dose: "1 g/125 mg per os q8 h ou 1 g IV q8 h", voie: "Per os / IV", rythme: "Toutes les 8 h", precautions: "Diarrhée, adapter si IR." },
+      { dci: "Ceftriaxone (pneumonie grave hospitalisée)", dz: "ROCEPHINE® / génériques", dose: "1–2 g IV 1×/j", voie: "IV lente", rythme: "Quotidien", precautions: "Associer macrolide si grave (couverture atypiques/Legionella)." },
+      { dci: "Azithromycine (association si grave)", dz: "ZITHROMAX® / génériques DZ", dose: "500 mg per os ou IV 1×/j", voie: "Per os / IV", rythme: "Quotidien, 3–5 jours", precautions: "Allonge QT ; interactions." },
+      { dci: "Paracétamol", dz: "PARALGAN® (Saidal) / DOLIPRANE® / EFFERALGAN® / PANADOL®", dose: "1 g per os q6 h, max 3–4 g/j (réduire si < 50 kg, hépatopathie)", voie: "Per os", rythme: "Toutes les 6 h si fièvre/douleur", precautions: "Vérifier les associations cachées contenant du paracétamol." },
+    ],
+    orientation: "Hospitalisation si CRB-65 ≥ 2, hypoxémie, comorbidité décompensée ou doute social. Réanimation si choc, détresse respiratoire ou atteinte multilobaire grave.",
+    pieges: ["Radio normale très précoce n'élimine pas la pneumonie", "Toux prolongée + amaigrissement en Algérie : tuberculose à éliminer", "Antibiotique retardé chez le patient grave = surmortalité"],
+    sources: ["SPILF-SPLF — Pneumonies communautaires de l'adulte 2025 (via SFMU)"],
+  },
+  {
+    id: "embolie-pulmonaire",
+    titre: "Embolie pulmonaire",
+    specialite: "Pneumologie",
+    gravite: "vital",
+    reflexe: "Dyspnée + douleur thoracique + tachycardie : probabilité clinique, anticoaguler sans attendre si probabilité forte, thrombolyse si choc.",
+    motsCles: "embolie pulmonaire dyspnée douleur thoracique hémoptysie anticoagulant scanner",
+    signesGravite: ["Hypotension/choc, syncope, SpO2 basse, tachycardie > 110/min", "Signes de cœur pulmonaire aigu : turgescence jugulaire, éclat B2", "Douleur thoracique pleurale, hémoptysie"],
+    examen: ["ABCDE, constantes, SpO2, ECG (tachycardie sinusale, S1Q3, BBD, inversion T V1-V4)", "Jambes : douleur, œdème unilatéral (TVP)", "Facteurs de risque : immobilisation, chirurgie, cancer, grossesse/post-partum, contraception, antécédent MTEV", "Probabilité clinique (score de Wells / Genève)"],
+    bilan: ["D-dimères seulement si probabilité faible/intermédiaire et patient stable", "Angioscanner thoracique = examen de référence si stable", "Échocardiographie au lit si instable (dilatation VD)", "NFS, ionogramme, créatinine, troponine, BNP (stratification)", "Écho-Doppler veineux si scanner impossible/contre-indiqué"],
+    differentiels: ["SCA", "Pneumothorax", "Pneumonie", "Dissection aortique", "Douleur pariétale"],
+    cat: [
+      "O2 titré, monitorage, VVP ; remplissage prudent et limité si hypotension (VD fragile)",
+      "Anticoagulation immédiate si probabilité intermédiaire/forte, avant l'imagerie si délai",
+      "Choc/hypotension persistante : thrombolyse IV (ou embolectomie) après avis réa, sans attendre le scanner si écho VD évocatrice",
+      "Noradrénaline si choc persistant",
+      "Rechercher la cause et la TVP associée ; bas de contention non systématiques",
+    ],
+    medicaments: [
+      { dci: "Énoxaparine", dz: "LOVENOX®", dose: "1 mg/kg SC q12 h (ou 1,5 mg/kg 1×/j)", voie: "SC", rythme: "Toutes les 12 h", precautions: "HNF IV si instabilité, IR sévère ou thrombolyse envisagée : 80 UI/kg bolus puis 18 UI/kg/h, TCA cible." },
+      { dci: "Altéplase (EP grave avec choc)", dz: "ACTILYSE®", dose: "100 mg IV en 2 h (schéma accéléré selon protocole local/réa)", voie: "IVSE", rythme: "Perfusion unique", precautions: "Risque hémorragique majeur ; contre-indications à vérifier ; avis réanimation." },
+      { dci: "Noradrénaline", dz: "Noradrénaline ampoules (hospitalier)", dose: "Début 0,05–0,1 µg/kg/min IVSE, titration selon PAM ≥ 65 mmHg", voie: "IVSE (voie centrale dès que possible)", rythme: "Perfusion titrée", precautions: "Scope, TA rapprochée." },
+    ],
+    orientation: "Réanimation si instabilité ; médecine/cardiologie/pneumologie sinon. Durée d'anticoagulation ≥ 3 mois, relais AOD/AVK selon terrain et disponibilité.",
+    pieges: ["D-dimères inutiles si probabilité forte ou patient instable", "Remplissage massif aggrave la défaillance VD", "Syncope + dyspnée = EP jusqu'à preuve contraire"],
+    sources: ["ESC — Embolie pulmonaire 2019, actualisations"],
+  },
+  {
+    id: "pneumothorax",
+    titre: "Pneumothorax",
+    specialite: "Pneumologie",
+    gravite: "grave",
+    reflexe: "Pneumothorax compressif = décompression immédiate à l'aiguille, sans attendre la radio.",
+    motsCles: "pneumothorax douleur thoracique dyspnée drainage exsufflation",
+    signesGravite: ["Dyspnée majeure, hypotension, turgescence jugulaire, déviation trachéale = compressif", "SpO2 basse, abolition unilatérale du murmure vésiculaire, tympanisme", "Patient ventilé / BPCO : tolérance mauvaise"],
+    examen: ["ABCDE, SpO2, TA, auscultation et percussion comparatives", "Contexte : spontané (jeune longiligne, BPCO), traumatique, iatrogène (voie centrale, ponction)", "Emphysème sous-cutané, plaie thoracique"],
+    bilan: ["Radio thorax de face en inspiration si stable", "Scanner si doute, trauma ou pneumothorax secondaire", "Gaz du sang si détresse"],
+    differentiels: ["Embolie pulmonaire", "SCA", "Pleurésie", "Bulle d'emphysème géante"],
+    cat: [
+      "Compressif : décompression aiguille 2e espace intercostal ligne médioclaviculaire (ou 5e espace ligne axillaire antérieure selon protocole), puis drain thoracique",
+      "Stable, petit, peu symptomatique : surveillance + O2, radio de contrôle",
+      "Symptomatique ou volumineux : exsufflation à l'aiguille ou drainage thoracique selon taille/terrain (avis pneumo/chirurgie)",
+      "Antalgie, O2 titré, repos ; éviter VNI/ventilation en pression positive sans drain",
+      "Consignes : pas d'avion ni plongée jusqu'à résolution et avis spécialisé",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE® / SAPRAMOL® IV", dose: "1 g per os ou IV q6 h, max 4 g/j", voie: "Per os / IV 15 min", rythme: "Toutes les 6 h", precautions: "Associer AINS ou morphinique selon douleur et terrain." },
+      { dci: "Kétoprofène", dz: "PROFENID®", dose: "100 mg IV en 20 min ou per os", voie: "IV / per os", rythme: "q8 h, max 300 mg/j, courte durée", precautions: "Éviter si IR, ulcère, anticoagulant, grossesse." },
+    ],
+    orientation: "Pneumologie/chirurgie thoracique. Hospitalisation si drainage, pneumothorax secondaire, hypoxémie ou douleur non contrôlée.",
+    pieges: ["Ne jamais attendre l'imagerie devant un pneumothorax compressif", "Ventilation en pression positive sans drain peut créer un compressif", "Récidive fréquente : avis spécialisé et consignes écrites"],
+    sources: ["Recommandations pneumothorax spontané (ERS/BTS)"],
+  },
+];
+var PART2 = [
+  {
+    id: "avc",
+    titre: "AVC — déficit neurologique brutal",
+    specialite: "Neurologie",
+    gravite: "vital",
+    reflexe: "Heure de début + glycémie capillaire + scanner cérébral urgent. Thrombolyse/thrombectomie = course contre la montre.",
+    motsCles: "AVC hémiplégie aphasie thrombolyse FAST scanner NIHSS",
+    signesGravite: ["Déficit brutal : face, bras, parole (FAST), troubles visuels, ataxie", "Trouble de conscience, convulsions, céphalée brutale (hémorragie ?)", "HTA sévère, hyperglycémie, fièvre aggravantes"],
+    examen: ["ABCDE, glycémie capillaire immédiate (éliminer hypoglycémie mimant un AVC)", "Heure exacte de début / dernière fois vu normal — à noter et transmettre", "Examen neurologique : NIHSS simplifié, pupilles, motricité, langage, négligence", "TA, FC, SpO2, température ; anticoagulants/antiagrégants en cours"],
+    bilan: ["Scanner cérébral sans injection urgent (éliminer hémorragie) ± angioscanner si thrombectomie envisagée ; IRM si disponible rapidement", "NFS, ionogramme, glycémie, coagulation, ECG", "Ne pas retarder l'imagerie pour la biologie complète"],
+    differentiels: ["Hypoglycémie", "Crise d'épilepsie + déficit post-critique (Todd)", "Migraine avec aura", "Tumeur / abcès, encéphalite"],
+    cat: [
+      "Alerter filière AVC / neurologie / transfert centre de thrombolyse dès la suspicion",
+      "Position tête 30° si conscience altérée, rien per os, O2 si SpO2 < 94 %",
+      "Ischémique < 4 h 30 : thrombolyse IV si éligible ; occlusion gros vaisseau < 6 h (parfois plus) : thrombectomie",
+      "Hémorragique : contrôle TA selon avis neurochirurgical, réversion anticoagulant, avis neurochirurgie",
+      "Ne pas baisser la TA brutalement avant thrombolyse décision (cible < 185/110 mmHg si thrombolyse)",
+      "Aspirine seulement après imagerie éliminant l'hémorragie et hors thrombolyse immédiate",
+      "Prévenir complications : fausse route, hyperthermie, hyperglycémie",
+    ],
+    medicaments: [
+      { dci: "Altéplase (thrombolyse AVC ischémique)", dz: "ACTILYSE®", dose: "0,9 mg/kg IV (max 90 mg) : 10 % en bolus 1 min, reste en 60 min", voie: "IVSE", rythme: "Dose unique, début < 4 h 30", precautions: "Critères d'éligibilité stricts, TA < 185/110, pas d'anticoagulant efficace, glycémie corrigée. Décision spécialisée." },
+      { dci: "Aspirine", dz: "ASPIRINE / ASPEGIC®", dose: "160–300 mg per os ou IV après scanner sans hémorragie", voie: "Per os / IV", rythme: "Charge puis 75–100 mg/j", precautions: "Différer 24 h après thrombolyse." },
+      { dci: "Nicardipine (si HTA à contrôler avant thrombolyse)", dz: "LOXEN® IV", dose: "1–3 mg/h IVSE titrée", voie: "IVSE", rythme: "Perfusion titrée", precautions: "Baisse douce et contrôlée uniquement." },
+      { dci: "Glucose 30 % (si hypoglycémie)", dz: "Glucosé 30 % ampoules", dose: "30–60 ml IV (voir fiche hypoglycémie)", voie: "IV", rythme: "Renouvelable selon glycémie", precautions: "Recontrôler le déficit après correction." },
+    ],
+    orientation: "Unité neurovasculaire / centre de thrombolyse-thrombectomie ; réanimation si trouble de conscience ou hémorragie grave.",
+    pieges: ["Hypoglycémie = grand simulateur d'AVC : glycémie avant tout", "L'heure de début conditionne tout : interroger l'entourage", "AIT : même urgence diagnostique, risque d'AVC constitué imminent"],
+    sources: ["ESO — AVC ischémique aigu", "SFMU — Prise en charge des AVC aux urgences"],
+  },
+  {
+    id: "etat-de-mal",
+    titre: "Crise convulsive / état de mal épileptique",
+    specialite: "Neurologie",
+    gravite: "vital",
+    reflexe: "Protéger, chronométrer, glycémie. Benzodiazépine dès 5 min de crise, 2e ligne à 10–20 min, réa si persistance.",
+    motsCles: "convulsion épilepsie état de mal diazépam valium clonazépam lévétiracétam",
+    signesGravite: ["Crise > 5 min ou crises répétées sans reprise de conscience = état de mal", "Cyanose, apnée, inhalation, trauma associé", "Fièvre, méningisme, grossesse (éclampsie ?), sevrage alcoolique"],
+    examen: ["ABCDE, position latérale de sécurité dès que possible, ne rien mettre dans la bouche", "Durée, type de crise, morsure de langue, perte d'urines, phase post-critique", "Glycémie capillaire, température, TA, SpO2", "Antécédents épilepsie, traitement, observance, toxiques, sevrage, trauma crânien"],
+    bilan: ["Glycémie, ionogramme (Na+, Ca2+), NFS, fonction rénale/hépatique", "Dosage antiépileptique si traitement connu, toxiques selon contexte", "Scanner cérébral si première crise, déficit focal, trauma, fièvre ou non-réveil", "Ponction lombaire si suspicion méningo-encéphalite, après imagerie si indiquée"],
+    differentiels: ["Syncope convulsivante", "Hypoglycémie", "Éclampsie", "Conversion / crise non épileptique", "Sevrage alcool/benzodiazépines"],
+    cat: [
+      "0–5 min : protéger, O2, VVP, glycémie ; corriger hypoglycémie",
+      "≥ 5 min : benzodiazépine IV (ou IM/rectale si pas de voie), renouvelable 1 fois après 5–10 min",
+      "Persistance 10–20 min : 2e ligne IV (lévétiracétam, phénytoïne/fosphénytoïne ou valproate selon disponibilité et terrain), avis réa/neurologie",
+      "Persistance > 30–40 min : anesthésie générale + intubation en réanimation, EEG",
+      "Traiter la cause : infection, métabolique, sevrage, éclampsie (sulfate de magnésium)",
+      "Surveillance post-critique, prévention des chutes et inhalations",
+    ],
+    medicaments: [
+      { dci: "Diazépam", dz: "VALIUM®", dose: "10 mg IV lent (adulte) ; enfant 0,3–0,5 mg/kg IV ou rectal (max 10 mg)", voie: "IV lente / rectal", rythme: "Renouvelable 1 fois après 5–10 min", precautions: "Dépression respiratoire, surtout si répété ; surveillance SpO2." },
+      { dci: "Clonazépam", dz: "RIVOTRIL®", dose: "1 mg IV lent (adulte)", voie: "IV lente", rythme: "Renouvelable 1 fois", precautions: "Alternative au diazépam selon disponibilité hospitalière." },
+      { dci: "Midazolam", dz: "HYPNOVEL® / génériques", dose: "10 mg IM ou buccal (adulte) si pas de voie IV ; enfant selon poids", voie: "IM / buccal / IV", rythme: "Dose unique, renouvelable selon protocole", precautions: "Pratique en préhospitalier/sans VVP." },
+      { dci: "Lévétiracétam (2e ligne)", dz: "KEPPRA®", dose: "60 mg/kg IV en 10 min, max 4 500 mg", voie: "IV", rythme: "Dose de charge unique", precautions: "Adapter si IR ; bonne tolérance hémodynamique." },
+      { dci: "Phénytoïne / Fosphénytoïne (2e ligne alternative)", dz: "DI-HYDAN® / PRODILANTIN®", dose: "20 mg/kg IV, débit ≤ 50 mg/min (phénytoïne)", voie: "IVSE sous scope", rythme: "Charge unique", precautions: "Hypotension, troubles du rythme ; contre-indiquée si bloc cardiaque." },
+    ],
+    orientation: "Réanimation si état de mal réfractaire ou trouble de conscience persistant ; neurologie/médecine sinon. Première crise = bilan et avis neurologique avant sortie.",
+    pieges: ["Ne pas attendre 30 min pour traiter : l'état de mal se définit dès 5 min", "Benzodiazépines répétées sans 2e ligne = échec + dépression respiratoire", "Femme enceinte qui convulse = éclampsie jusqu'à preuve contraire"],
+    sources: ["Recommandations état de mal épileptique (SFN/SRLF)"],
+  },
+  {
+    id: "meningite",
+    titre: "Méningite bactérienne / purpura fulminans",
+    specialite: "Neurologie",
+    gravite: "vital",
+    reflexe: "Purpura fébrile = ceftriaxone IV immédiate, avant tout examen. Ne jamais retarder l'antibiotique.",
+    motsCles: "méningite purpura fièvre céphalée raideur nuque ceftriaxone dexaméthasone",
+    signesGravite: ["Fièvre + céphalées + raideur de nuque, photophobie, vomissements", "Purpura nécrotique extensif, choc = méningococcémie", "Trouble de conscience, convulsions, signes focaux"],
+    examen: ["ABCDE, constantes, glycémie, examen cutané complet (purpura)", "Raideur de nuque, Kernig/Brudzinski (peu sensibles), otite/sinusite, brèche", "Contage, vaccination, immunodépression, splénectomie"],
+    bilan: ["Hémocultures avant antibiotique si sans délai", "Ponction lombaire si pas de contre-indication (trouble de conscience majeur, signes focaux, convulsions récentes, choc, purpura extensif → antibiotique d'abord, PL différée)", "NFS, CRP, ionogramme, coagulation, lactate", "Scanner avant PL seulement si indication (déficit focal, conscience altérée, convulsions) — sans retarder l'antibiotique"],
+    differentiels: ["Méningite virale", "Encéphalite herpétique (confusion, convulsions, fièvre)", "Hémorragie méningée", "Sepsis d'autre origine avec purpura"],
+    cat: [
+      "Antibiotique IV dans l'heure, immédiatement si purpura/choc",
+      "Dexaméthasone associée dès la 1re dose si méningite bactérienne suspectée (pneumocoque/méningocoque), selon protocole local",
+      "Remplissage si choc, O2, traitement des convulsions",
+      "Isolement gouttelettes, déclaration obligatoire, prophylaxie des contacts proches si méningocoque (avis DSP/hygiène)",
+      "Aciclovir IV si encéphalite herpétique possible (ne pas attendre la PCR)",
+    ],
+    medicaments: [
+      { dci: "Ceftriaxone", dz: "ROCEPHINE® / génériques", dose: "Adulte 2 g IV q12 h ; enfant 100 mg/kg/j en 1–2 doses (max 4 g/j)", voie: "IV lente", rythme: "Toutes les 12 h", precautions: "Première dose immédiate si purpura, avant PL/scanner." },
+      { dci: "Dexaméthasone", dz: "DEXAMETHASONE® ampoules", dose: "Adulte 10 mg IV q6 h ; enfant 0,15 mg/kg q6 h — début avec ou juste avant 1re dose d'antibiotique, 4 jours", voie: "IV", rythme: "Toutes les 6 h", precautions: "Arrêter si méningite non bactérienne confirmée ; surveiller glycémie." },
+      { dci: "Amoxicilline (ajout si Listeria : > 50 ans, immunodéprimé, grossesse)", dz: "CLAMOXYL® / AMOXYPEN®", dose: "2 g IV q4 h (200 mg/kg/j)", voie: "IV", rythme: "Toutes les 4 h", precautions: "En association à la céphalosporine dans ces terrains." },
+      { dci: "Aciclovir (si encéphalite suspectée)", dz: "ZOVIRAX® IV", dose: "10 mg/kg IV q8 h, perfusion 1 h, hydratation associée", voie: "IVSE", rythme: "Toutes les 8 h", precautions: "Adapter à la fonction rénale ; cristallurie si déshydratation." },
+    ],
+    orientation: "Réanimation si choc, purpura extensif, trouble de conscience. Sinon infectiologie/médecine. Déclaration et prophylaxie des contacts selon procédure algérienne (DSP).",
+    pieges: ["Attendre le scanner ou la PL avant l'antibiotique tue", "Absence de raideur de nuque n'élimine pas la méningite, surtout chez l'enfant et le sujet âgé", "Purpura fébrile de l'enfant = urgence absolue"],
+    sources: ["SPILF — Méningites bactériennes communautaires", "SFMU — Recommandations"],
+  },
+  {
+    id: "cephalee-grave",
+    titre: "Céphalée brutale / grave",
+    specialite: "Neurologie",
+    gravite: "grave",
+    reflexe: "Céphalée « coup de tonnerre » = hémorragie méningée jusqu'à preuve contraire : scanner urgent.",
+    motsCles: "céphalée migraine hémorragie méningée HSA thunderclap",
+    signesGravite: ["Début brutal maximal en < 1 min, « pire céphalée de ma vie »", "Vomissements, raideur de nuque, trouble de conscience, convulsions", "Fièvre + raideur (méningite), déficit focal, œdème papillaire, grossesse + HTA"],
+    examen: ["Constantes, TA, température, glycémie, examen neurologique complet", "Début, intensité, caractère, facteurs déclenchants (effort, Valsalva), antécédents migraineux", "Yeux : vision, pupilles, fond d'œil si possible ; artères temporales si > 50 ans"],
+    bilan: ["Scanner cérébral sans injection urgent si brutale ou signes d'alarme", "Ponction lombaire si scanner normal et suspicion HSA/méningite persistante (après avis spécialisé)", "Biologie selon contexte (NFS, CRP, VS si artérite temporale suspectée)"],
+    differentiels: ["Hémorragie méningée (rupture d'anévrisme)", "Méningite", "Migraine (diagnostic d'élimination la 1re fois)", "Thrombose veineuse cérébrale", "Artérite à cellules géantes", "Glaucome aigu, sinusite"],
+    cat: [
+      "Antalgie, antiémétique, repos au calme ; éviter AINS si HSA suspectée avant imagerie",
+      "Scanner urgent si alarme ; si HSA : avis neurochirurgie, nimodipine selon protocole spécialisé, contrôle TA prudent",
+      "Migraine typique sans alarme : traitement de crise précoce, antiémétique associé",
+      "Artérite temporale suspectée : corticoïde immédiat sans attendre la biopsie (risque de cécité)",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g per os ou IV q6 h, max 4 g/j", voie: "Per os / IV", rythme: "Toutes les 6 h", precautions: "Première ligne antalgique." },
+      { dci: "Kétoprofène (migraine, si pas de contre-indication)", dz: "PROFENID®", dose: "100 mg per os ou IV", voie: "Per os / IV", rythme: "q8 h, courte durée", precautions: "Éviter si HSA suspectée, ulcère, IR, grossesse." },
+      { dci: "Métoclopramide", dz: "PRIMPERAN®", dose: "10 mg IV ou per os", voie: "IV lente / per os", rythme: "q8 h si nausées", precautions: "Effets extrapyramidaux, surtout jeune." },
+      { dci: "Sumatriptan (migraine avérée)", dz: "IMIGRANE®", dose: "50–100 mg per os ou 6 mg SC", voie: "Per os / SC", rythme: "Renouvelable après 2 h si récidive, max 300 mg/j per os", precautions: "Contre-indiqué si cardiopathie ischémique, HTA non contrôlée, AVC." },
+      { dci: "Prednisone (artérite temporale suspectée)", dz: "CORTANCYL® / génériques", dose: "0,7–1 mg/kg/j per os (bolus IV si atteinte visuelle, avis spécialisé)", voie: "Per os", rythme: "Quotidien le matin", precautions: "Débuter avant biopsie ; glycémie, TA, protection gastrique/osseuse au long cours." },
+    ],
+    orientation: "Neurochirurgie/neurologie si HSA ou cause grave ; sortie si migraine typique soulagée, examen normal et consignes de retour écrites.",
+    pieges: ["Première céphalée brutale chez un migraineux connu reste une alarme", "Scanner normal très précoce n'élimine pas formellement une HSA : avis spécialisé", "Céphalée + fièvre + raideur = méningite (fiche dédiée)"],
+    sources: ["Recommandations céphalées aiguës aux urgences (SFEM/SFMU)"],
+  },
+  {
+    id: "sepsis",
+    titre: "Sepsis / choc septique",
+    specialite: "Infectiologie",
+    gravite: "vital",
+    reflexe: "Lactate, hémocultures, antibiotique < 1 h, remplissage 30 ml/kg, noradrénaline si PAM < 65 mmHg.",
+    motsCles: "sepsis choc septique fièvre hypotension lactate antibiotique remplissage",
+    signesGravite: ["Infection suspectée + hypotension, marbrures, confusion, oligurie", "FR ≥ 22/min, PAS ≤ 100 mmHg, confusion (qSOFA)", "Lactate ≥ 2 mmol/L, purpura, détresse respiratoire"],
+    examen: ["ABCDE, constantes complètes, SpO2, conscience, diurèse", "Porte d'entrée : poumon, urine, abdomen, peau, méninges, cathéter, post-partum", "Immunodépression, diabète, splénectomie, traitements"],
+    bilan: ["Lactate, hémocultures × 2 avant antibiotique sans le retarder", "NFS, ionogramme, créatinine, bilan hépatique, coagulation, glycémie", "ECBU, radio thorax, imagerie du foyer selon orientation", "Gaz du sang si détresse ou choc"],
+    differentiels: ["Choc cardiogénique / hypovolémique / anaphylactique", "Embolie pulmonaire massive", "Insuffisance surrénale aiguë"],
+    cat: [
+      "Heure 0–1 : lactate, hémocultures, antibiotique large spectre IV, remplissage cristalloïde 30 ml/kg si hypotension ou lactate ≥ 4",
+      "O2 titré, sondage urinaire si choc (diurèse horaire)",
+      "Noradrénaline si PAM < 65 mmHg malgré remplissage — ne pas attendre la voie centrale pour débuter (voie périphérique surveillée)",
+      "Contrôle de la source : drainage, levée d'obstacle urinaire, retrait cathéter infecté, chirurgie",
+      "Réévaluer lactate, diurèse, conscience, marbrures ; dé-escalade antibiotique à 48–72 h selon cultures",
+    ],
+    medicaments: [
+      { dci: "Ceftriaxone (foyer non identifié, sans facteur de risque particulier)", dz: "ROCEPHINE®", dose: "2 g IV 1×/j (2 g q12 h si méningite)", voie: "IV lente", rythme: "Quotidien", precautions: "Élargir selon foyer : pipéracilline-tazobactam si abdominal/nosocomial, + aminoside si choc, avis infectio/réa." },
+      { dci: "Pipéracilline-tazobactam (foyer abdominal / nosocomial / neutropénie)", dz: "TAZOCILLINE®", dose: "4 g/0,5 g IV q6–8 h (perfusion prolongée selon protocole)", voie: "IVSE", rythme: "Toutes les 6–8 h", precautions: "Adapter à la fonction rénale." },
+      { dci: "Gentamicine (association initiale si choc)", dz: "GENTALLINE® / S-GENTA®", dose: "5–7 mg/kg IV 1×/j (dose unique journalière)", voie: "IV 30 min", rythme: "Quotidien, durée courte", precautions: "Néphro/ototoxicité ; dosages et fonction rénale." },
+      { dci: "Remplissage — cristalloïdes équilibrés / NaCl 0,9 %", dz: "Ringer lactate / sérum salé (hospitalier)", dose: "30 ml/kg dans les 3 premières heures si choc, par bolus de 500 ml réévalués", voie: "IV rapide", rythme: "Bolus répétés selon réponse", precautions: "Prudence si IC/OAP : bolus plus petits, réévaluation rapprochée." },
+      { dci: "Noradrénaline", dz: "Noradrénaline ampoules", dose: "Début 0,05–0,1 µg/kg/min IVSE, cible PAM ≥ 65 mmHg", voie: "IVSE", rythme: "Perfusion titrée", precautions: "Scope, TA rapprochée ; hydrocortisone si choc réfractaire selon réa." },
+    ],
+    orientation: "Réanimation si choc, lactate élevé, détresse respiratoire ou défaillance d'organe. Déclaration si maladie à déclaration obligatoire (méningocoque…).",
+    pieges: ["Antibiotique retardé par l'imagerie ou la PL = faute de parcours", "Fièvre absente chez le sujet âgé/immunodéprimé ne rassure pas", "Source non contrôlée (obstacle, abcès) = échec malgré antibiotique"],
+    sources: ["Surviving Sepsis Campaign 2021", "HAS — Sepsis : parcours de soins 2025 (via SFMU)"],
+  },
+  {
+    id: "pyelonephrite",
+    titre: "Pyélonéphrite aiguë / infection urinaire grave",
+    specialite: "Infectiologie",
+    gravite: "grave",
+    reflexe: "Fièvre + douleur lombaire : ECBU + hémocultures, antibiotique, chercher l'obstacle (échographie) — obstacle infecté = drainage urgent.",
+    motsCles: "pyélonéphrite infection urinaire fièvre lombaire ECBU obstruction",
+    signesGravite: ["Fièvre > 38,5 °C, frissons, douleur lombaire, vomissements", "Hypotension, confusion, oligurie = sepsis", "Grossesse, diabète, immunodépression, rein unique, obstacle connu"],
+    examen: ["Constantes, douleur à l'ébranlement lombaire, signes urinaires", "Grossesse ? (test si doute), prostate chez l'homme (prostatite associée ?)", "Antécédents lithiase, uropathie, infections récidivantes, antibiotiques récents"],
+    bilan: ["Bandelette + ECBU avant antibiotique, hémocultures si fièvre élevée/grave", "NFS, CRP, ionogramme, créatinine", "Échographie rénale si grave, obstacle suspecté, grossesse, échec 48–72 h ou terrain à risque", "Scanner si doute diagnostique ou complication"],
+    differentiels: ["Colique néphrétique infectée (obstacle)", "Prostatite aiguë", "Appendicite / cholécystite", "Pneumonie basale"],
+    cat: [
+      "Antibiotique probabiliste après ECBU, adapté ensuite à l'antibiogramme",
+      "Hydratation, antipyrétique ; AINS à éviter si IR/obstacle",
+      "Obstacle + infection : drainage urgent (sonde JJ ou néphrostomie) + avis urologie",
+      "Grossesse : hospitalisation et céphalosporine, éviter fluoroquinolones et aminosides prolongés",
+      "Relais oral dès apyrexie et antibiogramme, durée totale 7 jours si simple et évolution favorable (10–14 jours si compliquée)",
+    ],
+    medicaments: [
+      { dci: "Ceftriaxone", dz: "ROCEPHINE®", dose: "1–2 g IV 1×/j", voie: "IV lente", rythme: "Quotidien", precautions: "Choix hospitalier fréquent ; relais oral selon antibiogramme." },
+      { dci: "Ciprofloxacine (alternative si allergie / relais oral)", dz: "CIFLOX® / génériques DZ", dose: "500 mg per os q12 h ou 400 mg IV q12 h", voie: "Per os / IV", rythme: "Toutes les 12 h", precautions: "Résistances croissantes : ne pas utiliser en probabiliste si exposition récente ; tendinopathie, QT, grossesse contre-indiquée." },
+      { dci: "Gentamicine (association si choc)", dz: "GENTALLINE® / S-GENTA®", dose: "5–7 mg/kg IV 1×/j, courte durée", voie: "IV 30 min", rythme: "Quotidien", precautions: "Fonction rénale, dosages." },
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h, max 4 g/j", voie: "Per os / IV", rythme: "Toutes les 6 h", precautions: "Antipyrétique de référence ici." },
+    ],
+    orientation: "Hospitalisation si grave, grossesse, obstacle, vomissements, terrain fragile. Urologie en urgence si obstacle infecté.",
+    pieges: ["Bandelette négative chez l'homme ou le sujet âgé n'élimine pas tout : ECBU", "Échec à 48–72 h = obstacle ou résistance jusqu'à preuve contraire", "Prostatite associée : durée prolongée, pas de massage prostatique"],
+    sources: ["SPILF — Infections urinaires communautaires"],
+  },
+  {
+    id: "acidocetose",
+    titre: "Acidocétose diabétique",
+    specialite: "Métabolique",
+    gravite: "vital",
+    reflexe: "Hydratation IV massive + insuline IVSE + potassium selon kaliémie. Chercher le facteur déclenchant.",
+    motsCles: "acidocétose diabète hyperglycémie insuline potassium déshydratation",
+    signesGravite: ["Polyurie-polydipsie, déshydratation, respiration de Kussmaul, haleine acétonique", "Douleurs abdominales, vomissements, trouble de conscience", "Glycémie élevée (parfois modérée), cétonémie/cétonurie, acidose métabolique"],
+    examen: ["ABCDE, constantes, conscience, hydratation, diurèse", "Glycémie capillaire + cétones capillaires/urinaires", "Déclenchant : infection, écart d'insuline, SCA, corticoïdes, diabète inaugural", "ECG (kaliémie)"],
+    bilan: ["Gaz du sang (pH, bicarbonates), ionogramme complet, créatinine, NFS", "Glycémie, cétonémie, osmolalité calculée", "ECBU, radio thorax, hémocultures si fièvre ; troponine/ECG si doute SCA"],
+    differentiels: ["État hyperosmolaire (glycémie très élevée, pas de cétose majeure)", "Acidose lactique (metformine, choc)", "Intoxication (méthanol, salicylés)", "Abdomen chirurgical (la douleur peut être due à l'acidocétose)"],
+    cat: [
+      "Remplissage NaCl 0,9 % : 1 L la 1re heure, puis selon TA, diurèse, natrémie (prudence IC/IR, enfant : protocoles spécifiques)",
+      "Insuline rapide IVSE 0,1 UI/kg/h dès kaliémie connue ≥ 3,3 mmol/L",
+      "Potassium : si K+ < 3,3 retarder insuline et recharger ; 3,3–5,2 ajouter 20–30 mmol/L ; > 5,2 ne pas ajouter, recontrôler q2 h",
+      "Quand glycémie < 2,5 g/L : ajouter glucosé 5 % pour poursuivre l'insuline jusqu'à résolution de la cétose",
+      "Bicarbonates seulement si pH < 6,9 (avis réa)",
+      "Surveillance horaire : glycémie, conscience, diurèse ; ionogramme/gaz q2–4 h",
+      "Traiter le déclenchant ; relais insuline SC + repas quand cétose résolue et patient mange",
+    ],
+    medicaments: [
+      { dci: "Insuline rapide (humaine)", dz: "ACTRAPID® / UMULINE Rapide®", dose: "0,1 UI/kg/h IVSE (ex. 70 kg ≈ 7 UI/h), sans bolus systématique", voie: "IVSE", rythme: "Perfusion continue, titration selon glycémie/cétones", precautions: "Ne débuter que si K+ ≥ 3,3 mmol/L ; baisse glycémique visée 0,5–0,7 g/L/h." },
+      { dci: "NaCl 0,9 %", dz: "Sérum salé isotonique (hospitalier)", dose: "1 L en 1 h, puis 500 ml/h × 2–4 h, puis adapter", voie: "IV", rythme: "Débit dégressif réévalué", precautions: "Surveiller natrémie corrigée, signes de surcharge." },
+      { dci: "Chlorure de potassium", dz: "KCl ampoules (hospitalier)", dose: "20–30 mmol par litre de perfusion si K+ 3,3–5,2 mmol/L", voie: "IV dilué", rythme: "Continu, contrôle q2 h au début", precautions: "Jamais IV direct ; ECG si dyskaliémie." },
+      { dci: "Glucosé 5 % (relais quand glycémie < 2,5 g/L)", dz: "Sérum glucosé (hospitalier)", dose: "En perfusion avec KCl selon ionogramme", voie: "IV", rythme: "Continu jusqu'à résolution cétose", precautions: "Permet de poursuivre l'insuline sans hypoglycémie." },
+    ],
+    orientation: "Réanimation/USI si pH bas, trouble de conscience, choc, dyskaliémie majeure. Sinon médecine/diabétologie. Éducation et schéma insulinique avant sortie.",
+    pieges: ["Kaliémie initialement « normale » chute avec insuline et correction de l'acidose", "Douleur abdominale d'acidocétose peut mimer un abdomen chirurgical — réévaluer après traitement", "Enfant : risque d'œdème cérébral, remplissage et baisse glycémique prudents, avis pédiatrique"],
+    sources: ["ADA/EASD — Crises hyperglycémiques 2024", "Ministère de la Santé DZ — Guide national de diabétologie 2026"],
+  },
+  {
+    id: "hypoglycemie",
+    titre: "Hypoglycémie",
+    specialite: "Métabolique",
+    gravite: "grave",
+    reflexe: "Glycémie < 0,70 g/L + symptômes : resucrage immédiat. Inconscient : glucose IV ou glucagon, rien per os.",
+    motsCles: "hypoglycémie sucre glucagon glucose diabète coma",
+    signesGravite: ["Sueurs, tremblements, faim, palpitations, confusion, agressivité", "Convulsions, coma, déficit focal mimant un AVC", "Glycémie capillaire < 0,70 g/L (0,54 g/L = grave)"],
+    examen: ["ABCDE, glycémie capillaire immédiate devant tout trouble de conscience/comportement", "Traitement antidiabétique (insuline, sulfamides), repas sauté, alcool, effort, IR", "Recherche cause : surdosage, interaction, insuffisance surrénale, sepsis"],
+    bilan: ["Glycémie de contrôle après resucrage, ionogramme, fonction rénale", "Bilan étiologique si non diabétique ou récidives"],
+    differentiels: ["AVC", "Crise d'épilepsie", "Intoxication alcoolique", "Sepsis / insuffisance surrénale"],
+    cat: [
+      "Conscient et capable d'avaler : 15 g de sucre rapide per os, contrôle à 15 min, répéter si besoin, puis collation/glucides lents",
+      "Inconscient ou incapable d'avaler : glucose IV, ou glucagon IM si pas de voie veineuse",
+      "Sulfamide hypoglycémiant : risque de rechute prolongée → perfusion glucosée et surveillance ≥ 24 h",
+      "Identifier et corriger la cause, adapter le traitement, éducation (conduite, glucagon à domicile)",
+    ],
+    medicaments: [
+      { dci: "Sucre rapide per os", dz: "Sucre / jus sucré", dose: "15 g (3 morceaux de sucre ou 150 ml de jus)", voie: "Per os", rythme: "Contrôle à 15 min, renouvelable", precautions: "Seulement si conscient et déglutition sûre." },
+      { dci: "Glucose 30 %", dz: "Glucosé 30 % ampoules", dose: "30–60 ml IV (9–18 g), renouvelable selon glycémie", voie: "IV lente", rythme: "Contrôle q10–15 min", precautions: "Veine de bon calibre (irritant) ; relais glucosé 5–10 % si rechute." },
+      { dci: "Glucagon", dz: "GLUCAGEN®", dose: "1 mg IM ou SC (adulte) ; enfant < 25 kg : 0,5 mg", voie: "IM / SC", rythme: "Dose unique, effet en 10–15 min", precautions: "Inefficace si réserves hépatiques épuisées (alcool, dénutrition) ; vomissements possibles, PLS." },
+    ],
+    orientation: "Sortie si cause identifiée/corrigée, glycémie stable, entourage informé. Hospitalisation si sulfamide, récidive, cause incertaine ou trouble de conscience persistant.",
+    pieges: ["Tout coma/confusion = glycémie capillaire d'abord", "Rechute retardée sous sulfamides et insulines lentes", "Ne rien donner per os à un patient inconscient"],
+    sources: ["ADA — Standards of Care in Diabetes", "Ministère de la Santé DZ — Guide national de diabétologie 2026"],
+  },
+  {
+    id: "hyperkaliemie",
+    titre: "Hyperkaliémie",
+    specialite: "Métabolique",
+    gravite: "vital",
+    reflexe: "ECG immédiat. Signes ECG ou K+ ≥ 6,5 : calcium IV, insuline-glucose, salbutamol, éliminer le potassium.",
+    motsCles: "hyperkaliémie potassium ECG calcium insuline kayexalate",
+    signesGravite: ["Ondes T pointues, QRS larges, disparition onde P, bradycardie, sinusoïde", "K+ ≥ 6,0 mmol/L (grave ≥ 6,5) ou signes ECG quel que soit le chiffre", "Faiblesse musculaire, paresthésies"],
+    examen: ["Scope, ECG 12 dérivations, TA, conscience", "Cause : IR, médicaments (IEC/ARA2, spironolactone, AINS, triméthoprime), acidose, rhabdomyolyse, hémolyse (fausse hyperkaliémie : prélèvement)", "Diurèse, hydratation"],
+    bilan: ["Ionogramme de contrôle (prélèvement non hémolysé), gaz du sang, créatinine, glycémie, calcémie", "ECG répété après traitement"],
+    differentiels: ["Pseudohyperkaliémie (hémolyse, garrot prolongé, thrombocytose majeure)"],
+    cat: [
+      "Arrêter apports et médicaments hyperkaliémiants, régime sans potassium",
+      "Stabiliser la membrane si signes ECG : calcium IV",
+      "Faire entrer K+ dans la cellule : insuline-glucose, salbutamol nébulisé, bicarbonates si acidose sévère",
+      "Éliminer K+ : diurétique si diurèse conservée, résine échangeuse, dialyse si réfractaire/IR terminale (avis néphro/réa)",
+      "Contrôles kaliémie et glycémie rapprochés (hypoglycémie retardée post-insuline)",
+    ],
+    medicaments: [
+      { dci: "Gluconate de calcium 10 %", dz: "Gluconate de calcium ampoules", dose: "30 ml IV en 10 min (ou chlorure de calcium 10 ml), renouvelable selon ECG", voie: "IV lente sous scope", rythme: "Bolus, effet en quelques minutes, durée 30–60 min", precautions: "Ne baisse pas la kaliémie : protège le cœur le temps des autres traitements." },
+      { dci: "Insuline rapide + glucose", dz: "ACTRAPID® + glucosé", dose: "10 UI insuline rapide IV + 25 g glucose (250 ml G10 % ou 50 ml G30 %) en 15–30 min", voie: "IV", rythme: "Dose unique, contrôle K+ et glycémie q1 h", precautions: "Hypoglycémie possible jusqu'à 6 h après : surveillance et perfusion glucosée si besoin." },
+      { dci: "Salbutamol nébulisation", dz: "VENTOLINE®", dose: "10–20 mg nébulisé", voie: "Nébulisation", rythme: "Dose unique", precautions: "Tachycardie, tremblements ; traitement d'appoint." },
+      { dci: "Furosémide (si diurèse conservée)", dz: "LASILIX®", dose: "40–80 mg IV", voie: "IV lente", rythme: "Selon diurèse", precautions: "Hydratation associée si hypovolémie." },
+      { dci: "Résine échangeuse d'ions", dz: "KAYEXALATE® (polystyrène sulfonate)", dose: "15 g per os q6–8 h (ou lavement selon protocole)", voie: "Per os", rythme: "Toutes les 6–8 h", precautions: "Action lente (heures) ; constipation, risque digestif rare." },
+    ],
+    orientation: "Réanimation/néphrologie si signes ECG, K+ très élevée, IR ou échec médical. Dialyse si réfractaire.",
+    pieges: ["Calcium sans traitement de fond = récidive à 1 h", "Vérifier l'hémolyse avant de traiter un chiffre isolé sans signes ECG", "Hypoglycémie retardée après insuline-glucose, surtout IR et faible poids"],
+    sources: ["Recommandations hyperkaliémie (UK Kidney Association / KDIGO)"],
+  },
+];
+var PART3 = [
+  {
+    id: "douleur-abdominale",
+    titre: "Douleur abdominale aiguë",
+    specialite: "Digestif & uro",
+    gravite: "grave",
+    reflexe: "Éliminer d'abord : grossesse extra-utérine, anévrisme rompu, infarctus, occlusion, péritonite. Antalgie précoce, elle ne masque pas l'examen.",
+    motsCles: "douleur abdominale ventre appendicite cholécystite occlusion péritonite",
+    signesGravite: ["Défense/contracture, douleur brutale maximale, hypotension, pâleur", "Vomissements fécaloïdes, arrêt des matières et gaz, distension", "Femme en âge de procréer : test de grossesse systématique", "Sujet âgé, immunodéprimé : signes atténués, gravité sous-estimée"],
+    examen: ["ABCDE, constantes, douleur : siège, irradiation, début, caractère, facteurs", "Palpation, percussion, auscultation, orifices herniaires, toucher rectal si indiqué", "Signes urinaires, gynécologiques, dernières règles, contraception", "ECG si douleur épigastrique ou terrain cardiaque"],
+    bilan: ["β-hCG urinaire/sanguin chez toute femme en âge de procréer", "NFS, CRP, ionogramme, créatinine, lipase, bilan hépatique, lactate si grave", "Bandelette urinaire, ECBU si signes urinaires", "Échographie abdomino-pelvienne ; scanner injecté si doute, gravité ou occlusion/péritonite suspectée"],
+    differentiels: ["Appendicite, cholécystite, angiocholite", "Occlusion, péritonite, ischémie mésentérique", "Grossesse extra-utérine, torsion d'annexe", "Colique néphrétique, pyélonéphrite", "SCA inférieur, acidocétose, pneumonie basale"],
+    cat: [
+      "À jeun si chirurgie possible, VVP, antalgie titrée, antiémétique",
+      "Avis chirurgical précoce si défense, occlusion, instabilité ou doute",
+      "Antibiotique seulement si infection/péritonite suspectée, après avis chirurgical",
+      "Réexamens répétés et tracés : l'évolution oriente plus qu'un examen unique",
+      "Sonde nasogastrique si occlusion avec vomissements",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / SAPRAMOL® IV", dose: "1 g IV en 15 min ou per os q6 h, max 4 g/j", voie: "IV / per os", rythme: "Toutes les 6 h", precautions: "Base antalgique." },
+      { dci: "Morphine titrée", dz: "Morphine ampoules (hospitalier)", dose: "2–3 mg IV q5–10 min jusqu'à soulagement (EVA < 3)", voie: "IV", rythme: "Titration", precautions: "Ne masque pas le diagnostic ; naloxone disponible, surveillance FR/SpO2." },
+      { dci: "Phloroglucinol (spasmes)", dz: "SPASFON®", dose: "80 mg IV ou per os", voie: "IV / per os", rythme: "q8 h", precautions: "Antispasmodique d'appoint." },
+      { dci: "Métoclopramide", dz: "PRIMPERAN®", dose: "10 mg IV", voie: "IV lente", rythme: "q8 h si vomissements", precautions: "Éviter si occlusion complète suspectée sans avis chirurgical." },
+    ],
+    orientation: "Chirurgie viscérale si abdomen chirurgical ou doute persistant ; gynécologie si cause pelvienne ; sortie seulement si douleur expliquée ou résolue, examen rassurant et consignes de retour écrites.",
+    pieges: ["β-hCG oublié = GEU manquée", "Douleur épigastrique du cardiaque = ECG", "Antalgie retardée par crainte de masquer l'examen : infondée"],
+    sources: ["Recommandations douleur abdominale aiguë aux urgences (SFMU)"],
+  },
+  {
+    id: "hemorragie-digestive",
+    titre: "Hémorragie digestive",
+    specialite: "Digestif & uro",
+    gravite: "vital",
+    reflexe: "2 grosses VVP, remplissage, transfusion si choc, IPP IV si haute suspectée, endoscopie après stabilisation.",
+    motsCles: "hématémèse méléna rectorragie ulcère varices transfusion IPP",
+    signesGravite: ["Hématémèse, méléna, rectorragies abondantes", "Hypotension, tachycardie, pâleur, confusion, syncope", "Cirrhose connue (rupture de varices), anticoagulants/AINS"],
+    examen: ["ABCDE, TA couché/debout si possible, FC, conscience", "Toucher rectal (méléna), examen abdominal, signes d'hypertension portale", "Traitements : anticoagulants, antiagrégants, AINS, alcool"],
+    bilan: ["NFS, groupe sanguin + RAI, coagulation, ionogramme, créatinine, bilan hépatique", "ECG si terrain cardiaque ou choc", "Endoscopie haute après stabilisation (urgente si instabilité ou varices)"],
+    differentiels: ["Haute : ulcère, varices œsophagiennes, Mallory-Weiss, gastrite", "Basse : diverticule, angiodysplasie, tumeur, colite, hémorroïdes (diagnostic d'élimination si abondant)"],
+    cat: [
+      "Monitorage, 2 VVP de gros calibre, à jeun, O2 si besoin",
+      "Remplissage cristalloïde ; transfusion si Hb < 7 g/dL (8 g/dL si cardiopathie) ou choc — ne pas surtransfuser le cirrhotique",
+      "IPP IV forte dose si hémorragie haute suspectée",
+      "Cirrhose/varices : vasoactif (terlipressine ou octréotide) + antibiotique prophylactique + endoscopie urgente",
+      "Réversion anticoagulant selon molécule et gravité, avis spécialisé",
+      "Score de Glasgow-Blatchford pour stratifier, sans retarder la réanimation",
+    ],
+    medicaments: [
+      { dci: "Ésoméprazole / Oméprazole IV", dz: "INEXIUM® / MOPRAL®", dose: "80 mg IV bolus, puis 8 mg/h IVSE 72 h si haut risque endoscopique ; sinon 40 mg IV q12 h", voie: "IV / IVSE", rythme: "Bolus puis perfusion ou q12 h", precautions: "Relais oral double dose 2 semaines si ulcère traité endoscopiquement." },
+      { dci: "Terlipressine (varices)", dz: "GLYPRESSINE®", dose: "2 mg IV q4 h le 1er jour, puis 1 mg q4 h (adapter au poids/protocole)", voie: "IV lente", rythme: "Toutes les 4 h", precautions: "Ischémie périphérique/coronaire ; surveillance scope et extrémités." },
+      { dci: "Ceftriaxone (prophylaxie cirrhose)", dz: "ROCEPHINE®", dose: "1 g IV 1×/j, 5–7 jours", voie: "IV", rythme: "Quotidien", precautions: "Réduit infections et récidive hémorragique chez le cirrhotique." },
+      { dci: "Acide tranexamique", dz: "EXACYL®", dose: "Non recommandé en routine dans l'hémorragie digestive (essai HALT-IT négatif)", voie: "—", rythme: "—", precautions: "À réserver à d'autres indications (trauma, post-partum) — voir fiches dédiées." },
+    ],
+    orientation: "Réanimation si choc ; gastro-entérologie pour endoscopie ; chirurgie/radiologie interventionnelle si échec endoscopique.",
+    pieges: ["Hb initiale normale n'exclut pas une hémorragie grave (hémodilution retardée)", "Urée élevée + créatinine normale oriente vers hémorragie haute", "AINS/anticoagulants à rechercher systématiquement"],
+    sources: ["ESGE — Hémorragie digestive haute non variqueuse", "Baveno VII — Hypertension portale"],
+  },
+  {
+    id: "colique-nephretique",
+    titre: "Colique néphrétique",
+    specialite: "Digestif & uro",
+    gravite: "courant",
+    reflexe: "AINS IV en première ligne, antalgie rapide. Fièvre ou rein unique ou anurie = urgence urologique.",
+    motsCles: "colique néphrétique lithiase calcul douleur lombaire kétoprofène",
+    signesGravite: ["Fièvre ≥ 38 °C = obstacle infecté jusqu'à preuve contraire", "Anurie, rein unique, IR, grossesse", "Douleur résistante aux antalgiques, vomissements incoercibles"],
+    examen: ["Douleur lombaire brutale irradiant vers aine/organes génitaux, agitation, nausées", "Constantes, température, bandelette urinaire (hématurie)", "Antécédents lithiase, apports hydriques, traitements"],
+    bilan: ["Bandelette + ECBU si fièvre ou doute", "Créatinine, ionogramme si grave/terrain ; β-hCG si femme", "Scanner abdomino-pelvien sans injection (référence) ou échographie si grossesse/jeune/récidive simple"],
+    differentiels: ["Pyélonéphrite", "Anévrisme aorte abdominale (sujet âgé, hypotension)", "Appendicite, GEU, torsion testiculaire/ovarienne", "Douleur musculo-squelettique"],
+    cat: [
+      "AINS IV dès que possible (traitement de référence), paracétamol associé",
+      "Morphine titrée si douleur persistante malgré AINS",
+      "Pas d'hyperhydratation forcée pendant la crise ; hydratation normale ensuite",
+      "Fièvre/obstacle : antibiotique + drainage urgent (avis urologie)",
+      "Tamisage des urines, analyse du calcul, bilan métabolique à distance, conseils hydratation 2 L/j",
+    ],
+    medicaments: [
+      { dci: "Kétoprofène", dz: "PROFENID®", dose: "100 mg IV en 20 min", voie: "IV", rythme: "Renouvelable q8 h, max 300 mg/j, courte durée", precautions: "Éviter si IR, ulcère, anticoagulant, grossesse, déshydratation." },
+      { dci: "Paracétamol", dz: "PARALGAN® / SAPRAMOL® IV", dose: "1 g IV ou per os q6 h", voie: "IV / per os", rythme: "Toutes les 6 h", precautions: "Association à l'AINS." },
+      { dci: "Morphine titrée", dz: "Morphine ampoules", dose: "2–3 mg IV q5–10 min selon EVA", voie: "IV", rythme: "Titration", precautions: "Si AINS contre-indiqué ou insuffisant." },
+      { dci: "Phloroglucinol", dz: "SPASFON®", dose: "80 mg IV", voie: "IV", rythme: "q8 h", precautions: "Appoint antispasmodique, ne remplace pas l'AINS." },
+    ],
+    orientation: "Urologie en urgence si obstacle infecté, anurie, rein unique ou douleur incontrôlable. Sortie si douleur soulagée, apyrétique, fonction rénale normale, ordonnance et consignes (retour si fièvre).",
+    pieges: ["Colique néphrétique fébrile = drainage, pas seulement antibiotique", "Douleur lombaire + hypotension chez le sujet âgé = anévrisme jusqu'à preuve contraire", "AINS chez déshydraté/IR : corriger d'abord"],
+    sources: ["EAU — Urolithiase", "Recommandations colique néphrétique (SFMU/AFU)"],
+  },
+  {
+    id: "pancreatite",
+    titre: "Pancréatite aiguë",
+    specialite: "Digestif & uro",
+    gravite: "grave",
+    reflexe: "Douleur épigastrique transfixiante + lipase > 3N. Hydratation précoce, antalgie, chercher lithiase/alcool.",
+    motsCles: "pancréatite lipase douleur épigastrique alcool lithiase",
+    signesGravite: ["Douleur épigastrique intense irradiant dans le dos, vomissements", "Hypotension, dyspnée, oligurie, confusion = forme grave", "Ictère + fièvre = angiocholite associée (urgence biliaire)"],
+    examen: ["Constantes, hydratation, examen abdominal, ictère", "Alcool, lithiase connue, hypertriglycéridémie, médicaments, trauma", "Signes de défaillance d'organe"],
+    bilan: ["Lipase (diagnostic si > 3× normale + douleur typique)", "NFS, CRP, ionogramme, créatinine, calcémie, glycémie, bilan hépatique, triglycérides", "Échographie abdominale (lithiase) ; scanner injecté si doute ou gravité, idéalement après 72–96 h pour nécrose", "Gaz du sang si détresse"],
+    differentiels: ["Ulcère perforé", "SCA inférieur", "Occlusion, ischémie mésentérique", "Cholécystite/angiocholite"],
+    cat: [
+      "Hydratation IV précoce et généreuse (Ringer lactate de préférence), réévaluée sur diurèse/TA/hématocrite",
+      "Antalgie multimodale, antiémétique, à jeun initial puis reprise alimentaire précoce dès tolérance",
+      "Pas d'antibiotique prophylactique ; antibiotique si infection prouvée/angiocholite",
+      "Angiocholite ou obstruction biliaire persistante : drainage biliaire urgent (avis gastro/chirurgie)",
+      "Surveillance défaillances : respiratoire, rénale, cardiovasculaire ; score SIRS/CRP à 48 h",
+    ],
+    medicaments: [
+      { dci: "Ringer lactate", dz: "Ringer lactate (hospitalier)", dose: "Bolus 10 ml/kg si hypovolémie, puis 1,5 ml/kg/h, réévaluation q6 h", voie: "IV", rythme: "Perfusion continue adaptée", precautions: "Éviter surcharge chez cardiaque/IR ; cible diurèse > 0,5 ml/kg/h." },
+      { dci: "Paracétamol + Morphine titrée", dz: "SAPRAMOL® IV / Morphine ampoules", dose: "Paracétamol 1 g q6 h ; morphine 2–3 mg IV q5–10 min selon EVA", voie: "IV", rythme: "Titration puis relais", precautions: "Antalgie suffisante, surveillance respiratoire." },
+      { dci: "Métoclopramide", dz: "PRIMPERAN®", dose: "10 mg IV q8 h si vomissements", voie: "IV lente", rythme: "Toutes les 8 h", precautions: "Effets extrapyramidaux." },
+    ],
+    orientation: "Réanimation si défaillance d'organe ; gastro/chirurgie digestive sinon. Cholécystectomie à discuter si origine lithiasique.",
+    pieges: ["Amylase abandonnée : lipase seule", "Scanner trop précoce sous-estime la nécrose", "Hypertriglycéridémie majeure : traitement spécifique, avis spécialisé"],
+    sources: ["Recommandations pancréatite aiguë (AGA/ESGE, SFAR)"],
+  },
+  {
+    id: "polytrauma",
+    titre: "Traumatisme grave / polytraumatisé",
+    specialite: "Traumatologie",
+    gravite: "vital",
+    reflexe: "ABCDE + hémorragie d'abord : compression/garrot, acide tranexamique < 3 h, remplissage limité, bloc opératoire/réa.",
+    motsCles: "polytrauma accident hémorragie choc traumatique tranexamique transfusion",
+    signesGravite: ["Hémorragie externe, hypotension, tachycardie, pâleur, marbrures", "Détresse respiratoire, pneumothorax compressif, volet thoracique", "Glasgow ≤ 8, pupilles asymétriques, déficit focal"],
+    examen: ["A : voies aériennes + rachis cervical protégé ; B : ventilation, SpO2, auscultation ; C : pouls, TA, hémorragies, bassin ; D : Glasgow, pupilles, glycémie ; E : exposition complète, température", "Mécanisme : chute, AVP, plaie pénétrante, éjection, décès sur place", "FAST-écho si disponible : épanchement péritonéal/péricardique, pneumothorax"],
+    bilan: ["Groupe + RAI, NFS, lactate, coagulation, ionogramme, calcémie, gaz du sang", "Radio thorax + bassin au déchocage si instable", "Scanner corps entier si stable ou stabilisé ; ne retarde pas le bloc si instable avec source évidente"],
+    differentiels: ["Choc hémorragique (cause n°1)", "Pneumothorax compressif, tamponnade", "Choc neurogénique (lésion médullaire)", "Hypoglycémie, intoxication associée"],
+    cat: [
+      "Contrôle hémorragie : compression directe, garrot si membre, ceinture pelvienne si fracture du bassin suspectée",
+      "Acide tranexamique dès que possible et < 3 h",
+      "Remplissage limité (hypotension permissive hors trauma crânien : PAS 80–90 mmHg jusqu'au contrôle chirurgical ; si TC grave : PAM ≥ 80 mmHg)",
+      "Transfusion précoce ratio équilibré (CGR/plasma/plaquettes), calcium, prévention hypothermie",
+      "Drainage thoracique si pneumo/hémothorax ; intubation si Glasgow ≤ 8 ou détresse",
+      "Antalgie, antibiotique si plaie ouverte, vaccination antitétanique, avis chirurgical/réa immédiats",
+    ],
+    medicaments: [
+      { dci: "Acide tranexamique", dz: "EXACYL®", dose: "1 g IV en 10 min, puis 1 g IVSE sur 8 h", voie: "IV lente puis IVSE", rythme: "Début < 3 h du trauma (idéal < 1 h)", precautions: "Inutile voire délétère après 3 h." },
+      { dci: "Morphine titrée / Kétamine (analgésie)", dz: "Morphine ampoules / KETALAR®", dose: "Morphine 2–3 mg IV q5–10 min ; kétamine 0,2–0,3 mg/kg IV si choc (avis senior)", voie: "IV", rythme: "Titration", precautions: "Surveillance respiratoire et hémodynamique." },
+      { dci: "Calcium (transfusion massive)", dz: "Gluconate/chlorure de calcium ampoules", dose: "1 g IV, répété selon calcémie ionisée", voie: "IV lente", rythme: "Selon bilan", precautions: "Hypocalcémie aggrave la coagulopathie." },
+      { dci: "Céfazoline (plaie ouverte / fracture ouverte)", dz: "Céfazoline générique", dose: "2 g IV, puis 1 g q8 h (adapter)", voie: "IV", rythme: "Toutes les 8 h", precautions: "Élargir si souillure majeure, avis chirurgical." },
+    ],
+    orientation: "Déchocage/réanimation, bloc opératoire ou radiologie interventionnelle selon source. Transfert vers centre de traumatologie si plateau insuffisant, après stabilisation minimale.",
+    pieges: ["Hypothermie + acidose + coagulopathie = triade létale : réchauffer activement", "Remplissage massif avant contrôle de l'hémorragie dilue et aggrave", "Trauma crânien associé : l'hypotension permissive ne s'applique pas"],
+    sources: ["European Guideline on Management of Major Bleeding and Coagulopathy", "ATLS"],
+  },
+  {
+    id: "trauma-cranien",
+    titre: "Traumatisme crânien léger à modéré",
+    specialite: "Traumatologie",
+    gravite: "grave",
+    reflexe: "Glasgow, pupilles, anticoagulants. Scanner si critères d'alarme ; consignes écrites de surveillance si sortie.",
+    motsCles: "trauma crânien Glasgow scanner commotion anticoagulant",
+    signesGravite: ["Glasgow < 15 persistant, vomissements répétés, convulsions", "Signes de fracture du crâne : otorrhée/rhinorrhée, hématome périorbitaire, embarrure", "Déficit focal, trouble de conscience, anticoagulant/antiagrégant, âge > 65 ans"],
+    examen: ["ABCDE, Glasgow, pupilles, motricité, glycémie", "Mécanisme, perte de connaissance, amnésie, convulsions, alcool/toxiques", "Plaies du scalp, rachis cervical (douleur, critères d'imagerie), examen complet"],
+    bilan: ["Scanner cérébral si critères (Glasgow < 15 à 2 h, suspicion fracture, vomissements ≥ 2, âge ≥ 65, mécanisme dangereux, anticoagulant…)", "Biologie si grave ou chirurgie envisagée", "Radio/scanner rachis cervical si douleur ou mécanisme à risque"],
+    differentiels: ["Hypoglycémie, intoxication alcoolique", "AVC ayant provoqué la chute", "Crise d'épilepsie inaugurale"],
+    cat: [
+      "Surveillance neurologique rapprochée, tête surélevée 30° si conscience altérée",
+      "Antalgie, antiémétique ; suture des plaies du scalp (hémorragiques)",
+      "Anticoagulant + scanner positif ou risque élevé : réversion selon avis neurochirurgical",
+      "Sortie si Glasgow 15, scanner normal ou non indiqué, entourage fiable, consignes écrites 24–48 h",
+      "Repos relatif 24–48 h puis reprise progressive ; pas de sport de contact avant avis si commotion",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h, max 4 g/j", voie: "Per os / IV", rythme: "Toutes les 6 h", precautions: "Éviter AINS si hémorragie intracrânienne suspectée/confirmée." },
+      { dci: "Ondansétron", dz: "ZOPHREN®", dose: "4 mg IV ou per os", voie: "IV lente / per os", rythme: "q8 h si vomissements", precautions: "Allonge QT." },
+    ],
+    orientation: "Neurochirurgie si lésion chirurgicale ; surveillance hospitalière si scanner anormal, anticoagulant à risque ou entourage absent. Consignes écrites systématiques.",
+    pieges: ["Alcool masque l'évaluation : réexaminer après dégrisement", "Sujet âgé anticoagulé : hématome sous-dural retardé possible, consignes prolongées", "Vomissements répétés chez l'enfant : scanner à discuter selon critères pédiatriques"],
+    sources: ["SFMU — Traumatisme crânien léger (Glasgow 13–15)"],
+  },
+  {
+    id: "brulure",
+    titre: "Brûlure",
+    specialite: "Traumatologie",
+    gravite: "grave",
+    reflexe: "Refroidir à l'eau tempérée 20 min, évaluer surface/profondeur, remplissage si > 15–20 %, antalgie, centre de brûlés si critères.",
+    motsCles: "brûlure surface Parkland refroidissement pansement",
+    signesGravite: ["Surface > 15 % adulte (10 % enfant/personne âgée), 3e degré étendu", "Face, mains, pieds, périnée, articulations, brûlure circonférentielle", "Inhalation de fumées : suie, voix rauque, brûlure faciale, espace clos", "Brûlure électrique/chimique, explosion associée"],
+    examen: ["ABCDE, voies aériennes si inhalation (intubation précoce avant œdème)", "Surface : règle des 9 de Wallace (adulte), paume du patient ≈ 1 %", "Profondeur : 1er (érythème), 2e superficiel (phlyctènes, douloureux), 2e profond, 3e (blanc/brun, insensible)", "Circonstances, tétanos, comorbidités, lésions associées"],
+    bilan: ["NFS, ionogramme, créatinine, lactate, gaz du sang + carboxyhémoglobine si fumées", "ECG si brûlure électrique ; CPK si électrique/écrasement"],
+    differentiels: ["Érythème solaire étendu", "Dermatose bulleuse", "Cellulite / fasciite (douleur disproportionnée)"],
+    cat: [
+      "Refroidissement eau 15–25 °C pendant 20 min, idéalement dans les 3 h ; retirer vêtements/bijoux non adhérents",
+      "Couvrir stérile, réchauffer le reste du corps (hypothermie fréquente)",
+      "Remplissage si > 15–20 % : formule de Parkland modifiée (2–4 ml × kg × % brûlé/24 h, moitié en 8 h) titrée sur diurèse 0,5 ml/kg/h",
+      "Antalgie multimodale, sédation pour pansements si besoin",
+      "Pas d'antibiotique prophylactique ; vaccination antitétanique à jour",
+      "Avis centre de brûlés précoce si critères de gravité",
+    ],
+    medicaments: [
+      { dci: "Morphine titrée", dz: "Morphine ampoules", dose: "2–3 mg IV q5–10 min selon EVA", voie: "IV", rythme: "Titration", precautions: "Douleur souvent intense lors des pansements : prémédication." },
+      { dci: "Paracétamol", dz: "SAPRAMOL® IV / PARALGAN®", dose: "1 g q6 h, max 4 g/j", voie: "IV / per os", rythme: "Toutes les 6 h", precautions: "Base antalgique." },
+      { dci: "Ringer lactate (remplissage)", dz: "Ringer lactate (hospitalier)", dose: "2–4 ml/kg/% de surface brûlée sur 24 h, moitié les 8 premières heures", voie: "IV", rythme: "Débit titré sur diurèse", precautions: "Sonde urinaire si brûlure étendue ; réévaluation horaire." },
+    ],
+    orientation: "Centre de brûlés si surface/profondeur/localisation à risque, inhalation, électrique/chimique. Sinon chirurgie/médecine selon surface et douleur.",
+    pieges: ["Glace interdite (aggrave les lésions)", "Inhalation de fumées : œdème des voies aériennes retardé, intuber tôt si doute", "Brûlure circonférentielle de membre : syndrome de loge, avis chirurgical urgent"],
+    sources: ["Recommandations brûlure grave (SFAR/SFMU)"],
+  },
+  {
+    id: "plaie-tetanos",
+    titre: "Plaie — suture et prévention du tétanos",
+    specialite: "Traumatologie",
+    gravite: "courant",
+    reflexe: "Laver abondamment, explorer, anesthésie locale, suture si indiqué, statut vaccinal antitétanique à chaque plaie.",
+    motsCles: "plaie suture tétanos vaccin immunoglobuline morsure",
+    signesGravite: ["Hémorragie active, plaie profonde, corps étranger, atteinte tendon/nerf/articulation", "Morsure (humain/animal), plaie souillée, délai > 6–8 h", "Diabète, immunodépression, artériopathie (pied)"],
+    examen: ["Mécanisme, heure, souillure, corps étranger, statut vaccinal tétanos", "Vasculo-nerveux en aval, mobilité tendineuse, sensibilité", "Radio si corps étranger suspecté, plaie articulaire ou fracture associée"],
+    bilan: ["Radio si indiquée ; pas de biologie systématique", "Glycémie si diabétique et plaie du pied"],
+    differentiels: ["Plaie pénétrante thorax/abdomen (avis chirurgical, ne pas explorer à l'aveugle)", "Fracture ouverte", "Syndrome de loge"],
+    cat: [
+      "Lavage abondant au sérum physiologique/eau propre, détersion des tissus dévitalisés",
+      "Anesthésie locale, exploration, suture plan par plan si plaie propre et récente ; pansement gras si superficielle",
+      "Antibiotique seulement si morsure à risque, plaie très souillée, immunodéprimé, atteinte articulaire/tendineuse",
+      "Tétanos : rappel vaccinal si > 10 ans (plaie propre) ou > 5 ans (plaie à risque) ; immunoglobulines si non vacciné/inconnu et plaie à risque",
+      "Morsure animale : évaluer rage (contexte algérien : chien errant), avis et vaccination selon protocole local/DSP, déclaration",
+      "Consignes : surveillance infection, ablation fils 5–7 j visage, 10–14 j ailleurs",
+    ],
+    medicaments: [
+      { dci: "Lidocaïne 1 % (anesthésie locale)", dz: "XYLOCAINE®", dose: "Infiltration, max 3–4 mg/kg sans adrénaline (7 mg/kg avec adrénaline)", voie: "Infiltration locale", rythme: "Dose unique", precautions: "Aspirer avant injection ; prudence extrémités pour l'adrénaline selon protocole local." },
+      { dci: "Amoxicilline-acide clavulanique (morsure à risque)", dz: "AUGMENTIN®", dose: "1 g/125 mg per os q8 h, 5 jours (prophylaxie) à 7–10 jours (infection)", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Choix de référence pour morsures humaines/animales." },
+      { dci: "Vaccin antitétanique / Immunoglobulines humaines", dz: "Vaccin dT / GAMMATETANOS®", dose: "Rappel 0,5 ml IM ; immunoglobulines 250 UI IM si indiquées (site différent)", voie: "IM", rythme: "Dose unique aux urgences", precautions: "Vérifier carnet vaccinal ; schéma complet à organiser si non vacciné." },
+    ],
+    orientation: "Chirurgie de la main/orthopédie si atteinte tendineuse, nerveuse, articulaire ou vasculaire. Sortie avec consignes écrites sinon.",
+    pieges: ["Plaie du pied chez le diabétique : toujours à risque", "Corps étranger végétal/métal : radio puis exploration", "Rage : ne jamais banaliser une morsure de chien errant en Algérie"],
+    sources: ["Calendrier vaccinal et prophylaxie antitétanique", "Recommandations plaies aux urgences (SFMU)"],
+  },
+];
+var PART4 = [
+  {
+    id: "bronchiolite",
+    titre: "Bronchiolite du nourrisson",
+    specialite: "Pédiatrie",
+    gravite: "grave",
+    reflexe: "Désobstruction nasale, évaluation respiratoire et alimentaire, O2 si SpO2 < 92 %. Pas d'antibiotique ni de corticoïde en routine.",
+    motsCles: "bronchiolite nourrisson VRS sifflement désobstruction",
+    signesGravite: ["Âge < 6 semaines, prématurité, cardiopathie, immunodépression", "Apnées, SpO2 < 92 %, FR > 60/min, signes de lutte majeurs", "Alimentation < 50 % des apports habituels, déshydratation, trouble de conscience"],
+    examen: ["Constantes, SpO2, FR, signes de lutte, auscultation (sibilants/crépitants)", "Alimentation, poids, hydratation, température", "Contexte épidémique hivernal, fratrie, tabagisme passif"],
+    bilan: ["Aucun examen systématique si forme typique", "Radio/biologie seulement si doute, gravité ou évolution atypique", "Test VRS selon protocole local et isolement"],
+    differentiels: ["Asthme du nourrisson (récidives, atopie)", "Pneumonie", "Corps étranger", "Cardiopathie (souffle, hépatomégalie)"],
+    cat: [
+      "Désobstruction rhinopharyngée au sérum physiologique avant repas et coucher",
+      "Fractionner l'alimentation, surveillance des apports et du poids",
+      "O2 si SpO2 < 92 % ; hydratation IV/NG si alimentation insuffisante",
+      "Pas de kinésithérapie respiratoire systématique, pas de bronchodilatateur/corticoïde/antibiotique en routine",
+      "Consignes parentales écrites : signes d'alerte, couchage dorsal, environnement sans tabac",
+    ],
+    medicaments: [
+      { dci: "Sérum physiologique 0,9 %", dz: "Sérum physiologique unidoses", dose: "Lavage nasal avant chaque repas", voie: "Nasale", rythme: "Pluriquotidien", precautions: "Technique douce, tête tournée sur le côté." },
+      { dci: "Paracétamol", dz: "SAPRAMOL® / DOLIPRANE® pédiatrique", dose: "15 mg/kg per os q6 h, max 60 mg/kg/j", voie: "Per os", rythme: "Toutes les 6 h si fièvre/inconfort", precautions: "Dose selon poids du jour, seringue graduée." },
+    ],
+    orientation: "Hospitalisation si critères de gravité, âge < 6 semaines avec signes, alimentation insuffisante ou contexte social fragile. Réanimation si apnées ou détresse majeure.",
+    pieges: ["Apnées parfois inaugurales chez le très jeune nourrisson", "Antibiotique « au cas où » inutile et délétère", "Réévaluation alimentaire : c'est souvent elle qui décide l'hospitalisation"],
+    sources: ["HAS — Bronchiolite aiguë du nourrisson"],
+  },
+  {
+    id: "asthme-enfant",
+    titre: "Crise d'asthme de l'enfant",
+    specialite: "Pédiatrie",
+    gravite: "grave",
+    reflexe: "Salbutamol inhalé répété (chambre d'inhalation ou nébulisation selon gravité), corticoïde oral précoce, O2 titré.",
+    motsCles: "asthme enfant crise salbutamol ventoline corticoïde poids",
+    signesGravite: ["Parole difficile, FR élevée pour l'âge, tirage, SpO2 < 92 %", "Silence auscultatoire, cyanose, épuisement, trouble de conscience", "Antécédent de réanimation/intubation, corticoïdes récents"],
+    examen: ["Constantes, SpO2, FR, parole/alimentation, signes de lutte", "Auscultation, DEP si âge ≥ 6 ans et état le permet", "Déclenchant, traitement de fond, technique d'inhalation, plan d'action existant"],
+    bilan: ["Gaz du sang seulement si grave ou mauvaise réponse", "Radio si doute (pneumothorax, pneumonie) ou asymétrie"],
+    differentiels: ["Bronchiolite (nourrisson)", "Corps étranger", "Anaphylaxie", "Pneumonie"],
+    cat: [
+      "O2 pour SpO2 94–98 %",
+      "Salbutamol : 4–10 bouffées via chambre d'inhalation q20 min × 3, ou nébulisation si grave",
+      "Corticoïde oral précoce ; ipratropium nébulisé si grave",
+      "Sulfate de magnésium IV si grave/résistant, avis réanimation pédiatrique",
+      "Réévaluation à 1 h ; sortie avec corticoïde 3–5 jours, plan d'action écrit, technique vérifiée",
+    ],
+    medicaments: [
+      { dci: "Salbutamol spray + chambre d'inhalation", dz: "VENTOLINE® 100 µg/bouffée", dose: "4–10 bouffées selon gravité et âge (1 bouffée à la fois, 5 respirations)", voie: "Inhalée", rythme: "q20 min × 3 la 1re heure, puis selon réponse", precautions: "Chambre adaptée à l'âge, masque étanche chez le petit." },
+      { dci: "Salbutamol nébulisation", dz: "VENTOLINE® solution nébulisation", dose: "2,5 mg si < 20 kg ; 5 mg si ≥ 20 kg", voie: "Nébulisation O2", rythme: "q20 min × 3 puis q1–4 h", precautions: "Tachycardie, tremblements." },
+      { dci: "Prednisolone", dz: "SOLUPRED®", dose: "1–2 mg/kg per os (max 40 mg) 1×/j", voie: "Per os", rythme: "Quotidien, 3–5 jours", precautions: "Donner tôt ; vomissement = voie IV (méthylprednisolone 1 mg/kg)." },
+      { dci: "Ipratropium nébulisation", dz: "ATROVENT®", dose: "0,25 mg si < 20 kg ; 0,5 mg si ≥ 20 kg", voie: "Nébulisation", rythme: "q20 min × 3 la 1re heure si grave", precautions: "Mélangé au salbutamol." },
+      { dci: "Sulfate de magnésium", dz: "Sulfate de magnésium ampoules", dose: "40 mg/kg IV en 20 min (max 2 g)", voie: "IV lente", rythme: "Dose unique", precautions: "Si grave ou réponse insuffisante ; surveillance TA." },
+    ],
+    orientation: "Hospitalisation si SpO2 < 92 % persistante, besoin répété de bronchodilatateur < 4 h, épuisement ou contexte fragile. Réanimation si menace vitale.",
+    pieges: ["Chambre d'inhalation bien utilisée = nébulisation pour les formes non graves", "Corticoïde retardé = rechute précoce", "Toujours vérifier technique et observance du traitement de fond avant sortie"],
+    sources: ["GINA — Asthme enfant 2025"],
+  },
+  {
+    id: "convulsion-febrile",
+    titre: "Convulsion fébrile de l'enfant",
+    specialite: "Pédiatrie",
+    gravite: "grave",
+    reflexe: "Protéger, chronométrer, diazépam rectal/IV si > 5 min. Chercher la cause de la fièvre, éliminer méningite.",
+    motsCles: "convulsion fébrile enfant fièvre diazépam méningite",
+    signesGravite: ["Âge < 6 mois ou > 5 ans, crise focale, > 15 min, répétée en 24 h (complexe)", "Trouble de conscience persistant, purpura, raideur de nuque, fontanelle bombante", "Déficit post-critique prolongé"],
+    examen: ["ABCDE, température, glycémie capillaire, conscience post-critique", "Recherche foyer infectieux : ORL, poumon, urine, peau (purpura)", "Vaccinations, antécédents convulsions/épilepsie familiale, développement"],
+    bilan: ["Selon âge et signes : ECBU, NFS/CRP, ionogramme/glycémie si complexe", "Ponction lombaire si suspicion méningite, âge < 12 mois avec signes, ou antibiotique préalable masquant", "Pas d'imagerie systématique si simple et récupération complète"],
+    differentiels: ["Méningite/encéphalite", "Hypoglycémie, trouble ionique", "Épilepsie inaugurale", "Frissons/rigidité fébrile (pas une convulsion)"],
+    cat: [
+      "Pendant la crise : protéger, PLS, ne rien mettre dans la bouche, chronométrer",
+      "Crise > 5 min : diazépam rectal ou IV (midazolam buccal selon disponibilité), renouvelable 1 fois",
+      "Antipyrétique pour le confort (ne prévient pas la récidive convulsive)",
+      "Traiter la cause infectieuse ; antibiotique si méningite suspectée sans délai",
+      "Éducation parentale : conduite à tenir, diazépam rectal à domicile si prescrit, quand appeler",
+    ],
+    medicaments: [
+      { dci: "Diazépam rectal / IV", dz: "VALIUM®", dose: "0,5 mg/kg rectal (max 10 mg) ou 0,3 mg/kg IV lent", voie: "Rectale / IV", rythme: "Renouvelable 1 fois après 5–10 min", precautions: "Surveillance respiratoire ; noter l'heure d'administration." },
+      { dci: "Midazolam buccal (alternative)", dz: "BUCCOLAM® / HYPNOVEL®", dose: "Selon âge/poids : 2,5 mg (6–12 mois) à 10 mg (> 10 ans)", voie: "Buccale", rythme: "Dose unique", precautions: "Selon disponibilité locale et protocole pédiatrique." },
+      { dci: "Paracétamol", dz: "SAPRAMOL® / DOLIPRANE® pédiatrique", dose: "15 mg/kg per os q6 h, max 60 mg/kg/j", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Confort, pas de prévention des convulsions." },
+    ],
+    orientation: "Hospitalisation si complexe, âge < 12–18 mois selon contexte, cause infectieuse grave ou récupération incomplète. Sortie si simple, enfant récupéré, cause bénigne et parents informés.",
+    pieges: ["Antipyrétiques ne préviennent pas les convulsions fébriles : le dire aux parents", "Antibiotique récent peut masquer une méningite", "Crise focale ou prolongée ≠ convulsion fébrile simple"],
+    sources: ["Recommandations convulsions fébriles (SFP/AAP)"],
+  },
+  {
+    id: "deshydratation-nourrisson",
+    titre: "Gastro-entérite / déshydratation du nourrisson",
+    specialite: "Pédiatrie",
+    gravite: "grave",
+    reflexe: "Évaluer perte de poids et signes de choc. SRO si possible ; remplissage IV si choc ou échec oral.",
+    motsCles: "déshydratation nourrisson diarrhée vomissements SRO gastro-entérite",
+    signesGravite: ["Perte de poids > 10 %, pli cutané persistant, fontanelle déprimée, yeux creux", "Trouble de conscience, extrémités froides, pouls faible, oligurie = choc", "Âge < 3 mois, vomissements incoercibles, sang dans les selles, fièvre élevée"],
+    examen: ["Poids du jour vs poids habituel (perte %), constantes, conscience, hydratation", "Selles/vomissements : nombre, sang, fièvre, apports, diurèse (couches)", "Recherche foyer associé, otite, infection urinaire"],
+    bilan: ["Ionogramme, créatinine, glycémie si déshydratation modérée/grave ou IV", "ECBU si fièvre sans foyer chez le petit nourrisson", "Pas de coproculture systématique (sang, voyage, épidémie, immunodépression)"],
+    differentiels: ["Infection urinaire / sepsis", "Invagination intestinale (douleurs paroxystiques, selles sanglantes)", "Sténose du pylore (vomissements en jet, 3–8 semaines)", "Acidocétose diabétique inaugurale"],
+    cat: [
+      "Choc : bolus NaCl 0,9 % 20 ml/kg IV rapide, réévaluer, répéter si besoin, avis réa pédiatrique",
+      "Déshydratation légère/modérée : SRO 50–100 ml/kg sur 4 h par petites quantités fréquentes, poursuite alimentation/allaitement",
+      "Échec oral ou grave : perfusion IV selon ionogramme et perte estimée",
+      "Antiémétique (ondansétron) peut aider la réhydratation orale selon protocole local",
+      "Pas d'antidiarrhéique chez le nourrisson ; antibiotique seulement si indication précise",
+      "Consignes écrites : SRO après chaque selle liquide, signes de retour",
+    ],
+    medicaments: [
+      { dci: "Solution de réhydratation orale (SRO)", dz: "SRO sachets (pharmacie)", dose: "50 ml/kg (légère) à 100 ml/kg (modérée) sur 4 h, puis 10 ml/kg par selle liquide", voie: "Per os, petites gorgées", rythme: "Continu sur 4 h puis entretien", precautions: "Ne pas utiliser sodas/jus purs ; eau de riz non équivalente." },
+      { dci: "NaCl 0,9 % (bolus si choc)", dz: "Sérum salé isotonique", dose: "20 ml/kg IV en 15–30 min, renouvelable", voie: "IV rapide", rythme: "Bolus réévalués", precautions: "Surveiller surcharge, surtout cardiopathie." },
+      { dci: "Ondansétron", dz: "ZOPHREN®", dose: "0,15 mg/kg per os ou IV (max 4 mg)", voie: "Per os / IV", rythme: "Dose unique aux urgences", precautions: "Peut augmenter les selles ; QT." },
+      { dci: "Paracétamol", dz: "SAPRAMOL® pédiatrique", dose: "15 mg/kg q6 h, max 60 mg/kg/j", voie: "Per os", rythme: "Toutes les 6 h si fièvre", precautions: "Selon poids du jour." },
+    ],
+    orientation: "Hospitalisation si déshydratation modérée/grave, échec SRO, âge < 3 mois fébrile, trouble ionique ou contexte social fragile.",
+    pieges: ["Le poids est l'examen clé : toujours peser et comparer", "Diarrhée + fièvre chez le petit nourrisson : infection urinaire/sepsis à éliminer", "Selles sanglantes + douleurs paroxystiques = invagination jusqu'à preuve contraire"],
+    sources: ["ESPGHAN — Gastro-entérite aiguë de l'enfant", "HAS — Déshydratation du nourrisson"],
+  },
+  {
+    id: "fievre-nourrisson",
+    titre: "Fièvre du nourrisson < 3 mois",
+    specialite: "Pédiatrie",
+    gravite: "grave",
+    reflexe: "Fièvre ≥ 38 °C avant 3 mois = bilan infectieux complet et avis pédiatrique ; antibiotique sans délai si < 1 mois ou état altéré.",
+    motsCles: "fièvre nourrisson nouveau-né infection bactérienne ECBU PL",
+    signesGravite: ["Âge < 28 jours, température ≥ 38 °C", "Hypothermie, apnées, geignement, teint gris, purpura", "Alimentation diminuée, irritabilité ou somnolence, fontanelle bombante"],
+    examen: ["Constantes complètes, SpO2, glycémie, examen complet déshabillé", "Grossesse/accouchement, streptocoque B, rupture membranes, vaccinations, contage", "Alimentation, poids, diurèse"],
+    bilan: ["NFS, CRP (± procalcitonine selon protocole), hémocultures, ECBU par sondage/collecteur propre selon protocole", "Ponction lombaire selon âge et état (systématique < 28 jours fébrile dans la plupart des protocoles)", "Radio thorax si signes respiratoires ; selles si diarrhée"],
+    differentiels: ["Infection urinaire (cause bactérienne la plus fréquente)", "Méningite, bactériémie, pneumonie", "Infection virale (VRS, entérovirus, herpès néonatal)"],
+    cat: [
+      "Ne pas retarder l'antibiotique si état altéré ou âge < 28 jours après prélèvements",
+      "Antibiothérapie probabiliste IV adaptée à l'âge (céfotaxime/ceftriaxone + amoxicilline si Listeria, + gentamicine selon protocole ; aciclovir si herpès suspecté)",
+      "Surveillance rapprochée, hydratation, antipyrétique selon poids",
+      "Isolement et recherche contage ; information parentale claire",
+    ],
+    medicaments: [
+      { dci: "Céfotaxime / Ceftriaxone", dz: "CLAFORAN® / ROCEPHINE®", dose: "Céfotaxime 50 mg/kg IV q6–8 h selon âge ; ceftriaxone 50–100 mg/kg/j selon protocole", voie: "IV", rythme: "Toutes les 6–24 h selon molécule/âge", precautions: "Éviter ceftriaxone si ictère néonatal/calcium IV ; suivre protocole pédiatrique local." },
+      { dci: "Amoxicilline (couverture Listeria/entérocoque)", dz: "CLAMOXYL®", dose: "50 mg/kg IV q6 h (100 mg/kg/dose si méningite suspectée selon protocole)", voie: "IV", rythme: "Toutes les 6 h", precautions: "Chez le nouveau-né et si méningite possible." },
+      { dci: "Gentamicine", dz: "GENTALLINE® / S-GENTA®", dose: "4–5 mg/kg IV 1×/j (intervalle selon âge gestationnel/postnatal)", voie: "IV 30 min", rythme: "Quotidien ou espacé selon âge", precautions: "Dosages, fonction rénale, audition." },
+      { dci: "Aciclovir (si herpès suspecté)", dz: "ZOVIRAX® IV", dose: "20 mg/kg IV q8 h, perfusion 1 h + hydratation", voie: "IVSE", rythme: "Toutes les 8 h", precautions: "Vésicules, convulsions, hépatite, mère herpès génital." },
+    ],
+    orientation: "Hospitalisation en pédiatrie/néonatologie systématique avant 1 mois fébrile ; selon bilan et état entre 1 et 3 mois, avis pédiatrique obligatoire.",
+    pieges: ["Un nourrisson « qui va bien » peut avoir une infection bactérienne grave", "Antipyrétique qui fait baisser la fièvre ne rassure pas sur la cause", "Herpès néonatal : aciclovir précoce si doute, sans attendre la PCR"],
+    sources: ["Recommandations fièvre du nourrisson (SFP/AAP)"],
+  },
+  {
+    id: "eclampsie",
+    titre: "Prééclampsie grave / éclampsie",
+    specialite: "Obstétrique",
+    gravite: "vital",
+    reflexe: "HTA + grossesse ≥ 20 SA : sulfate de magnésium si grave/convulsions, contrôle TA, avis obstétrical urgent — le traitement définitif est l'accouchement.",
+    motsCles: "éclampsie prééclampsie grossesse HTA sulfate magnésium convulsion",
+    signesGravite: ["TA ≥ 160/110 mmHg, céphalées, troubles visuels, douleur épigastrique/barre", "Protéinurie, oligurie, œdèmes, hyperréflexie, convulsions = éclampsie", "HELLP : hémolyse, cytolyse hépatique, thrombopénie"],
+    examen: ["ABCDE, TA répétée, conscience, réflexes, diurèse (sonde si grave)", "Âge gestationnel, mouvements fœtaux, contractions, métrorragies, rupture membranes", "Bruits du cœur fœtal / monitoring dès que mère stabilisée"],
+    bilan: ["NFS-plaquettes, bilan hépatique, créatinine, ionogramme, coagulation, groupe sanguin", "Protéinurie (bandelette puis quantification), ECBU", "Échographie obstétricale, Doppler selon avis"],
+    differentiels: ["HTA chronique/gestationnelle simple", "Épilepsie, AVC, méningite (convulsions)", "Stéatose hépatique aiguë gravidique, hépatite"],
+    cat: [
+      "Alerter obstétricien, anesthésiste, réanimation ; transfert maternité adaptée si besoin",
+      "Éclampsie : protéger voies aériennes, PLS, O2, sulfate de magnésium IV (traitement de référence, pas benzodiazépine en 1re intention)",
+      "Contrôle TA si ≥ 160/110 : nicardipine ou labétalol IV titrés, baisse progressive",
+      "Restriction hydrique prudente (risque OAP), surveillance diurèse et réflexes sous magnésium",
+      "Corticoïdes pour maturation fœtale si prématurité selon avis obstétrical, sans retarder un accouchement nécessaire",
+      "Décision d'accouchement selon gravité et terme — seule thérapeutique curative",
+    ],
+    medicaments: [
+      { dci: "Sulfate de magnésium", dz: "Sulfate de magnésium ampoules", dose: "4 g IV en 20 min, puis 1 g/h IVSE (adapter fonction rénale)", voie: "IV / IVSE", rythme: "Charge puis entretien 24 h après dernière convulsion/accouchement", precautions: "Surveiller réflexes rotuliens, FR, diurèse ; antidote : gluconate de calcium 1 g IV si toxicité." },
+      { dci: "Nicardipine", dz: "LOXEN® IV", dose: "1–3 mg/h IVSE titrée", voie: "IVSE", rythme: "Perfusion titrée, cible TA < 160/110 sans chute brutale", precautions: "Surveillance TA q15 min et rythme fœtal." },
+      { dci: "Labétalol (alternative)", dz: "TRANDATE®", dose: "20 mg IV lent, puis paliers ou 0,5–2 mg/min IVSE selon protocole", voie: "IV", rythme: "Titration", precautions: "Éviter si asthme, bradycardie, IC." },
+      { dci: "Bétaméthasone (maturation fœtale)", dz: "CELESTENE®", dose: "12 mg IM, renouvelé à 24 h (2 doses)", voie: "IM", rythme: "q24 h × 2", precautions: "Selon terme et avis obstétrical ; hyperglycémie maternelle." },
+    ],
+    orientation: "Maternité niveau adapté / réanimation si éclampsie, HELLP, OAP ou trouble de conscience. Surveillance post-partum prolongée : l'éclampsie peut survenir après l'accouchement.",
+    pieges: ["Convulsion chez une femme enceinte = éclampsie jusqu'à preuve contraire", "TA « seulement » 150/100 avec signes fonctionnels = grave", "Magnésium : perte des réflexes = surdosage, arrêter et doser"],
+    sources: ["Recommandations prééclampsie (SFAR/CNGOF, ACOG)"],
+  },
+  {
+    id: "hemorragie-postpartum",
+    titre: "Hémorragie du post-partum",
+    specialite: "Obstétrique",
+    gravite: "vital",
+    reflexe: "Massage utérin, ocytocine IV, acide tranexamique < 3 h, remplissage/transfusion, avis obstétrical immédiat.",
+    motsCles: "hémorragie post-partum accouchement ocytocine syntocinon atonie",
+    signesGravite: ["Pertes ≥ 500 ml voie basse / ≥ 1 000 ml césarienne, ou tout saignement avec instabilité", "Utérus mou (atonie), rétention placentaire, déchirure, coagulopathie", "Tachycardie, hypotension, pâleur — choc parfois retardé"],
+    examen: ["ABCDE, constantes, quantification des pertes (sac collecteur, pesée)", "Tonus utérin, placenta complet ?, filière génitale, vessie (sondage)", "Groupe sanguin, antécédents, anticoagulants"],
+    bilan: ["NFS, coagulation/fibrinogène, groupe + RAI, lactate, calcémie si transfusion", "Échographie si rétention suspectée, sans retarder les gestes"],
+    differentiels: ["Atonie utérine (cause n°1)", "Rétention placentaire / placenta accreta", "Déchirure cervico-vaginale, rupture utérine", "Coagulopathie (CIVD, HELLP, embolie amniotique)"],
+    cat: [
+      "Appeler obstétricien/anesthésiste, 2 VVP, O2, sondage vésical, massage utérin",
+      "Ocytocine IV lente puis perfusion ; révision utérine/placentaire selon cause",
+      "Acide tranexamique 1 g IV dès que possible et < 3 h",
+      "Remplissage, transfusion précoce si choc, fibrinogène selon bilan (avis réa)",
+      "Utérotonique de 2e ligne (sulprostone) si atonie persistante ; gestes chirurgicaux/embolisation si échec",
+      "Antibioprophylaxie si manœuvres intra-utérines selon protocole",
+    ],
+    medicaments: [
+      { dci: "Ocytocine", dz: "SYNTOCINON®", dose: "5–10 UI IV lente (sur 1–2 min), puis 10–20 UI dans 500 ml en perfusion titrée", voie: "IV lente puis IVSE", rythme: "Bolus prudent puis entretien", precautions: "Bolus rapide = hypotension/tachycardie ; surveillance TA." },
+      { dci: "Acide tranexamique", dz: "EXACYL®", dose: "1 g IV en 10 min ; 2e dose 1 g si saignement persistant après 30 min ou reprise", voie: "IV lente", rythme: "Début < 3 h de l'accouchement", precautions: "Essai WOMAN : bénéfice si précoce." },
+      { dci: "Sulprostone (2e ligne atonie)", dz: "NALADOR®", dose: "500 µg IVSE sur 1 h selon protocole, max 1 500 µg/24 h", voie: "IVSE", rythme: "Perfusion titrée", precautions: "Contre-indications cardiovasculaires ; avis obstétrical/réa." },
+      { dci: "Misoprostol (si ocytocine indisponible)", dz: "CYTOTEC® / génériques", dose: "600–800 µg per os ou rectal selon protocole", voie: "Per os / rectale", rythme: "Dose unique", precautions: "Fièvre, frissons ; ne remplace pas l'ocytocine quand disponible." },
+    ],
+    orientation: "Bloc obstétrical/réanimation. Surveillance rapprochée au moins 2 h après stabilisation, Hb de contrôle, fer IV/oral selon pertes.",
+    pieges: ["Quantifier les pertes : l'estimation visuelle sous-estime toujours", "Vessie pleine entretient l'atonie : sonder", "Coagulopathie précoce : fibrinogène bas = gravité, avis réa"],
+    sources: ["CNGOF/SFAR — Hémorragie du post-partum", "WOMAN trial — Tranexamique"],
+  },
+  {
+    id: "geu",
+    titre: "Métrorragies de début de grossesse / GEU",
+    specialite: "Obstétrique",
+    gravite: "grave",
+    reflexe: "Toute douleur pelvienne + métrorragies + β-hCG positif = GEU jusqu'à preuve contraire. Instabilité = bloc, pas d'attente d'imagerie.",
+    motsCles: "GEU grossesse extra-utérine métrorragies β-hCG douleur pelvienne",
+    signesGravite: ["Douleur pelvienne unilatérale, métrorragies brunâtres, aménorrhée", "Syncope, douleur scapulaire, défense, hypotension = rupture", "Facteurs de risque : antécédent GEU, chirurgie tubaire, stérilet, PMA, tabac"],
+    examen: ["ABCDE, constantes, abdomen, examen gynécologique prudent", "Date dernières règles, contraception, antécédents obstétricaux", "Groupe sanguin et statut Rhésus"],
+    bilan: ["β-hCG quantitatif, NFS, groupe + RAI", "Échographie pelvienne (vacuité utérine, masse annexielle, épanchement) si stable", "Ne pas retarder le bloc si choc et β-hCG positif"],
+    differentiels: ["Fausse couche spontanée", "Grossesse intra-utérine évolutive avec métrorragies", "Kyste ovarien rompu / torsion d'annexe", "Appendicite, infection urinaire"],
+    cat: [
+      "VVP, à jeun, monitorage, avis gynécologique urgent",
+      "Remplissage et transfusion si choc ; bloc opératoire (cœlioscopie/laparotomie)",
+      "GEU non rompue, stable, critères stricts : méthotrexate possible en milieu spécialisé avec suivi β-hCG",
+      "Anti-D si Rhésus négatif et indication selon protocole",
+      "Information et contraception après traitement ; β-hCG de contrôle jusqu'à négativation si traitement conservateur",
+    ],
+    medicaments: [
+      { dci: "Méthotrexate (GEU sélectionnée, avis gynéco)", dz: "METHOTREXATE® injectable", dose: "50 mg/m² IM dose unique (schéma selon β-hCG et protocole)", voie: "IM", rythme: "Dose unique, β-hCG J4/J7", precautions: "Critères stricts : stable, pas de rupture, β-hCG modéré, suivi garanti, pas d'allaitement ; tératogène." },
+      { dci: "Immunoglobulines anti-D (si Rh−)", dz: "RHOPHYLAC®", dose: "200–300 µg IM selon protocole et terme", voie: "IM", rythme: "Dose unique dans les 72 h", precautions: "Selon groupe et protocole local." },
+      { dci: "Paracétamol", dz: "PARALGAN® / SAPRAMOL® IV", dose: "1 g q6 h, max 4 g/j", voie: "Per os / IV", rythme: "Toutes les 6 h", precautions: "Éviter AINS si méthotrexate envisagé." },
+    ],
+    orientation: "Gynécologie/obstétrique en urgence ; réanimation si choc hémorragique.",
+    pieges: ["β-hCG positif + douleur + choc = rupture de GEU jusqu'à preuve contraire", "Stérilet n'exclut pas une GEU, il augmente sa proportion si grossesse", "Échographie « rassurante » précoce n'exclut pas formellement : suivi β-hCG"],
+    sources: ["CNGOF — Grossesse extra-utérine"],
+  },
+  {
+    id: "anaphylaxie",
+    titre: "Anaphylaxie / choc anaphylactique",
+    specialite: "Toxico & allergie",
+    gravite: "vital",
+    reflexe: "Adrénaline IM immédiate dans la cuisse, dès la suspicion. Ni corticoïde ni antihistaminique ne la remplacent.",
+    motsCles: "anaphylaxie allergie adrénaline œdème Quincke urticaire choc",
+    signesGravite: ["Atteinte ≥ 2 systèmes : peau (urticaire, œdème), respiration (bronchospasme, stridor), circulation (hypotension), digestif", "Hypotension, collapsus, détresse respiratoire après allergène (aliment, médicament, piqûre)", "Asthme associé = risque de forme grave"],
+    examen: ["ABCDE, constantes, SpO2, conscience, examen cutané et ORL (œdème langue/lèvres)", "Allergène suspecté et heure, traitements déjà pris", "Ne pas faire lever/marcher le patient (collapsus)"],
+    bilan: ["Aucun bilan ne retarde l'adrénaline", "Tryptase à 1–3 h puis basale à distance selon protocole", "ECG, gaz du sang si grave"],
+    differentiels: ["Crise d'asthme isolée", "Angioœdème bradykinique (sans urticaire, sans réponse adrénaline)", "Choc septique/cardiogénique", "Attaque de panique, malaise vagal"],
+    cat: [
+      "Arrêter l'allergène (perfusion, aliment), appeler à l'aide, position allongée jambes surélevées (assise si détresse respiratoire, PLS si vomissements/inconscient)",
+      "Adrénaline IM face externe de cuisse, renouvelable q5 min si pas d'amélioration",
+      "O2 haut débit titré, remplissage cristalloïde rapide si hypotension",
+      "Bronchospasme persistant : salbutamol nébulisé en appoint",
+      "Surveillance ≥ 6–12 h (réaction biphasique), surtout si grave/asthme",
+      "Sortie : stylo d'adrénaline auto-injectable prescrit et expliqué, plan d'action, allergologie, carte d'allergie",
+    ],
+    medicaments: [
+      { dci: "Adrénaline 1 mg/ml", dz: "Adrénaline ampoules / ANAPEN®-EPIPEN® auto-injecteur", dose: "Adulte 0,5 mg IM (0,5 ml) ; enfant 0,01 mg/kg IM (max 0,5 mg) ; auto-injecteur 0,3 mg adulte, 0,15 mg enfant < 30 kg", voie: "IM cuisse", rythme: "Renouvelable q5 min selon réponse", precautions: "Pas de contre-indication en anaphylaxie ; IV seulement en réanimation avec titration." },
+      { dci: "Remplissage cristalloïde", dz: "NaCl 0,9 % / Ringer lactate", dose: "500–1 000 ml IV rapide adulte ; enfant 20 ml/kg bolus", voie: "IV rapide", rythme: "Bolus réévalués", precautions: "Fuite capillaire majeure possible : volumes importants parfois nécessaires." },
+      { dci: "Salbutamol nébulisation (bronchospasme)", dz: "VENTOLINE®", dose: "5 mg adulte ; 2,5–5 mg enfant selon poids", voie: "Nébulisation", rythme: "q20 min si besoin", precautions: "Appoint, après adrénaline." },
+      { dci: "Antihistaminique / Corticoïde (appoint seulement)", dz: "POLARAMINE® / SOLUMEDROL®", dose: "Dexchlorphéniramine 5 mg IV ; méthylprednisolone 40–80 mg IV", voie: "IV", rythme: "Dose unique", precautions: "Ne traitent ni le choc ni l'obstruction ; ne jamais retarder l'adrénaline pour eux." },
+    ],
+    orientation: "Réanimation si choc réfractaire, détresse respiratoire ou besoin d'adrénaline répétée. Surveillance prolongée puis allergologie.",
+    pieges: ["Retard d'adrénaline = principal facteur de décès", "Corticoïde/antihistaminique donnés à la place de l'adrénaline : erreur classique", "Se lever brutalement peut précipiter l'arrêt cardiaque"],
+    sources: ["ERC — Anaphylaxie", "SFMU — Anaphylaxie en urgence"],
+  },
+  {
+    id: "piqure-scorpion",
+    titre: "Piqûre de scorpion",
+    specialite: "Toxico & allergie",
+    gravite: "grave",
+    reflexe: "Évaluer les signes généraux (sueurs, vomissements, troubles cardio-respiratoires) : ce sont eux qui font la gravité, surtout chez l'enfant.",
+    motsCles: "scorpion piqûre envenimation sérum antiscorpionique Algérie",
+    signesGravite: ["Douleur locale intense puis signes généraux : sueurs profuses, vomissements, hypersalivation", "Tachycardie/hypertension puis hypotension, OAP, troubles du rythme", "Enfant, personne âgée, piqûre multiple : risque accru"],
+    examen: ["ABCDE, constantes, SpO2, ECG, glycémie, température", "Heure et lieu de piqûre, espèce si connue, gestes déjà faits (garrot, incision : à proscrire)", "Examen local et signes généraux répétés"],
+    bilan: ["ECG, ionogramme, glycémie, NFS, fonction rénale si signes généraux", "Radio thorax/gaz si dyspnée (OAP)", "Troponine/échocardiographie si atteinte cardiaque suspectée"],
+    differentiels: ["Piqûre d'abeille/guêpe + anaphylaxie", "Cellulite / infection locale", "Crise d'angoisse avec douleur locale isolée"],
+    cat: [
+      "Immobiliser le membre, désinfecter, antalgie ; pas de garrot, pas d'incision, pas d'aspiration",
+      "Surveillance rapprochée au moins 6 h si signes généraux ou enfant",
+      "Sérum antiscorpionique selon protocole national algérien et disponibilité locale, en milieu surveillé (risque allergique)",
+      "Traitement symptomatique : O2, remplissage prudent, traitement OAP/troubles du rythme selon avis réa",
+      "Éviter morphiniques et sédatifs si détresse respiratoire ; prudence atropine/bêtabloquants : avis toxicologie/réa",
+      "Vaccination antitétanique à vérifier",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / SAPRAMOL® IV", dose: "Adulte 1 g q6 h ; enfant 15 mg/kg q6 h", voie: "Per os / IV", rythme: "Toutes les 6 h", precautions: "Base antalgique ; anesthésie locale possible selon protocole." },
+      { dci: "Sérum antiscorpionique", dz: "Sérum antiscorpionique (Institut Pasteur d'Algérie, selon disponibilité)", dose: "Selon protocole national en vigueur et gravité — vérifier localement avant administration", voie: "IV lente / IM selon produit", rythme: "Dose unique, renouvelable selon protocole", precautions: "Milieu surveillé, adrénaline disponible (risque anaphylactique) ; incertitude à vérifier localement." },
+      { dci: "Diazépam (agitation/convulsions)", dz: "VALIUM®", dose: "Adulte 5–10 mg IV lent ; enfant 0,3 mg/kg IV", voie: "IV lente", rythme: "Renouvelable prudemment", precautions: "Surveillance respiratoire." },
+    ],
+    orientation: "Réanimation si signes cardio-respiratoires, OAP, trouble de conscience. Surveillance hospitalière si enfant symptomatique ou signes généraux.",
+    pieges: ["Garrot/incision/aspiration aggravent les lésions", "Signes généraux retardés : surveillance même si douleur locale seule au début chez l'enfant", "Disponibilité et protocole du sérum : à vérifier localement, ne pas promettre sans stock"],
+    sources: ["Protocole national algérien — Envenimation scorpionique (à vérifier localement)"],
+  },
+  {
+    id: "intoxication-paracetamol",
+    titre: "Intoxication au paracétamol",
+    specialite: "Toxico & allergie",
+    gravite: "grave",
+    reflexe: "Heure et dose ingérée, paracétamolémie à H4, N-acétylcystéine précoce — l'antidote marche d'autant mieux qu'il est tôt.",
+    motsCles: "paracétamol intoxication overdose NAC acétylcystéine foie",
+    signesGravite: ["Souvent asymptomatique au début : le piège principal", "Nausées, vomissements, douleur hypochondre droit retardée", "Dose > 150 mg/kg (adulte) ou ingestion étalée chez terrain à risque"],
+    examen: ["ABCDE, conscience, co-ingestions (alcool, benzodiazépines, opioïdes)", "Heure exacte, dose totale, forme (LP ?), intention, poids", "Risque suicidaire : évaluation et sécurisation"],
+    bilan: ["Paracétamolémie à partir de H4 post-ingestion, interprétée sur nomogramme", "Bilan hépatique, coagulation (TP/INR), créatinine, ionogramme, gaz/lactate si grave", "ECG et toxiques associés selon contexte"],
+    differentiels: ["Hépatite virale/toxique autre", "Intoxication mixte médicamenteuse"],
+    cat: [
+      "Charbon activé si ingestion < 1–2 h, voies aériennes protégées et avis toxicologique",
+      "N-acétylcystéine IV selon nomogramme, ou d'emblée si dose massive, heure inconnue ou présentation tardive",
+      "Ne pas attendre la paracétamolémie si délai > 8 h et dose toxique probable : débuter NAC",
+      "Surveillance hépatique et coagulation répétées ; avis centre antipoison/hépatologie si cytolyse",
+      "Évaluation psychiatrique après stabilisation médicale si geste volontaire",
+    ],
+    medicaments: [
+      { dci: "N-acétylcystéine IV (protocole classique)", dz: "FLUIMUCIL® IV / NAC injectable", dose: "150 mg/kg en 1 h, puis 50 mg/kg en 4 h, puis 100 mg/kg en 16 h (protocoles courts selon centre)", voie: "IVSE dilué", rythme: "3 phases sur 21 h (classique)", precautions: "Réactions anaphylactoïdes surtout 1re phase : ralentir, antihistaminique ; adapter dilution chez l'enfant." },
+      { dci: "Charbon activé", dz: "Charbon activé poudre", dose: "50 g per os adulte ; 1 g/kg enfant (max 50 g)", voie: "Per os", rythme: "Dose unique précoce", precautions: "Seulement si conscience normale et < 1–2 h ; risque inhalation." },
+      { dci: "Ondansétron", dz: "ZOPHREN®", dose: "4 mg IV", voie: "IV lente", rythme: "q8 h si vomissements", precautions: "Facilite tolérance NAC." },
+    ],
+    orientation: "Médecine/toxicologie ; hépatologie/réanimation si insuffisance hépatique (encéphalopathie, coagulopathie, acidose).",
+    pieges: ["Patient asymptomatique ≠ patient sauf : hépatotoxicité retardée 24–72 h", "Formes LP et ingestions étalées : nomogramme inadapté, avis toxicologique", "Associations cachées de paracétamol dans les antalgiques/antigrippaux"],
+    sources: ["Recommandations intoxication au paracétamol (centres antipoison)"],
+  },
+  {
+    id: "intoxication-co",
+    titre: "Intoxication au monoxyde de carbone (CO)",
+    specialite: "Toxico & allergie",
+    gravite: "vital",
+    reflexe: "Évacuer, O2 haut débit immédiat au masque, SpO2 trompeusement normale. Penser au CO devant céphalées collectives en hiver.",
+    motsCles: "monoxyde carbone CO chauffage céphalée HbCO oxygène hyperbare",
+    signesGravite: ["Céphalées, vertiges, nausées, confusion, convulsions, coma", "Plusieurs personnes symptomatiques dans un même logement, chauffage/groupe électrogène", "Femme enceinte, enfant, cardiopathe : vulnérabilité accrue"],
+    examen: ["ABCDE, conscience, constantes, ECG", "Source suspectée, durée d'exposition, autres personnes exposées", "Examen neurologique, recherche brûlures/trauma associé"],
+    bilan: ["Carboxyhémoglobine (HbCO) sanguine — ne retarde pas l'O2", "Gaz du sang, lactate, NFS, ionogramme, troponine/ECG", "Scanner cérébral si coma ou déficit persistant"],
+    differentiels: ["Intoxication alcoolique/médicamenteuse", "Hypoglycémie", "AVC, méningite (céphalées + vomissements)"],
+    cat: [
+      "Évacuation du lieu, alerte secours, ne pas réexposer les sauveteurs",
+      "O2 100 % au masque haute concentration dès la suspicion, durée prolongée",
+      "Oxygénothérapie hyperbare selon critères (coma, convulsions, grossesse, signes cardiaques, HbCO élevée) : avis centre hyperbare/réa",
+      "Surveillance ECG et neurologique ; séquelles neuropsychiques retardées à expliquer",
+      "Signalement source dangereuse, retour au domicile seulement après sécurisation",
+    ],
+    medicaments: [
+      { dci: "Oxygène normobare haut débit", dz: "O2 médical", dose: "15 L/min au masque haute concentration, au moins 6 h ou jusqu'à HbCO normalisée et symptômes résolus", voie: "Masque", rythme: "Continu", precautions: "SpO2 faussement normale : ne pas titrer sur SpO2." },
+    ],
+    orientation: "Réanimation si coma/convulsions/instabilité ; centre hyperbare selon critères. Hospitalisation si grossesse, symptômes persistants ou HbCO élevée.",
+    pieges: ["SpO2 normale n'exclut rien : l'oxymètre confond HbCO et HbO2", "Céphalées hivernales familiales = CO jusqu'à preuve contraire", "Syndrome retardé neuropsychique possible des semaines après"],
+    sources: ["Recommandations intoxication au CO (centres antipoison/SFMU)"],
+  },
+];
+var PART5 = [
+  {
+    id: "douleur-aigue",
+    titre: "Douleur aiguë — antalgie aux urgences",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Évaluer (EVA/EN), traiter tôt, réévaluer. Antalgie multimodale et titration morphinique si douleur sévère.",
+    motsCles: "douleur antalgie morphine paracétamol kétoprofène néfopam titration",
+    signesGravite: ["EVA ≥ 7, douleur thoracique/abdominale/céphalée brutale : traiter la cause en parallèle", "Signes de choc, détresse respiratoire associés", "Terrain : IR, hépatopathie, grossesse, âge extrême, anticoagulant"],
+    examen: ["EVA/échelle numérique, siège, caractère, irradiation, cause probable", "Constantes, examen orienté par le siège", "Allergies, traitements, dernière prise antalgique et dose"],
+    bilan: ["Selon cause suspectée ; pas de bilan systématique pour la douleur elle-même"],
+    differentiels: ["Cause chirurgicale, ischémique, infectieuse à éliminer selon siège"],
+    cat: [
+      "Douleur légère-modérée : paracétamol ± AINS selon terrain",
+      "Douleur modérée-sévère : association multimodale, néfopam ou tramadol selon terrain",
+      "Douleur sévère : morphine IV titrée q5–10 min jusqu'à EVA ≤ 3, surveillance FR/SpO2/sédation",
+      "Techniques régionales (bloc ilio-fascial fracture de hanche, ALR) si compétences/disponibilité",
+      "Réévaluer et tracer EVA avant/après ; ordonnance de sortie avec rythmes écrits et max/jour",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® (Saidal) / DOLIPRANE® / EFFERALGAN® / PANADOL® ; IV : SAPRAMOL® 10 mg/ml", dose: "Adulte 1 g q6 h, max 4 g/j (3 g/j si < 50 kg, hépatopathie, dénutrition) ; enfant 15 mg/kg q6 h, max 60 mg/kg/j", voie: "Per os / IV 15 min", rythme: "Toutes les 6 h, intervalle min 4 h", precautions: "Vérifier associations cachées ; IV : flacon 1 g/100 ml adulte, 500 mg/50 ml si < 50 kg." },
+      { dci: "Kétoprofène", dz: "PROFENID®", dose: "100 mg per os ou IV q8 h, max 300 mg/j", voie: "Per os / IV 20 min", rythme: "Toutes les 8 h, durée courte", precautions: "Éviter si IR, ulcère, anticoagulant, grossesse, déshydratation, asthme aux AINS." },
+      { dci: "Néfopam", dz: "ACUPAN®", dose: "20 mg IV lent (30 min) ou IM", voie: "IV lente / IM", rythme: "q4–6 h, max 120 mg/j", precautions: "Nausées, sueurs, tachycardie ; éviter si convulsions, glaucome, rétention urinaire." },
+      { dci: "Tramadol", dz: "TOPALGIC® / génériques DZ", dose: "50–100 mg per os q6 h, max 400 mg/j", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Nausées, vertiges, convulsions, syndrome sérotoninergique ; prudence sujet âgé." },
+      { dci: "Morphine IV titrée", dz: "Morphine chlorhydrate ampoules", dose: "Bolus 2–3 mg IV q5–10 min jusqu'à EVA ≤ 3 ; relais SC/per os selon besoin", voie: "IV", rythme: "Titration puis q4 h si relais", precautions: "Surveiller FR, SpO2, sédation ; naloxone disponible ; laxatif et antiémétique si poursuite." },
+      { dci: "Naloxone (antidote)", dz: "NARCAN®", dose: "0,04–0,4 mg IV titrée si dépression respiratoire aux opioïdes", voie: "IV", rythme: "Titration q2–3 min", precautions: "Durée courte : surveillance et perfusion parfois nécessaires." },
+    ],
+    orientation: "Selon cause. Sortie avec antalgie orale programmée (horaires écrits), doses max et consignes de retour.",
+    pieges: ["Sous-dosage par peur de la morphine : titrer et surveiller vaut mieux que souffrir", "AINS chez le déshydraté/âgé/IR : insuffisance rénale aiguë", "Douleur « disproportionnée » d'un membre = syndrome de loge/ischaemie à éliminer"],
+    sources: ["SFMU — Douleur aiguë en urgence, recommandations 2024-2025"],
+  },
+  {
+    id: "vertige",
+    titre: "Vertige aigu",
+    specialite: "Motifs fréquents",
+    gravite: "grave",
+    reflexe: "Distinguer vertige périphérique bénin et AVC cérébelleux : examen neurologique et HINTS si formé, imagerie au moindre doute central.",
+    motsCles: "vertige VPPB nystagmus cérébelleux ménière tanganyl",
+    signesGravite: ["Céphalée, diplopie, dysarthrie, ataxie, déficit focal = central jusqu'à preuve contraire", "Incapacité à tenir debout/marcher, nystagmus vertical ou changeant de direction", "Facteurs de risque vasculaire, âge > 60 ans"],
+    examen: ["Constantes, glycémie, examen neurologique complet, marche/équilibre", "Nystagmus : direction, fatigue, suppression par fixation ; manœuvre de Dix-Hallpike si VPPB suspecté", "Otoscopie, acouphènes/surdité, antécédents ORL, traitements ototoxiques"],
+    bilan: ["IRM cérébrale si suspicion centrale ; scanner peu sensible pour fosse postérieure", "ECG/glycémie si malaise associé ; audiogramme à distance si Ménière"],
+    differentiels: ["VPPB (brefs, positionnels)", "Névrite vestibulaire (prolongé, sans signe auditif)", "Maladie de Ménière (acouphènes, surdité fluctuante)", "AVC cérébelleux / du tronc", "Hypotension orthostatique, hypoglycémie"],
+    cat: [
+      "Antiémétique et antivertigineux de courte durée si vomissements invalidants",
+      "VPPB : manœuvre libératoire d'Epley si diagnostic sûr",
+      "Suspicion centrale : imagerie urgente et avis neurologique, antiagrégant selon cause après imagerie",
+      "Hydratation, mobilisation précoce dès que possible (éviter alitement prolongé)",
+      "Consignes : pas de conduite pendant les crises, retour si signes neurologiques",
+    ],
+    medicaments: [
+      { dci: "Métoclopramide", dz: "PRIMPERAN®", dose: "10 mg IV ou per os q8 h", voie: "IV lente / per os", rythme: "Toutes les 8 h, courte durée", precautions: "Effets extrapyramidaux." },
+      { dci: "Acétylleucine", dz: "TANGANIL®", dose: "500 mg IV lent ou per os", voie: "IV / per os", rythme: "q8 h, quelques jours", precautions: "Antivertigineux d'appoint, preuves limitées." },
+      { dci: "Bétahistine (Ménière, à distance)", dz: "SERC® / génériques", dose: "8–16 mg per os q8 h", voie: "Per os", rythme: "Toutes les 8 h, traitement de fond ORL", precautions: "Pas un traitement de la crise aiguë aux urgences." },
+    ],
+    orientation: "Neurologie si central ; ORL si périphérique récidivant ou Ménière. Sortie si marche possible, vomissements contrôlés, cause périphérique probable et consignes écrites.",
+    pieges: ["Vertige + incapacité à marcher chez le vasculaire = AVC cérébelleux jusqu'à preuve contraire", "Scanner normal n'exclut pas un AVC de fosse postérieure", "Sédatifs vestibulaires prolongés retardent la compensation"],
+    sources: ["Recommandations vertige aigu aux urgences (SFORL/SFN)"],
+  },
+  {
+    id: "lombalgie",
+    titre: "Lombalgie aiguë / sciatique",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Chercher les drapeaux rouges. Sans eux : antalgie, activité maintenue, pas d'imagerie systématique.",
+    motsCles: "lombalgie sciatique dos douleur drapeaux rouges queue de cheval",
+    signesGravite: ["Troubles sphinctériens, anesthésie en selle, déficit moteur progressif = queue de cheval", "Fièvre, amaigrissement, cancer connu, trauma, immunodépression, douleur nocturne inflammatoire", "Âge > 50 ans avec première lombalgie atypique"],
+    examen: ["Examen neurologique membres inférieurs : force, réflexes, sensibilité périnéale si doute", "Lasègue, mobilité lombaire, palpation vertébrale, fièvre", "Profession, efforts, antécédents, traitements"],
+    bilan: ["Imagerie seulement si drapeaux rouges ou déficit : IRM lombaire urgente si queue de cheval/déficit progressif", "Biologie si infection/cancer suspectés"],
+    differentiels: ["Hernie discale avec sciatique", "Fracture vertébrale (ostéoporose, trauma)", "Spondylodiscite, métastase", "Colique néphrétique, anévrisme aortique, pyélonéphrite"],
+    cat: [
+      "Antalgie multimodale, chaleur locale, maintien d'activité adaptée — pas de repos au lit prolongé",
+      "AINS courte durée si pas de contre-indication ; myorelaxant d'appoint possible",
+      "Éviter opioïdes forts en 1re intention ; tramadol seulement si douleur sévère résistante",
+      "Kinésithérapie et reprise progressive ; arrêt de travail court et réévalué",
+      "Consignes écrites drapeaux rouges et retour immédiat si troubles urinaires/déficit",
+    ],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h, quelques jours", precautions: "Efficacité modeste seul : associer selon douleur." },
+      { dci: "Kétoprofène / Ibuprofène", dz: "PROFENID® / ADVIL®-génériques DZ", dose: "Kétoprofène 100 mg q12 h per os (LP) ou ibuprofène 400 mg q8 h", voie: "Per os, pendant repas", rythme: "Durée courte, 3–5 jours", precautions: "Protection gastrique si risque ; éviter IR/ulcère/anticoagulant/grossesse." },
+      { dci: "Thiocolchicoside", dz: "COLTRAMYL® / MUSCORIL®", dose: "4 mg per os q12 h", voie: "Per os", rythme: "Toutes les 12 h, max 7 jours", precautions: "Somnolence ; contre-indiqué grossesse." },
+      { dci: "Tramadol (si douleur sévère)", dz: "TOPALGIC®", dose: "50 mg per os q6–8 h, max 400 mg/j", voie: "Per os", rythme: "Courte durée", precautions: "Vertiges, nausées, dépendance si prolongé." },
+    ],
+    orientation: "Neurochirurgie/orthopédie urgente si queue de cheval ou déficit progressif. Médecine traitante/rhumatologie si persistance > 6 semaines.",
+    pieges: ["Troubles urinaires + lombalgie = IRM urgente, ne pas attendre", "Imagerie systématique sans drapeau rouge : inutile et anxiogène", "Repos au lit prolongé aggrave l'évolution"],
+    sources: ["HAS — Lombalgie commune"],
+  },
+  {
+    id: "epistaxis",
+    titre: "Épistaxis",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Compression digitale tête penchée en avant 10–15 min, mouchage doux préalable. La plupart s'arrêtent ainsi.",
+    motsCles: "épistaxis saignement nez méchage compression",
+    signesGravite: ["Saignement abondant, postérieur (dans la gorge), hypotension, pâleur", "Anticoagulant, trouble de coagulation, HTA sévère associée", "Trauma facial, suspicion fracture base du crâne (écoulement clair)"],
+    examen: ["Constantes, TA, quantité de sang, côté, durée", "Rhinoscopie antérieure si possible : point de saignement (tache vasculaire)", "Traitements anticoagulants/antiagrégants, antécédents ORL"],
+    bilan: ["NFS/coagulation seulement si abondant, récidivant ou anticoagulant", "Groupe si transfusion envisagée"],
+    differentiels: ["Hémoptysie ou hématémèse déglutie", "Fracture des os propres du nez", "Tumeur nasale (récidives unilatérales)"],
+    cat: [
+      "Moucher doucement pour évacuer caillots, puis compression aile du nez 10–15 min montre en main, tête penchée en avant, bouche ouverte",
+      "Si échec : méchage antérieur (tampon hémostatique/mèche) après anesthésie locale, avis ORL si postérieur ou échec",
+      "Contrôler TA sans la faire chuter brutalement ; traiter anxiété/douleur",
+      "Anticoagulant : ne pas arrêter sans avis selon indication et gravité ; réversion si hémorragie grave",
+      "Consignes : pas de mouchage fort, éternuement bouche ouverte, hydratation nasale, retour si reprise",
+    ],
+    medicaments: [
+      { dci: "Acide tranexamique local (option)", dz: "EXACYL®", dose: "Tampon imbibé de 500 mg d'acide tranexamique appliqué localement selon protocole", voie: "Locale nasale", rythme: "Application unique", precautions: "Adjuvant local, ne remplace pas compression/méchage." },
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h si douleur", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Éviter AINS si saignement actif." },
+    ],
+    orientation: "ORL si méchage postérieur, échec, récidives ou cause locale. Hospitalisation si abondant, anticoagulant à risque ou terrain fragile.",
+    pieges: ["Tête en arrière = sang dégluti, vomissements, fausse évaluation", "Compression de 2 minutes « pour voir » ne suffit pas : 10–15 min continues", "HTA souvent conséquence de l'anxiété plus que cause"],
+    sources: ["Recommandations épistaxis (SFORL)"],
+  },
+  {
+    id: "retention-urinaire",
+    titre: "Rétention aiguë d'urine",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Globe vésical douloureux : sondage urinaire soulage et diagnostique. Chercher la cause, surveiller la levée d'obstacle.",
+    motsCles: "rétention urinaire globe vésical sondage prostate alpha-bloquant",
+    signesGravite: ["Douleur sus-pubienne, globe palpable, anurie malgré envie", "Fièvre (infection), IR aiguë, hématurie", "Déficit neurologique associé (queue de cheval)"],
+    examen: ["Palpation/percussion sus-pubienne, toucher rectal (prostate) chez l'homme", "Médicaments : anticholinergiques, opioïdes, décongestionnants ; constipation", "Examen neurologique périnéal si doute"],
+    bilan: ["Échographie vésicale/bladder-scan si doute ; échographie rénale si IR ou fièvre", "Ionogramme, créatinine, ECBU après sondage", "PSA non urgent aux urgences (faussé par rétention/sondage)"],
+    differentiels: ["Hypertrophie prostatique, prostatite", "Sténose urétrale, caillot, lithiase", "Cause neurologique, médicamenteuse, post-opératoire"],
+    cat: [
+      "Sondage vésical aseptique, noter volume évacué ; si échec ou sténose : avis urologie, cathéter sus-pubien",
+      "Surveillance levée d'obstacle : diurèse, ionogramme si volumes importants ou IR",
+      "Alpha-bloquant chez l'homme si cause prostatique, essai de sevrage de sonde à distance selon avis urologie",
+      "Traiter constipation, infection, arrêter médicaments favorisants",
+      "Éducation sonde à domicile si sortie avec sonde, rendez-vous urologie écrit",
+    ],
+    medicaments: [
+      { dci: "Alfuzosine / Tamsulosine", dz: "XATRAL® / OMIX®-génériques", dose: "Alfuzosine 10 mg per os le soir ou tamsulosine 0,4 mg per os le soir", voie: "Per os", rythme: "Quotidien le soir", precautions: "Hypotension orthostatique ; débuter avant essai sans sonde." },
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h si douleur", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Le sondage est le vrai antalgique." },
+    ],
+    orientation: "Urologie si échec sondage, hématurie caillotante, IR, infection ou cause chirurgicale. Sortie possible avec sonde et suivi organisé si état stable.",
+    pieges: ["Forcer une sonde contre une sténose crée une fausse route", "Volume évacué > 1 L : surveillance de levée d'obstacle indispensable", "Rétention + lombalgie + déficit = queue de cheval jusqu'à preuve contraire"],
+    sources: ["AFU — Rétention aiguë d'urine"],
+  },
+  {
+    id: "agitation",
+    titre: "Agitation aiguë",
+    specialite: "Motifs fréquents",
+    gravite: "grave",
+    reflexe: "Sécuriser, désescalade verbale, chercher cause organique (hypoglycémie, hypoxie, douleur, rétention, sevrage) avant sédation.",
+    motsCles: "agitation confusion délirium sédation loxapine contention",
+    signesGravite: ["Danger immédiat pour patient/soignants, violence, fuite", "Fièvre, hypoxie, hypoglycémie, trouble de conscience, signes neurologiques", "Sevrage alcoolique (tremblements, sueurs, tachycardie), intoxication"],
+    examen: ["ABCDE, glycémie, SpO2, température, TA, douleur, globe vésical, constipation", "Contexte psychiatrique, toxiques, alcool, traitements, sevrage", "Examen neurologique, signes méningés, trauma crânien"],
+    bilan: ["Selon cause suspectée : ionogramme, NFS, fonction rénale/hépatique, toxiques, ECG", "Scanner si trauma, déficit focal ou fièvre inexpliquée"],
+    differentiels: ["Délirium (infection, métabolique, médicament) surtout sujet âgé", "Sevrage alcool/benzodiazépines", "Psychose/manie", "Douleur, rétention urinaire, hypoxie"],
+    cat: [
+      "Environnement calme, personnel suffisant, désescalade, proposer traitement oral d'abord",
+      "Traiter la cause : O2, glucose, antalgie, sondage si globe, thiamine + benzodiazépine si sevrage alcoolique",
+      "Sédation médicamenteuse si danger persistant, choix selon cause et terrain, surveillance scope/SpO2",
+      "Contention physique seulement en dernier recours, prescription, surveillance rapprochée et réévaluation tracées",
+      "Avis psychiatrique après élimination organique ; cadre légal selon réglementation locale",
+    ],
+    medicaments: [
+      { dci: "Loxapine", dz: "LOXAPAC®", dose: "50–100 mg IM (ou per os si coopération), renouvelable selon protocole", voie: "IM / per os", rythme: "Dose unique réévaluée", precautions: "Hypotension, effets extrapyramidaux ; ECG si possible (QT)." },
+      { dci: "Diazépam (sevrage alcoolique / anxiété majeure)", dz: "VALIUM®", dose: "10 mg per os ou IV lent, titration selon symptômes (score de sevrage)", voie: "Per os / IV", rythme: "q4–6 h selon sevrage", precautions: "Thiamine associée ; dépression respiratoire si intoxication mixte." },
+      { dci: "Thiamine (vitamine B1)", dz: "BENERVA® / Bévitine®", dose: "500 mg IV q8 h si encéphalopathie de Gayet-Wernicke suspectée, sinon 100–300 mg/j", voie: "IV lente / per os", rythme: "Toutes les 8 h si grave", precautions: "Donner avant glucose chez l'alcoolodépendant dénutri." },
+      { dci: "Halopéridol (délirium hyperactif, prudence)", dz: "HALDOL®", dose: "0,5–1 mg per os/IM chez le sujet âgé, doses faibles", voie: "Per os / IM", rythme: "q6 h si besoin, courte durée", precautions: "QT, parkinsonisme ; éviter si Parkinson/démence à corps de Lewy." },
+    ],
+    orientation: "Psychiatrie si cause psychiatrique après bilan organique ; médecine/réanimation si cause organique grave ou sédation lourde.",
+    pieges: ["Agitation du sujet âgé = délirium organique jusqu'à preuve contraire", "Contention sans surveillance ni réévaluation = danger et faute", "Sevrage alcoolique non traité peut convulsiver et tuer"],
+    sources: ["SFMU — Agitation en urgence"],
+  },
+  {
+    id: "syncope",
+    titre: "Syncope / malaise",
+    specialite: "Motifs fréquents",
+    gravite: "grave",
+    reflexe: "ECG systématique, TA couché/debout, glycémie. Syncope d'effort, douleur thoracique ou ECG anormal = hospitalisation.",
+    motsCles: "syncope malaise perte connaissance ECG hypotension orthostatique",
+    signesGravite: ["Syncope à l'effort ou couché, douleur thoracique, dyspnée, palpitations", "ECG anormal : bloc, bradycardie, QT long, pré-excitation, ischémie", "Antécédent mort subite familiale, cardiopathie, âge > 60 ans, trauma secondaire"],
+    examen: ["Récit témoin : prodromes, durée, mouvements, récupération, déclenchant", "TA/FC couché puis debout 1 et 3 min, auscultation cardiaque (souffle)", "Glycémie, examen neurologique, blessures de chute"],
+    bilan: ["ECG 12 dérivations systématique", "NFS, ionogramme selon contexte ; troponine si douleur/ECG évocateur", "Échocardiographie si souffle, ECG anormal ou syncope d'effort"],
+    differentiels: ["Syncope vasovagale (prodromes, chaleur, douleur, station debout)", "Hypotension orthostatique médicamenteuse/déshydratation", "Cause cardiaque rythmique ou obstructive (RA serré, EP, SCA)", "Épilepsie (morsure latérale langue, confusion post-critique prolongée)", "Hypoglycémie"],
+    cat: [
+      "Monitorage si critères de risque, VVP, repos",
+      "Traiter cause : remplissage si hypovolémie, arrêt/revue médicaments hypotenseurs, transfusion si anémie hémorragique",
+      "Bradycardie symptomatique : atropine puis entraînement/avis cardio si persistance",
+      "Conseils vasovagal : hydratation, manœuvres de contre-pression, éviter déclenchants, conduite selon réglementation",
+    ],
+    medicaments: [
+      { dci: "Atropine (bradycardie symptomatique)", dz: "Atropine ampoules", dose: "0,5 mg IV, renouvelable q3–5 min, max 3 mg", voie: "IV", rythme: "q3–5 min", precautions: "Si échec : adrénaline/dopamine IVSE ou entraînement, avis réa/cardio." },
+      { dci: "Remplissage cristalloïde (si hypovolémie)", dz: "NaCl 0,9 % / Ringer lactate", dose: "500 ml IV, réévaluer", voie: "IV", rythme: "Bolus", precautions: "Prudence si IC." },
+    ],
+    orientation: "Hospitalisation/monitorage si critères cardiaques ou ECG anormal ; sortie si vasovagal typique, ECG normal, examen normal et consignes écrites.",
+    pieges: ["ECG oublié devant une syncope = faute", "Mouvements cloniques brefs possibles dans une syncope (pas toujours épilepsie)", "Syncope du sujet âgé sous antihypertenseurs : revoir ordonnance"],
+    sources: ["ESC — Syncope 2018"],
+  },
+  {
+    id: "paludisme",
+    titre: "Fièvre au retour de voyage / paludisme",
+    specialite: "Infectiologie",
+    gravite: "grave",
+    reflexe: "Fièvre + séjour en zone d'endémie (y compris sud algérien/frontières) = frottis/goutte épaisse urgents, ne pas attendre pour traiter si grave.",
+    motsCles: "paludisme malaria fièvre voyage frottis artésunate quinine",
+    signesGravite: ["Trouble de conscience, convulsions, ictère, anémie, hypoglycémie, acidose", "Parasitémie élevée, insuffisance rénale, détresse respiratoire", "Femme enceinte, enfant, sujet non immun"],
+    examen: ["Constantes, conscience, glycémie, ictère, splénomégalie", "Voyage : pays, dates, prophylaxie, piqûres ; autres expositions", "Recherche autre foyer infectieux en parallèle"],
+    bilan: ["Frottis sanguin + goutte épaisse urgents, test rapide antigénique en appoint", "NFS, ionogramme, créatinine, bilan hépatique, glycémie, lactate, coagulation", "Hémocultures, ECBU, radio selon signes associés"],
+    differentiels: ["Sepsis bactérien, typhoïde", "Dengue, arboviroses selon destination", "Méningite, pneumonie, infection urinaire"],
+    cat: [
+      "Paludisme grave : artésunate IV immédiat (avis infectio/réa), surveillance glycémie et hémolyse retardée",
+      "Paludisme simple à P. falciparum : traitement oral combiné selon protocole et disponibilité locale",
+      "Antipyrétique, hydratation, transfusion si anémie grave symptomatique",
+      "Déclaration et enquête selon procédure locale ; conseils prophylaxie pour voyages futurs",
+      "Répéter frottis si premier négatif et suspicion persistante",
+    ],
+    medicaments: [
+      { dci: "Artésunate IV (paludisme grave)", dz: "MALACEF® / artésunate injectable (disponibilité à vérifier)", dose: "2,4 mg/kg IV à H0, H12, H24, puis quotidien jusqu'à relais oral", voie: "IV lente", rythme: "H0-H12-H24 puis q24 h", precautions: "Hémolyse retardée possible : NFS de suivi ; avis spécialisé." },
+      { dci: "Artéméther-luméfantrine (paludisme simple)", dz: "COARTEM®", dose: "Selon poids : 4 cp (≥ 35 kg) à H0, H8, H24, H36, H48, H60, avec nourriture grasse", voie: "Per os", rythme: "6 doses sur 3 jours", precautions: "QT, interactions ; schéma enfant selon poids." },
+      { dci: "Paracétamol", dz: "PARALGAN® / DOLIPRANE®", dose: "1 g q6 h adulte ; enfant 15 mg/kg q6 h", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Éviter AINS si thrombopénie importante." },
+    ],
+    orientation: "Infectiologie/réanimation si grave, parasitémie élevée, terrain fragile ou vomissements empêchant traitement oral.",
+    pieges: ["Prophylaxie prise n'exclut pas le paludisme", "Test rapide négatif n'exclut pas formellement : frottis de référence", "Fièvre au retour d'Afrique subsaharienne : paludisme d'abord, le reste ensuite"],
+    sources: ["OMS — Paludisme", "Recommandations paludisme importé (SPILF)"],
+  },
+];
+var PROTOCOLES = [].concat(PART1,PART2,PART3,PART4,PART5);
+
+var SPECIALITES = ["Cardiologie","Pneumologie","Neurologie","Infectiologie","Métabolique","Digestif & uro","Traumatologie","Pédiatrie","Obstétrique","Toxico & allergie","Motifs fréquents"];
+var TRIAGE = {
+  vital:{code:"U1",label:"Urgence vitale immédiate",delai:"< 5 min"},
+  grave:{code:"U2",label:"Urgence grave différée",delai:"< 30–60 min"},
+  courant:{code:"U3",label:"Urgence relative",delai:"> 60 min"}
+};
+var ICONS = {
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+  calc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  alert:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+  pill:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7z"/><path d="m8.5 8.5 7 7"/></svg>',
+  siren:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-6a5 5 0 0 1 10 0v6"/><path d="M5 21a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1z"/><path d="M12 3V1M4.2 5.2 2.8 3.8M19.8 5.2l1.4-1.4"/></svg>'
+};
+
+/* ---------- Stockage local (cet appareil uniquement) ---------- */
+var LS_KEY = "conduites-urgences-html-v1";
+var memoryStore = null;
+function loadStore(){
+  try{
+    var raw = window.localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){ /* stockage indisponible : mémoire de session */ }
+  if(!memoryStore) memoryStore = {favs:[],recents:[],notes:{},checks:{}};
+  return memoryStore;
+}
+var store = loadStore();
+if(!store.favs) store.favs = [];
+if(!store.recents) store.recents = [];
+if(!store.notes) store.notes = {};
+if(!store.checks) store.checks = {};
+function saveStore(){
+  try{ window.localStorage.setItem(LS_KEY, JSON.stringify(store)); }
+  catch(e){ memoryStore = store; }
+}
+function isFav(id){ return store.favs.indexOf(id) !== -1; }
+function toggleFav(id){
+  var i = store.favs.indexOf(id);
+  if(i === -1) store.favs.push(id); else store.favs.splice(i,1);
+  saveStore();
+}
+
+/* ---------- Utilitaires ---------- */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function normalize(s){
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function populationOf(p){
+  if(p.specialite === "Pédiatrie") return "Enfant";
+  if(p.specialite === "Obstétrique") return "Obstétrique";
+  return "Adulte";
+}
+function byId(id){
+  for(var i=0;i<PROTOCOLES.length;i++) if(PROTOCOLES[i].id === id) return PROTOCOLES[i];
+  return null;
+}
+
+/* ---------- État de la liste ---------- */
+var state = {query:"",specialite:"Toutes",population:"Tous",gravite:"toutes",favOnly:false,showCalc:false};
+var calc = {poids:"",fc:"",pas:""};
+
+function filtered(){
+  var q = normalize(state.query.trim());
+  return PROTOCOLES.filter(function(p){
+    if(state.specialite !== "Toutes" && p.specialite !== state.specialite) return false;
+    if(state.population !== "Tous" && populationOf(p) !== state.population) return false;
+    if(state.gravite !== "toutes" && p.gravite !== state.gravite) return false;
+    if(state.favOnly && !isFav(p.id)) return false;
+    if(!q) return true;
+    var meds = p.medicaments.map(function(m){ return m.dci + " " + m.dz; }).join(" ");
+    var hay = normalize([p.titre,p.specialite,p.motsCles,p.reflexe,meds].join(" "));
+    return q.split(/\s+/).every(function(w){ return hay.indexOf(w) !== -1; });
+  });
+}
+function isSearching(){
+  return state.query.trim() !== "" || state.specialite !== "Toutes" ||
+    state.population !== "Tous" || state.gravite !== "toutes" || state.favOnly;
+}
+
+function badgeHtml(p){
+  var t = TRIAGE[p.gravite];
+  return '<span class="badge g-' + p.gravite + '"><span class="dot"></span>' + t.code + '</span>';
+}
+function cardHtml(p){
+  var fav = isFav(p.id);
+  return '<article class="card">' +
+    '<button type="button" class="card-main" data-open="' + esc(p.id) + '">' +
+      '<span class="card-top">' + badgeHtml(p) +
+        '<span class="spec">' + esc(p.specialite) + ' · ' + esc(populationOf(p)) + '</span></span>' +
+      '<h3>' + esc(p.titre) + '</h3>' +
+      '<p class="reflexe">' + esc(p.reflexe) + '</p>' +
+      '<span class="open">Ouvrir la conduite →</span>' +
+    '</button>' +
+    '<button type="button" class="star-btn" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" ' +
+      'aria-label="' + (fav ? "Retirer des favoris : " : "Ajouter aux favoris : ") + esc(p.titre) + '">' + ICONS.star + '</button>' +
+  '</article>';
+}
+
+function calcHtml(){
+  var p = parseFloat(String(calc.poids).replace(",","."));
+  var f = parseFloat(calc.fc), s = parseFloat(calc.pas);
+  var shock = (isFinite(f) && isFinite(s) && s > 0) ? f / s : null;
+  var doses = "";
+  if(isFinite(p) && p > 0){
+    var rows = [
+      ["Paracétamol 15 mg/kg", Math.round(p*15) + " mg q6 h (max 60 mg/kg/j)"],
+      ["Ibuprofène 10 mg/kg", Math.round(p*10) + " mg q8 h (max 30 mg/kg/j, ≥ 3 mois)"],
+      ["Adrénaline IM anaphylaxie 0,01 mg/kg", (p*0.01).toFixed(2).replace(".",",") + " mg IM cuisse (max 0,5 mg)"],
+      ["Diazépam rectal 0,5 mg/kg", Math.min(p*0.5,10).toFixed(1).replace(".",",") + " mg (max 10 mg)"],
+      ["Salbutamol nébulisation", p < 20 ? "2,5 mg" : "5 mg"],
+      ["Remplissage si choc 20 ml/kg", Math.round(p*20) + " ml NaCl 0,9 % IV rapide"],
+      ["Glucose 10 % si hypoglycémie 5 ml/kg", Math.round(p*5) + " ml IV"],
+      ["Ceftriaxone 50 mg/kg", Math.round(p*50) + " mg IV (selon indication)"]
+    ];
+    doses = '<ul class="dose-list">' + rows.map(function(r){
+      return '<li><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></li>';
+    }).join("") + '</ul>';
+  } else {
+    doses = '<p class="muted small">Entre le poids pour calculer les doses usuelles. Vérifier toujours concentration et dose maximale.</p>';
+  }
+  var shockHtml;
+  if(shock !== null){
+    var bad = shock >= 0.9;
+    shockHtml = '<p class="shock-result ' + (bad ? "g-vital" : "g-courant") + '">Shock index = ' +
+      shock.toFixed(2).replace(".",",") + ' — ' +
+      (bad ? "≥ 0,9 : choc probable, chercher la cause et réanimer."
+           : "< 0,9 : plutôt rassurant, à corréler à la clinique.") + '</p>';
+  } else {
+    shockHtml = '<p class="muted small">≥ 0,9 évoque un choc (hémorragique, septique…) même si la TA semble encore correcte.</p>';
+  }
+  return '<section class="panel calc-panel" aria-label="Calculateurs rapides">' +
+    '<h2>' + ICONS.calc + ' Calculateurs rapides</h2>' +
+    '<div class="calc-grid">' +
+      '<div><label class="f-label" for="calc-poids">Doses pédiatriques selon le poids (kg)</label>' +
+        '<input class="num-input" id="calc-poids" inputmode="decimal" placeholder="Ex. 14" value="' + esc(calc.poids) + '">' +
+        doses + '</div>' +
+      '<div><p class="f-label" style="margin:0 0 6px">Shock index (FC / PAS)</p>' +
+        '<div class="two-col">' +
+          '<div><label class="small muted" for="calc-fc"><b>Fréquence cardiaque (/min)</b></label>' +
+            '<input class="num-input" id="calc-fc" inputmode="numeric" placeholder="110" value="' + esc(calc.fc) + '"></div>' +
+          '<div><label class="small muted" for="calc-pas"><b>PAS (mmHg)</b></label>' +
+            '<input class="num-input" id="calc-pas" inputmode="numeric" placeholder="95" value="' + esc(calc.pas) + '"></div>' +
+        '</div>' + shockHtml +
+        '<p class="muted small">Glasgow : yeux 1–4 + verbal 1–5 + moteur 1–6. ≤ 8 = voies aériennes à protéger, avis réanimation.</p>' +
+      '</div>' +
+    '</div></section>';
+}
+
+function homeHtml(){
+  var list = filtered();
+  var searching = isSearching();
+  var pops = ["Tous","Adulte","Enfant","Obstétrique"];
+  var html = '';
+
+  html += '<header class="top"><div class="wrap top-inner">' +
+    '<div class="search-row">' +
+      '<div class="search-box' + (state.query ? " has-value" : "") + '">' + ICONS.search +
+        '<input id="search" type="search" autocomplete="off" placeholder="Motif, molécule, nom commercial… (ex. Lasilix)" ' +
+          'aria-label="Rechercher un motif, une molécule ou un nom commercial" value="' + esc(state.query) + '">' +
+        '<button type="button" class="clear-btn" id="clear-search" aria-label="Effacer la recherche">×</button>' +
+      '</div>' +
+      '<button type="button" class="icon-btn calc" id="toggle-calc" aria-pressed="' + state.showCalc + '" aria-label="Calculateurs rapides">' + ICONS.calc + '</button>' +
+      '<button type="button" class="icon-btn fav" id="toggle-fav" aria-pressed="' + state.favOnly + '" aria-label="Afficher uniquement les favoris">' + ICONS.star + '</button>' +
+    '</div>' +
+    '<div class="pop-row" role="group" aria-label="Population">' +
+      pops.map(function(v){
+        return '<button type="button" class="pop-btn" data-pop="' + v + '" aria-pressed="' + (state.population === v) + '">' + v + '</button>';
+      }).join("") +
+    '</div>' +
+  '</div></header>';
+
+  html += '<main class="wrap">';
+  if(state.showCalc) html += calcHtml();
+
+  if(!searching){
+    html += '<section class="triage" aria-label="Triage">' +
+      ["vital","grave","courant"].map(function(g){
+        var t = TRIAGE[g];
+        return '<button type="button" class="g-' + g + '" data-gravite="' + g + '">' +
+          '<span class="code"><span class="dot"></span>' + t.code + '</span>' +
+          '<span class="label">' + t.label + '</span>' +
+          '<span class="delai">Prise en charge ' + t.delai + '</span></button>';
+      }).join("") + '</section>' +
+      '<p class="muted small" style="margin:8px 2px 0">Triage selon le référentiel national algérien des urgences (2025). Toucher un niveau pour filtrer les fiches.</p>';
+
+    html += '<section class="panel abcde" aria-label="Réflexe ABCDE">' +
+      '<h2>Réflexe ABCDE — traiter chaque problème vital dès qu\'on le trouve</h2>' +
+      '<div class="abcde-grid">' +
+        [["A","Voies aériennes"],["B","Ventilation · SpO2"],["C","Circulation · TA, pouls"],["D","Neuro · Glasgow, glycémie"],["E","Exposition · T°, examen complet"]]
+        .map(function(x){ return '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>'; }).join("") +
+      '</div></section>';
+
+    var recents = store.recents.map(byId).filter(Boolean);
+    if(recents.length){
+      html += '<h2 class="section-title">Récemment consultées</h2><div class="chips">' +
+        recents.map(function(p){
+          return '<button type="button" class="chip" data-open="' + esc(p.id) + '">' + esc(p.titre) + '</button>';
+        }).join("") + '</div>';
+    }
+
+    var vitales = PROTOCOLES.filter(function(p){ return p.gravite === "vital"; });
+    html += '<h2 class="section-title">' + ICONS.siren + ' Urgences vitales — accès immédiat</h2>' +
+      '<div class="grid">' + vitales.map(cardHtml).join("") + '</div>';
+  }
+
+  html += '<div class="head-row"><h2 class="section-title">' +
+    (searching ? list.length + " fiche" + (list.length > 1 ? "s" : "") : "Toutes les conduites, par spécialité") +
+    '</h2>' +
+    (searching ? '<button type="button" class="reset-link" id="reset-filters">Réinitialiser les filtres</button>' : '') +
+    '</div>';
+
+  html += '<div class="chips" role="group" aria-label="Filtrer par spécialité" style="margin-top:12px">' +
+    ["Toutes"].concat(SPECIALITES).map(function(s){
+      var n = s === "Toutes" ? PROTOCOLES.length :
+        PROTOCOLES.filter(function(p){ return p.specialite === s; }).length;
+      return '<button type="button" class="chip" data-spec="' + esc(s) + '" aria-pressed="' +
+        (state.specialite === s) + '">' + esc(s) + ' <span class="count">' + n + '</span></button>';
+    }).join("") + '</div>';
+
+  if(state.gravite !== "toutes"){
+    var t = TRIAGE[state.gravite];
+    html += '<div style="margin-top:12px"><button type="button" class="chip g-' + state.gravite +
+      '" id="clear-gravite">' + t.code + ' · ' + t.label + ' ✕</button></div>';
+  }
+
+  if(list.length === 0){
+    html += '<div class="panel empty"><p><b>Aucune fiche ne correspond.</b></p>' +
+      '<p class="muted">' + (state.favOnly
+        ? "Touche l'étoile sur une fiche pour l'ajouter à tes favoris."
+        : "Essaie un autre mot : motif, molécule ou nom commercial (ex. « ventoline », « fièvre »).") +
+      '</p></div>';
+  } else {
+    html += '<div class="grid">' + list.map(cardHtml).join("") + '</div>';
+  }
+
+  html += '<div class="warn">' + ICONS.alert + '<span><b>Aide à la décision en garde :</b> vérifier systématiquement ' +
+    'doses, concentrations, contre-indications et protocoles locaux de ton service avant administration. ' +
+    'Les noms commerciaux algériens et la disponibilité des produits sont à confirmer localement — ils varient selon les établissements.</span></div>';
+
+  html += '<div class="offline-bar"><div><b>Version HTML autonome</b><br>' +
+    '<span class="muted small">' + PROTOCOLES.length + ' fiches dans un seul fichier, utilisable hors ligne. ' +
+    'Favoris, récents, notes et cases cochées restent sur cet appareil.</span></div>' +
+    '<button type="button" class="btn secondary" id="download">Télécharger ce fichier HTML</button></div>';
+
+  html += '</main>';
+  return html;
+}
+
+function listHtml(items){
+  return '<ul class="bullets">' + items.map(function(i){ return '<li><span>' + esc(i) + '</span></li>'; }).join("") + '</ul>';
+}
+function sectionHtml(title, inner){
+  return '<section class="panel fiche-section"><h2>' + esc(title) + '</h2>' + inner + '</section>';
+}
+
+function detailHtml(p){
+  var t = TRIAGE[p.gravite];
+  var fav = isFav(p.id);
+  var checked = store.checks[p.id] || [];
+  var note = store.notes[p.id] || "";
+  var related = PROTOCOLES.filter(function(x){ return x.specialite === p.specialite && x.id !== p.id; }).slice(0,4);
+
+  var html = '<header class="top"><div class="wrap-narrow top-inner"><div class="detail-head">' +
+    '<button type="button" class="back-btn" id="back" aria-label="Retour à la liste">' + ICONS.back + '</button>' +
+    '<div class="titles"><div class="kicker">' + esc(p.specialite) + ' · ' + esc(populationOf(p)) + '</div>' +
+    '<h1>' + esc(p.titre) + '</h1></div>' +
+    '<button type="button" class="fav-btn" data-fav="' + esc(p.id) + '" aria-pressed="' + fav + '" aria-label="' +
+      (fav ? "Retirer des favoris" : "Ajouter aux favoris") + '">' + ICONS.star + '</button>' +
+  '</div></div></header>';
+
+  html += '<main class="wrap-narrow">';
+  html += '<div class="reflexe-box g-' + p.gravite + '">' +
+    '<div class="triage-line"><span class="dot"></span>' + t.code + ' — ' + t.label + ' · prise en charge ' + t.delai + '</div>' +
+    '<p class="reflexe-text">' + esc(p.reflexe) + '</p></div>';
+
+  html += sectionHtml("1 · Signes de gravité", listHtml(p.signesGravite));
+  html += sectionHtml("2 · Examen clinique", listHtml(p.examen));
+  html += sectionHtml("3 · Examens complémentaires", listHtml(p.bilan));
+  html += sectionHtml("4 · Diagnostics différentiels prioritaires",
+    '<div class="diff-chips">' + p.differentiels.map(function(d){ return '<span>' + esc(d) + '</span>'; }).join("") + '</div>');
+
+  var cat = '<ol class="cat">' + p.cat.map(function(step, i){
+    var done = checked.indexOf(i) !== -1;
+    return '<li><label class="' + (done ? "done" : "") + '">' +
+      '<input type="checkbox" data-check="' + i + '"' + (done ? " checked" : "") +
+        ' aria-label="Étape ' + (i+1) + ' réalisée">' +
+      '<span class="step-text"><b>' + (i+1) + '.</b> ' + esc(step) + '</span></label></li>';
+  }).join("") + '</ol>' +
+  '<div class="cat-tools"><span class="progress" id="cat-progress">' + checked.length + ' / ' + p.cat.length + ' étapes</span>' +
+  '<button type="button" class="btn secondary" id="reset-checks">Réinitialiser les cases</button></div>';
+  html += sectionHtml("5 · Conduite à tenir — cocher au fur et à mesure", cat);
+
+  var meds = p.medicaments.map(function(m){
+    return '<article class="med"><h3>' + ICONS.pill + '<span>' + esc(m.dci) +
+      '<span class="dz">' + esc(m.dz) + '</span></span></h3>' +
+      '<dl>' +
+        '<div><dt>Dose</dt><dd class="dose">' + esc(m.dose) + '</dd></div>' +
+        '<div><dt>Voie</dt><dd>' + esc(m.voie) + '</dd></div>' +
+        '<div><dt>Rythme / horaires</dt><dd>' + esc(m.rythme) + '</dd></div>' +
+        '<div><dt>Précautions</dt><dd>' + esc(m.precautions) + '</dd></div>' +
+      '</dl></article>';
+  }).join("") +
+  '<p class="muted small" style="margin:12px 0 0">Noms commerciaux usuels en Algérie, à confirmer selon le stock de ton établissement. ' +
+  'Vérifier dose, concentration et contre-indications avant chaque administration.</p>';
+  html += sectionHtml("6 · Médicaments — doses, rythmes, noms en Algérie", meds);
+
+  html += sectionHtml("7 · Orientation", '<p style="margin:0">' + esc(p.orientation) + '</p>');
+
+  html += sectionHtml("Pièges à éviter",
+    '<ul class="pieges">' + p.pieges.map(function(x){
+      return '<li>' + ICONS.alert + '<span>' + esc(x) + '</span></li>';
+    }).join("") + '</ul>');
+
+  html += sectionHtml("Ta note personnelle sur cette fiche",
+    '<label class="sr-only" for="note">Note personnelle</label>' +
+    '<textarea class="note" id="note" rows="3" placeholder="Ex. stock de ton service, numéro de l\'avis spécialisé, variante locale du protocole…">' +
+      esc(note) + '</textarea>' +
+    '<div class="note-tools"><button type="button" class="btn" id="save-note">Enregistrer la note</button>' +
+    '<span class="saved" id="note-saved" hidden>Enregistrée sur cet appareil ✓</span></div>');
+
+  if(related.length){
+    html += sectionHtml("Autres conduites — " + p.specialite,
+      '<div class="grid" style="margin-top:0">' + related.map(cardHtml).join("") + '</div>');
+  }
+
+  html += '<p class="sources">Sources : ' + esc(p.sources.join(" · ")) +
+    '. Triage U1/U2/U3 selon le référentiel national algérien des urgences (2025).</p>';
+  html += '</main>';
+  return html;
+}
+
+/* ---------- Rendu + navigation ---------- */
+var app = document.getElementById("app");
+var currentId = null;
+
+function render(){
+  var m = /^#\/f\/(.+)$/.exec(window.location.hash || "");
+  var p = m ? byId(decodeURIComponent(m[1])) : null;
+  currentId = p ? p.id : null;
+  document.title = p ? p.titre + " — Conduites aux urgences" : "Conduites aux urgences";
+  app.innerHTML = p ? detailHtml(p) : homeHtml();
+  bind(p);
+}
+function openFiche(id){
+  store.recents = [id].concat(store.recents.filter(function(r){ return r !== id; })).slice(0,6);
+  saveStore();
+  if(window.location.hash === "#/f/" + id){ render(); }
+  else window.location.hash = "#/f/" + id;
+  window.scrollTo(0,0);
+}
+
+function bind(p){
+  var openBtns = app.querySelectorAll("[data-open]");
+  Array.prototype.forEach.call(openBtns, function(btn){
+    btn.addEventListener("click", function(){ openFiche(btn.getAttribute("data-open")); });
+  });
+  var favBtns = app.querySelectorAll("[data-fav]");
+  Array.prototype.forEach.call(favBtns, function(btn){
+    btn.addEventListener("click", function(){
+      toggleFav(btn.getAttribute("data-fav"));
+      render();
+    });
+  });
+
+  if(!p){
+    var search = document.getElementById("search");
+    search.addEventListener("input", function(){
+      state.query = search.value;
+      var pos = search.selectionStart;
+      render();
+      var again = document.getElementById("search");
+      again.focus();
+      try{ again.setSelectionRange(pos, pos); }catch(e){}
+    });
+    var clear = document.getElementById("clear-search");
+    if(clear) clear.addEventListener("click", function(){ state.query = ""; render(); document.getElementById("search").focus(); });
+    document.getElementById("toggle-calc").addEventListener("click", function(){
+      state.showCalc = !state.showCalc; render();
+    });
+    document.getElementById("toggle-fav").addEventListener("click", function(){
+      state.favOnly = !state.favOnly; render();
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-pop]"), function(btn){
+      btn.addEventListener("click", function(){ state.population = btn.getAttribute("data-pop"); render(); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-spec]"), function(btn){
+      btn.addEventListener("click", function(){ state.specialite = btn.getAttribute("data-spec"); render(); });
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-gravite]"), function(btn){
+      btn.addEventListener("click", function(){ state.gravite = btn.getAttribute("data-gravite"); render(); });
+    });
+    var reset = document.getElementById("reset-filters");
+    if(reset) reset.addEventListener("click", function(){
+      state.query = ""; state.specialite = "Toutes"; state.population = "Tous";
+      state.gravite = "toutes"; state.favOnly = false; render();
+    });
+    var clearG = document.getElementById("clear-gravite");
+    if(clearG) clearG.addEventListener("click", function(){ state.gravite = "toutes"; render(); });
+    var dl = document.getElementById("download");
+    if(dl) dl.addEventListener("click", downloadSelf);
+
+    [["calc-poids","poids"],["calc-fc","fc"],["calc-pas","pas"]].forEach(function(pair){
+      var el = document.getElementById(pair[0]);
+      if(!el) return;
+      el.addEventListener("input", function(){
+        calc[pair[1]] = el.value;
+        var pos = el.selectionStart;
+        render();
+        var again = document.getElementById(pair[0]);
+        if(again){ again.focus(); try{ again.setSelectionRange(pos,pos); }catch(e){} }
+      });
+    });
+  } else {
+    document.getElementById("back").addEventListener("click", function(){
+      if(window.history.length > 1) window.history.back();
+      else window.location.hash = "#/";
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-check]"), function(box){
+      box.addEventListener("change", function(){
+        var i = parseInt(box.getAttribute("data-check"), 10);
+        var arr = store.checks[p.id] || [];
+        if(box.checked){ if(arr.indexOf(i) === -1) arr.push(i); }
+        else arr = arr.filter(function(x){ return x !== i; });
+        store.checks[p.id] = arr;
+        saveStore();
+        box.closest("label").classList.toggle("done", box.checked);
+        var prog = document.getElementById("cat-progress");
+        if(prog) prog.textContent = arr.length + " / " + p.cat.length + " étapes";
+      });
+    });
+    document.getElementById("reset-checks").addEventListener("click", function(){
+      store.checks[p.id] = [];
+      saveStore();
+      render();
+    });
+    document.getElementById("save-note").addEventListener("click", function(){
+      store.notes[p.id] = document.getElementById("note").value;
+      saveStore();
+      document.getElementById("note-saved").hidden = false;
+    });
+  }
+}
+
+function downloadSelf(){
+  var html = "<!doctype html>\n" + document.documentElement.outerHTML;
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "conduites-urgences.html";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+}
+
+window.addEventListener("hashchange", function(){ render(); window.scrollTo(0,0); });
+render();
+</script>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}</script>
+</body>
+</html>
