@@ -3385,7 +3385,7 @@ function ivseDefaultState(med, fiche){
     invDebit:"",
     palierStart: ivseNowClock(),
     paliers: [{dose:"", duree:"30"}, {dose:"", duree:"30"}],
-    searchQ: "", showAddPres: false
+    searchQ: "", showAddPres: false, preset: ""
   };
   /* Présentation connue pour cette DCI ? (défauts ou saisie utilisateur) */
   var known = dci ? pharmaForDci(dci) : [];
@@ -3401,7 +3401,7 @@ function ivseDefaultState(med, fiche){
     st.tab = "ivse"; st.mode = "total";
     st.totalQty = "6"; st.totalUnit = "g"; st.finalVol = "50";
     st.dose = "1"; st.doseUnit = "g/h";
-    st.directDose = "4"; st.directUnit = "g"; st.directDuree = "20";
+    st.directDose = "4"; st.directUnit = "g"; st.directDuree = "20"; st.preset = "entretien";
     st.perfVol = "100"; st.perfQty = "4"; st.perfQtyUnit = "g";
   }
   return st;
@@ -3509,7 +3509,10 @@ function ivseSelect(label, field, value, options, wide){
 function ivseAlertHtml(alert, errors, warnings, okText){
   var titles = {rouge:"⛔ Calcul refusé — corriger :", orange:"⚠ À vérifier avant préparation",
     vert:"✓ Cohérent — dernière vérification par le professionnel"};
-  var items = (errors || []).concat(warnings || []);
+  var items = [], seenItems = {};
+  (errors || []).concat(warnings || []).forEach(function(it){
+    if(!seenItems[it]){ seenItems[it] = 1; items.push(it); }
+  });
   var h = '<div class="ivse-alert ' + alert + '"><b>' + titles[alert] + '</b>';
   if(items.length){
     h += "<ul>";
@@ -3535,9 +3538,11 @@ function ivseStepsHtml(){
 }
 function ivsePresetsHtml(){
   if(!asst || !ivseIsMg(asst.molecule)) return "";
-  return '<button type="button" class="ivse-btn small primary" data-act="preset-mg-charge">' +
+  return '<button type="button" class="ivse-btn small' + (asst.preset === "charge" ? " primary" : "") +
+    '" data-act="preset-mg-charge" aria-pressed="' + (asst.preset === "charge") + '">' +
     'Charge 4 g / 20 min</button>' +
-    '<button type="button" class="ivse-btn small" data-act="preset-mg-entretien">' +
+    '<button type="button" class="ivse-btn small' + (asst.preset === "entretien" ? " primary" : "") +
+    '" data-act="preset-mg-entretien" aria-pressed="' + (asst.preset === "entretien") + '">' +
     'Entretien 1 g/h IVSE</button>';
 }
 function ivseTabsHtml(){
@@ -3597,8 +3602,9 @@ function ivsePresentationCardHtml(){
   var all = pharmaAll(), opts = [{value:"manuel", label:"Saisie manuelle (ampoule en main)"}];
   for(var i = 0; i < all.length; i++){
     var p = all[i];
-    opts.push({value:p.id, label:p.dci + " — " + (p.nom || "") + " " +
-      ivseFmt(p.qty) + " " + p.unit + "/" + ivseFmt(p.volMl) + " ml" + (p.aVerifier ? " (à vérifier)" : "")});
+    var nomCourt = (p.nom && p.nom.length <= 18) ? " (" + p.nom + ")" : "";
+    opts.push({value:p.id, label:p.dci + nomCourt + " · " +
+      ivseFmt(p.qty) + " " + p.unit + "/" + ivseFmt(p.volMl) + " ml" + (p.aVerifier ? " ⚠" : "")});
   }
   var sel = pharmaById(asst.presId);
   var h = '<section class="ivse-card"><h3><span class="ivse-stepno">2</span>Présentation — ampoule en main</h3>' +
@@ -3867,7 +3873,11 @@ function ivseIvseResultHtml(){
   }) : null;
   var errors = prep.errors.concat(fl ? fl.errors : []);
   var warnings = prep.warnings.concat(fl ? fl.warnings.filter(function(w){
-    return prep.warnings.indexOf(w) === -1; }) : []);
+    if(prep.warnings.indexOf(w) !== -1) return false;
+    /* même alerte diluant déjà émise par prepare() en version longue */
+    if(w.indexOf("Compatibilité du diluant") === 0 &&
+       prep.warnings.some(function(x){ return x.indexOf("Compatibilité du diluant") === 0; })) return false;
+    return true; }) : []);
   var alert = IVSE.alertLevel(errors, warnings, st.diluentVerified);
   var h = ivseAlertHtml(alert, errors, warnings,
     alert === "vert" ? "Préparation et débit cohérents, diluant vérifié." : "");
@@ -3987,7 +3997,7 @@ function ivseSummaryText(){
   var st = asst, L = [];
   var mode = {direct:"IV directe", ivse:"Seringue électrique (IVSE)",
     perfusion:"Perfusion", surveillance:"Surveillance"}[st.tab];
-  L.push("RÉCAPITULATIF — " + (st.molecule || "Molécule non précisée") + " — " + mode);
+  L.push("RÉCAPITULATIF — " + (st.molecule || String(st.searchQ || "").trim() || "Molécule non précisée") + " — " + mode);
   if(st.fiche && st.fiche.titre) L.push("Fiche : " + st.fiche.titre);
   if(st.ampQty && st.ampVol)
     L.push("Présentation : " + st.ampQty + " " + st.ampUnit + " / " + st.ampVol + " ml" +
@@ -4059,11 +4069,19 @@ function ivseOnInput(e){
     return;
   }
   asst[field] = val;
+  if(asst.preset && ["dose","doseUnit","totalQty","totalUnit","finalVol","finalCustom","mode","nbAmp","directDose","directUnit","directDuree","directParKg"].indexOf(field) !== -1){
+    asst.preset = "";
+    var pbtns = ivseOverlayEl ? ivseOverlayEl.querySelectorAll("[data-act^='preset-mg-']") : [];
+    for(var pb = 0; pb < pbtns.length; pb++){
+      pbtns[pb].classList.remove("primary");
+      pbtns[pb].setAttribute("aria-pressed", "false");
+    }
+  }
   if(field === "presId"){
     var p = pharmaById(val);
     if(p){ ivseApplyPresentation(asst, p); asst.molecule = asst.molecule || p.dci; }
   }
-  if(field === "molecule" && !asst.med) asst.molecule = val;
+  if(field === "searchQ" && !asst.med) asst.molecule = String(val || "").trim();
   if(IVSE_STRUCTURAL[field]) ivseRenderAll(); /* champs qui changent la structure */
   else ivseRenderResults();                  /* sinon : résultats seuls, focus conservé */
 }
@@ -4087,12 +4105,14 @@ function ivseOnClick(e){
   if(act === "close"){ ivseClose(); return; }
   if(act === "tab"){ asst.tab = t.getAttribute("data-tab"); ivseRenderAll(); return; }
   if(act === "preset-mg-charge"){
+    asst.preset = "charge";
     asst.tab = "direct"; asst.directDose = "4"; asst.directUnit = "g";
     asst.directParKg = false; asst.directDuree = "20";
     asst.perfQty = "4"; asst.perfQtyUnit = "g";
     ivseRenderAll(); return;
   }
   if(act === "preset-mg-entretien"){
+    asst.preset = "entretien";
     asst.tab = "ivse"; asst.mode = "total"; asst.totalQty = "6"; asst.totalUnit = "g";
     asst.finalVol = "50"; asst.dose = "1"; asst.doseUnit = "g/h";
     ivseRenderAll(); return;
