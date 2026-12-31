@@ -377,6 +377,149 @@
     .reflexe-box{background:#fff;color:#000;box-shadow:none;border:1px solid #999}
     .reflexe-box .ecg-bg{display:none}}
   @media (prefers-reduced-motion:reduce){.monitor .ecg-bg path,.reflexe-box .ecg-bg path{animation:none}}
+/* ===== IVSE / Assistant préparation (préfixe ivse-) ===== */
+.ivse-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:0 18px;border:0;border-radius:999px;
+  background:var(--accent);color:var(--on-accent);font:inherit;font-weight:700;font-size:15px;
+  box-shadow:0 6px 20px rgba(0,0,0,.28);cursor:pointer}
+.ivse-fab svg{width:22px;height:22px;flex:0 0 auto}
+.ivse-fab:active{transform:scale(.97)}
+.ivse-overlay{position:fixed;inset:0;z-index:90;background:var(--bg);color:var(--text);
+  overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;line-height:1.45}
+.ivse-overlay[hidden]{display:none}
+.ivse-wrap{max-width:760px;margin:0 auto;padding:0 14px calc(28px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box;width:100%}
+.ivse-overlay *{box-sizing:border-box}
+.ivse-head{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 8px;
+  border-bottom:1px solid var(--border)}
+.ivse-head-row{display:flex;align-items:center;gap:10px}
+.ivse-title{flex:1 1 auto;min-width:0;font-size:19px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}
+.ivse-title small{display:block;font-size:13px;font-weight:500;color:var(--dim)}
+.ivse-close{flex:0 0 auto;width:44px;height:44px;border:1px solid var(--border);border-radius:12px;
+  background:var(--surface);color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.ivse-steps{display:flex;gap:4px;margin-top:10px}
+.ivse-step{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;color:var(--dim);line-height:1.25}
+.ivse-step b{display:flex;align-items:center;justify-content:center;width:24px;height:24px;margin:0 auto 3px;
+  border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--dim);font-size:12px}
+.ivse-step.on{color:var(--text);font-weight:700}
+.ivse-step.on b{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ivse-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ivse-presets:empty{display:none}
+.ivse-tabs{display:flex;gap:6px;margin:12px 0;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.ivse-tabs::-webkit-scrollbar{display:none}
+.ivse-tab{flex:1 1 0;min-width:118px;min-height:48px;padding:8px 6px;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);color:var(--dim);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer}
+.ivse-tab.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ivse-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius,16px);
+  box-shadow:var(--shadow);padding:14px;margin:0 0 12px}
+.ivse-card h3{margin:0 0 10px;font-size:15px;line-height:1.3}
+.ivse-card h3 .ivse-stepno{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;
+  margin-right:7px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:12px;vertical-align:-4px}
+.ivse-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ivse-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media (max-width:520px){.ivse-grid3{grid-template-columns:1fr 1fr}}
+.ivse-field{min-width:0}
+.ivse-field.wide{grid-column:1/-1}
+.ivse-field label{display:block;font-size:12.5px;font-weight:700;color:var(--dim);margin:0 0 5px;line-height:1.3}
+.ivse-field input,.ivse-field select,.ivse-field textarea{width:100%;min-height:48px;padding:10px 11px;
+  border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);
+  font:inherit;font-size:16px}
+.ivse-field textarea{min-height:64px;resize:vertical}
+.ivse-row{display:flex;gap:8px;align-items:stretch}
+.ivse-row>*{min-width:0}
+.ivse-row .grow{flex:1 1 auto}
+.ivse-row select{flex:0 1 128px}
+.ivse-check{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 11px;border:1px solid var(--border);
+  border-radius:11px;background:var(--surface2);font-size:14px;cursor:pointer}
+.ivse-check input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--accent)}
+.ivse-radios{display:flex;gap:8px;flex-wrap:wrap}
+.ivse-radios label{flex:1 1 140px}
+.ivse-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:10px 16px;
+  border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);
+  font:inherit;font-size:14.5px;font-weight:700;cursor:pointer;text-align:center}
+.ivse-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.ivse-btn.small{min-height:44px;padding:8px 12px;font-size:13.5px}
+.ivse-btn.danger{color:var(--red-text);border-color:var(--red-border);background:var(--red-bg)}
+.ivse-btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.ivse-btnrow .ivse-btn{flex:1 1 150px}
+.ivse-note{font-size:13px;color:var(--dim);margin:8px 0 0;line-height:1.45;overflow-wrap:anywhere}
+.ivse-badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:800;
+  background:var(--amber-bg);color:var(--amber-text);border:1px solid var(--amber-border);vertical-align:1px}
+.ivse-badge.ok{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+.ivse-alert{border:1px solid;border-radius:12px;padding:11px 12px;margin:0 0 10px;font-size:14px;line-height:1.45}
+.ivse-alert b{display:block;margin-bottom:2px}
+.ivse-alert ul{margin:4px 0 0;padding-left:18px}
+.ivse-alert.rouge{background:var(--red-bg);color:var(--red-text);border-color:var(--red-border)}
+.ivse-alert.orange{background:var(--amber-bg);color:var(--amber-text);border-color:var(--amber-border)}
+.ivse-alert.vert{background:var(--green-bg);color:var(--green-text);border-color:var(--green-border)}
+.ivse-verify{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--warn-border);
+  background:var(--warn-bg);color:var(--warn-text);border-radius:12px;padding:11px 12px;
+  font-size:13.5px;font-weight:700;line-height:1.4;margin:0 0 12px}
+.ivse-big{text-align:center;padding:14px 8px 10px;border:1px solid var(--border);border-radius:14px;
+  background:var(--surface2);margin:0 0 12px}
+.ivse-big .lbl{font-size:12.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.ivse-big .val{font-size:44px;font-weight:800;line-height:1.1;color:var(--accent-strong);overflow-wrap:anywhere}
+.ivse-big .val small{font-size:19px;font-weight:700}
+.ivse-big .sub{font-size:13.5px;color:var(--dim)}
+.ivse-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 12px}
+@media (max-width:420px){.ivse-stats{grid-template-columns:1fr 1fr}}
+.ivse-stat{border:1px solid var(--border);border-radius:12px;padding:9px 11px;background:var(--surface);min-width:0}
+.ivse-stat .k{font-size:11.5px;font-weight:700;color:var(--dim);line-height:1.3}
+.ivse-stat .v{font-size:17px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.ivse-stat .v small{font-size:12.5px;font-weight:600;color:var(--dim)}
+.ivse-syringe{margin:4px 0 12px}
+.ivse-syringe .bar{display:flex;height:38px;border:2px solid var(--dim);border-radius:9px;overflow:hidden;background:var(--surface2)}
+.ivse-syringe .med{background:var(--accent);min-width:0;transition:width .25s}
+.ivse-syringe .dil{background:repeating-linear-gradient(45deg,var(--surface2),var(--surface2) 7px,var(--border) 7px,var(--border) 9px);min-width:0;transition:width .25s}
+.ivse-syringe .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--dim);margin-top:6px}
+.ivse-syringe .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--border)}
+.ivse-syringe .legend .i-med{background:var(--accent)}
+.ivse-syringe .legend .i-dil{background:var(--surface2)}
+.ivse-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 10px}
+.ivse-table{border-collapse:collapse;width:100%;min-width:430px;font-size:13.5px}
+.ivse-table th,.ivse-table td{border-bottom:1px solid var(--border);padding:8px 7px;text-align:right;white-space:nowrap}
+.ivse-table th{color:var(--dim);font-size:11.5px;text-transform:uppercase;letter-spacing:.03em}
+.ivse-table th:first-child,.ivse-table td:first-child{text-align:left}
+.ivse-timeline{display:flex;height:30px;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:0 0 10px;background:var(--surface2)}
+.ivse-timeline div{min-width:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;
+  color:var(--on-accent);overflow:hidden;white-space:nowrap}
+.ivse-palier{display:grid;grid-template-columns:1fr 1fr 44px;gap:8px;align-items:end;margin-bottom:8px}
+.ivse-palier .del{width:44px;height:48px;border:1px solid var(--red-border);border-radius:11px;
+  background:var(--red-bg);color:var(--red-text);font-size:18px;cursor:pointer}
+.ivse-searchres{margin-top:8px;display:grid;gap:6px}
+.ivse-searchres button{display:block;width:100%;min-height:48px;text-align:left;padding:9px 12px;
+  border:1px solid var(--border);border-radius:11px;background:var(--surface2);color:var(--text);
+  font:inherit;font-size:14px;cursor:pointer}
+.ivse-searchres button small{display:block;color:var(--dim);font-size:12px}
+.ivse-preslist{display:grid;gap:7px;margin-top:10px}
+.ivse-presitem{display:flex;align-items:center;gap:9px;border:1px solid var(--border);border-radius:11px;padding:8px 11px;min-height:48px}
+.ivse-presitem .grow{flex:1 1 auto;min-width:0;font-size:13.5px;overflow-wrap:anywhere}
+.ivse-summary pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;font-size:14px;line-height:1.55;
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;margin:0}
+.ivse-surv li{margin-bottom:6px}
+.ivse-surv{margin:0;padding-left:19px;font-size:14.5px;line-height:1.5}
+.ivse-details{margin-top:10px}
+.ivse-details summary{min-height:44px;display:flex;align-items:center;font-weight:700;font-size:14px;cursor:pointer;color:var(--accent-strong)}
+@media print{
+  body.ivse-printing>*{display:none!important}
+  body.ivse-printing .ivse-overlay{display:block!important;position:static;overflow:visible}
+  body.ivse-printing .ivse-overlay .ivse-wrap>*{display:none!important}
+  body.ivse-printing .ivse-overlay .ivse-summary{display:block!important}
+  body.ivse-printing .ivse-summary .ivse-btnrow{display:none!important}
+}
+
+  .prep-btn{display:inline-flex;align-items:center;gap:7px;margin-top:12px;min-height:48px;padding:10px 18px;
+    border:0;border-radius:12px;background:var(--accent);color:var(--on-accent);font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .prep-btn:active{transform:scale(.98)}
+  .ivse-entry{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:16px;padding:16px;
+    border:0;border-radius:18px;background:linear-gradient(135deg,#0f766e,#115e59);color:#eafff8;cursor:pointer;
+    box-shadow:0 12px 26px -12px rgba(7,51,46,.6);font:inherit}
+  .ivse-entry b{font-size:17px;display:block}
+  .ivse-entry span{font-size:13.5px;color:#b9f2e2;display:block;margin-top:2px}
+  .ivse-entry .go{margin-left:auto;font-size:22px;font-weight:800;flex:0 0 auto}
+
 </style>
 </head>
 <body>
@@ -1680,7 +1823,528 @@ var PART5 = [
     sources: ["OMS — Paludisme", "Recommandations paludisme importé (SPILF)"],
   },
 ];
-var PROTOCOLES = [].concat(PART1,PART2,PART3,PART4,PART5);
+var PART6 = [
+  {
+    id: "rhinopharyngite", frequent: true,
+    titre: "Rhinopharyngite aiguë",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Viral : pas d'antibiotique. Lavage nasal + paracétamol, consignes de reconsultation.",
+    motsCles: "rhume rhinopharyngite nez bouché rhinorrhée DOLIPRANE sérum physiologique",
+    signesGravite: ["Dyspnée, SpO2 basse, douleur thoracique", "Fièvre > 39 °C persistante > 3 jours ou réascension après amélioration", "Otalgie intense, douleur sinusienne unilatérale sévère, œdème palpébral"],
+    examen: ["Constantes, SpO2, auscultation pulmonaire", "ORL : rhinorrhée, pharynx, tympans ; palpation sinusienne", "Terrain : asthme, BPCO, immunodépression, grossesse, nourrisson"],
+    bilan: ["Aucun examen systématique", "Test grippe/COVID/VRS si résultat modifie la conduite ou patient à risque", "Pas de radio des sinus"],
+    differentiels: ["Grippe / COVID", "Sinusite bactérienne", "Angine streptococcique", "Rhinite allergique", "Pneumonie si signes respiratoires bas"],
+    cat: ["Rassurer : évolution habituelle 7-10 jours, toux parfois plus longue", "Lavage nasal au sérum physiologique, mouchage, hydratation", "Paracétamol si fièvre/douleur ; AINS seulement si pas de contre-indication", "Pas d'antibiotique, pas de corticoïde, éviter vasoconstricteurs oraux (risque cardiovasculaire)", "Consignes : reconsulter si dyspnée, fièvre persistante, otalgie, aggravation après 48-72 h"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j (réduire si < 50 kg, sujet âgé, foie)", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne pas cumuler les spécialités contenant du paracétamol." },
+      { dci: "Ibuprofène (alternative si douleur/fièvre)", dz: "Ibuprofène générique", dose: "400 mg per os q8 h, max 1 200 mg/j en automédication", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h, courte durée", precautions: "Éviter si ulcère, IR, anticoagulant, grossesse, asthme aux AINS, déshydratation." },
+      { dci: "Chlorure de sodium 0,9 %", dz: "Sérum physiologique / eau de mer isotonique", dose: "Lavage nasal abondant des deux narines", voie: "Nasale", rythme: "Plusieurs fois par jour", precautions: "Hygiène des mains ; matériel individuel, surtout chez le nourrisson." }
+    ],
+    orientation: "Retour à domicile. Réévaluation si aggravation, terrain à risque ou doute sur complication ORL/pulmonaire.",
+    pieges: ["Rhinorrhée purulente ≠ bactérienne : ne justifie pas un antibiotique", "AINS + déshydratation ou varicelle : risque rénal/cutané", "Ne pas banaliser chez le nourrisson ou l'immunodéprimé"],
+    sources: ["HAS — Rhinopharyngite aiguë : choix et durées d'antibiothérapies"]
+  },
+  {
+    id: "grippe", frequent: true,
+    titre: "Syndrome grippal / grippe",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Évaluer SpO2 et terrain à risque. Oseltamivir précoce seulement si grippe confirmée/probable et patient à risque ou grave.",
+    motsCles: "grippe influenza fièvre myalgies frissons oseltamivir TAMIFLU COVID",
+    signesGravite: ["Dyspnée, SpO2 < 94 %, douleur thoracique, hémoptysie", "Confusion, déshydratation, oligurie, hypotension", "Réaggravation après amélioration (surinfection bactérienne)"],
+    examen: ["Constantes, SpO2, auscultation, état d'hydratation", "Début brutal, fièvre, myalgies, céphalées, toux sèche ; contage/épidémie", "Terrain : âge > 65 ans, grossesse, obésité, diabète, cardiopathie, BPCO/asthme, immunodépression"],
+    bilan: ["Test grippe/COVID (PCR ou antigénique selon disponibilité) si patient à risque, hospitalisé ou doute", "Radio thorax + biologie si dyspnée, hypoxémie ou suspicion de pneumonie", "Glycémie/ionogramme si déshydratation ou terrain fragile"],
+    differentiels: ["COVID-19 / autre virose", "Pneumonie bactérienne", "Paludisme si voyage en zone d'endémie", "Sepsis d'autre origine"],
+    cat: ["Isolement respiratoire, masque, hygiène des mains", "Paracétamol, hydratation, repos ; pas d'antibiotique sans surinfection documentée/suspectée", "Oseltamivir si < 48 h et terrain à risque, ou forme grave/hospitalisée même plus tard sur avis", "Rechercher décompensation : asthme/BPCO, insuffisance cardiaque, diabète", "Consignes écrites : dyspnée, fièvre > 3 jours, réaggravation, confusion = reconsulter en urgence"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j (réduire si terrain fragile)", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Aspirine déconseillée chez l'enfant/adolescent (syndrome de Reye)." },
+      { dci: "Oseltamivir (si indiqué)", dz: "TAMIFLU® / générique", dose: "75 mg per os 2 fois/j pendant 5 jours (adulte, fonction rénale normale)", voie: "Per os", rythme: "Toutes les 12 h, début < 48 h si possible", precautions: "Disponibilité à vérifier localement ; adapter à la clairance rénale ; nausées/vomissements fréquents." },
+      { dci: "Ibuprofène (alternative)", dz: "Ibuprofène générique", dose: "400 mg per os q8 h, max 1 200 mg/j en automédication", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h, courte durée", precautions: "Éviter si déshydratation, IR, ulcère, anticoagulant, grossesse." }
+    ],
+    orientation: "Domicile si SpO2 normale et terrain stable. Hospitalisation si hypoxémie, pneumonie, déshydratation ou décompensation.",
+    pieges: ["Fièvre qui repart après 48 h d'amélioration = surinfection jusqu'à preuve contraire", "Ne pas retarder l'antiviral chez le patient grave en attendant la PCR si suspicion forte", "Penser paludisme devant toute fièvre au retour de zone d'endémie"],
+    sources: ["HAS/SPILF — Grippe saisonnière", "OMS — Prise en charge de la grippe"]
+  },
+  {
+    id: "angine", frequent: true,
+    titre: "Angine aiguë",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Chercher phlegmon/épiglottite, puis TDR streptocoque A : antibiotique seulement si TDR positif.",
+    motsCles: "angine gorge streptocoque TDR Centor McIsaac amoxicilline CLAMOXYL phlegmon",
+    signesGravite: ["Trismus, voix étouffée, hypersialorrhée, tuméfaction unilatérale = phlegmon péri-amygdalien", "Dyspnée, stridor, position penchée en avant = épiglottite (ne pas examiner la gorge à l'abaisse-langue)", "Déshydratation, fièvre persistante, rash scarlatiniforme, adénopathies volumineuses"],
+    examen: ["Constantes, SpO2, ouverture buccale, voix, hydratation", "Pharynx, amygdales, luette (déviation ?), adénopathies cervicales, éruption", "Score de McIsaac (adulte) / Centor ; âge, contage, RAA antérieur"],
+    bilan: ["TDR streptocoque A : systématique dès 3 ans ; adulte si McIsaac ≥ 2", "Pas de bilan sanguin si forme simple", "NFS, sérologie EBV si suspicion de mononucléose ; scanner cervical si phlegmon suspecté"],
+    differentiels: ["Angine virale (majorité)", "Mononucléose infectieuse", "Phlegmon péri-amygdalien", "Épiglottite", "Diphtérie si vaccination incomplète/voyage"],
+    cat: ["Paracétamol, hydratation, alimentation molle froide", "TDR positif : amoxicilline 6 jours ; TDR négatif : pas d'antibiotique", "Pas d'AINS ni corticoïde en routine ; pas d'antibiotique local", "Phlegmon suspecté : avis ORL urgent, scanner, antibiothérapie IV, drainage", "Consignes : trismus, dyspnée, hypersialorrhée, fièvre > 3 jours = urgence"],
+    medicaments: [
+      { dci: "Amoxicilline (TDR positif)", dz: "CLAMOXYL® / amoxicilline générique", dose: "Adulte 1 g per os 2 fois/j, 6 jours ; enfant 50 mg/kg/j en 2 prises, max 2 g/j, 6 jours", voie: "Per os", rythme: "Toutes les 12 h", precautions: "Allergie aux pénicillines : vérifier la réalité de l'allergie avant d'élargir." },
+      { dci: "Azithromycine (allergie vraie aux bêta-lactamines)", dz: "ZITHROMAX® / générique", dose: "Adulte 500 mg per os 1 fois/j, 3 jours ; enfant 20 mg/kg/j 1 prise, max 500 mg/j, 3 jours", voie: "Per os", rythme: "Toutes les 24 h", precautions: "Allongement QT, interactions ; résistance streptococcique possible, réévaluer si échec." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "Adulte 1 g q6 h max 4 g/j ; enfant 15 mg/kg q6 h max 60 mg/kg/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne pas cumuler les spécialités au paracétamol." }
+    ],
+    orientation: "Domicile si TDR fait et voie aérienne libre. ORL/urgences si phlegmon, épiglottite, déshydratation ou immunodépression.",
+    pieges: ["Angine pseudomembraneuse + asthénie + splénomégalie = MNI : éviter amoxicilline (rash)", "Un TDR négatif chez l'adulte n'exclut pas tout si tableau sévère : réévaluer", "Ne pas oublier le risque de RAA en contexte d'endémie : traiter le strepto A confirmé"],
+    sources: ["HAS — Angine aiguë : choix et durées d'antibiothérapies"]
+  },
+  {
+    id: "otite-moyenne-aigue", frequent: true,
+    titre: "Otite moyenne aiguë de l'enfant",
+    specialite: "Pédiatrie",
+    gravite: "courant",
+    reflexe: "Antalgie d'abord. Antibiotique systématique avant 2 ans ; après 2 ans, seulement si symptômes importants ou otorrhée.",
+    motsCles: "otite enfant otalgie tympan amoxicilline AUGMENTIN conjonctivite otite",
+    signesGravite: ["Mastoïdite : douleur/rétroauriculaire, pavillon décollé, fièvre", "Méningisme, troubles de conscience, paralysie faciale", "Nourrisson < 3 mois fébrile, immunodépression, otorrhée purulente persistante"],
+    examen: ["Température, état général, hydratation, poids (doses au kg)", "Otoscopie : tympan bombé, rouge, épanchement, perforation/otorrhée", "Conjonctivite associée, rhinopharyngite, vaccination (pneumocoque, Hib)"],
+    bilan: ["Aucun si forme simple", "Prélèvement d'otorrhée si échec, récidive ou terrain fragile", "Biologie/imagerie seulement si complication suspectée"],
+    differentiels: ["Otite congestive / séreuse (pas d'antibiotique)", "Otite externe", "Mastoïdite", "Corps étranger, douleur dentaire projetée"],
+    cat: ["Paracétamol ou ibuprofène à dose-poids, lavage nasal", "< 2 ans : amoxicilline d'emblée ; ≥ 2 ans symptômes modérés : observation 48-72 h avec antalgie et réévaluation", "≥ 2 ans fièvre élevée/otalgie intense/otorrhée : amoxicilline d'emblée", "Syndrome otite-conjonctivite ou échec à 48-72 h : amoxicilline-acide clavulanique", "Consignes : fièvre persistante > 48 h sous traitement, douleur rétroauriculaire, otorrhée = reconsulter"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® sirop/suppositoire enfant", dose: "15 mg/kg per os q6 h, max 60 mg/kg/j", voie: "Per os (rectal si vomissements)", rythme: "Toutes les 6 h si besoin", precautions: "Dose au poids réel, pas à l'âge ; ne pas cumuler les spécialités." },
+      { dci: "Ibuprofène (alternative, > 3 mois)", dz: "Ibuprofène sirop enfant", dose: "10 mg/kg per os q8 h, max 30 mg/kg/j", voie: "Per os", rythme: "Toutes les 8 h, courte durée", precautions: "Éviter si déshydratation, varicelle, IR ; alternance avec paracétamol non systématique." },
+      { dci: "Amoxicilline (si indiquée)", dz: "CLAMOXYL® / amoxicilline sirop", dose: "80 mg/kg/j per os en 2 prises, max 3 g/j ; 10 jours si < 2 ans, 5 jours si ≥ 2 ans (10 si otorrhée/récidive)", voie: "Per os", rythme: "Toutes les 12 h", precautions: "Réévaluer à 48-72 h ; allergie aux pénicillines à documenter." },
+      { dci: "Amoxicilline-acide clavulanique (otite-conjonctivite/échec)", dz: "AUGMENTIN® sirop enfant", dose: "80 mg/kg/j (composante amoxicilline) per os en 2-3 prises, max 3 g/j d'amoxicilline", voie: "Per os, début de repas", rythme: "Toutes les 8-12 h selon présentation", precautions: "Diarrhée fréquente ; avis pédiatrique si échec répété." }
+    ],
+    orientation: "Domicile avec réévaluation 48-72 h. Pédiatrie/ORL si mastoïdite, nourrisson < 3 mois, échec ou récidives.",
+    pieges: ["Tympan rouge qui pleure ≠ OMA purulente : chercher bombement/épanchement", "Gouttes auriculaires inutiles si tympan intact ; contre-indiquées si perforation sauf avis ORL", "Ne pas prolonger l'antibiotique sans réexamen"],
+    sources: ["HAS — Otite moyenne aiguë purulente de l'enfant"]
+  },
+  {
+    id: "sinusite-aigue", frequent: true,
+    titre: "Sinusite aiguë",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Le plus souvent virale. Antibiotique seulement si critères bactériens ; œdème palpébral ou trouble visuel = urgence ORL.",
+    motsCles: "sinusite douleur faciale rhinorrhée purulente amoxicilline AUGMENTIN ethmoïdite",
+    signesGravite: ["Œdème palpébral, exophtalmie, diplopie, baisse d'acuité visuelle = complication orbitaire", "Céphalée intense, méningisme, troubles de conscience", "Fièvre > 39 °C avec douleur unilatérale sévère > 3 jours"],
+    examen: ["Constantes, œil et vision, motilité oculaire, œdème palpébral", "Douleur sinusienne unilatérale, rhinorrhée purulente, obstruction nasale, anosmie", "Durée/évolution : > 10 jours sans amélioration, forme sévère, ou aggravation secondaire (biphasique) ; dentition homolatérale"],
+    bilan: ["Aucune imagerie si sinusite maxillaire simple", "Scanner sinus/cérébral + avis ORL urgent si complication, forme frontale/ethmoïdale/sphénoïdale grave", "Pas de radio des sinus"],
+    differentiels: ["Rhinopharyngite virale", "Migraine / algie vasculaire de la face", "Douleur dentaire (sinusite d'origine dentaire)", "Rhinite allergique"],
+    cat: ["Lavage nasal, paracétamol ; pas d'antibiotique si critères bactériens absents", "Sinusite maxillaire bactérienne : amoxicilline 7 jours", "Origine dentaire, frontale/ethmoïdale/sphénoïdale ou échec : amoxicilline-acide clavulanique + avis ORL", "Corticoïde nasal possible si composante inflammatoire/allergique ; corticoïde oral non systématique", "Consignes : œil gonflé, vision trouble, céphalée intense, fièvre persistante = urgence"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Réduire si < 50 kg, sujet âgé, insuffisance hépatique." },
+      { dci: "Amoxicilline (maxillaire bactérienne)", dz: "CLAMOXYL® / générique", dose: "1 g per os 3 fois/j pendant 7 jours", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Allergie aux pénicillines : alternative selon avis (céfpodoxime/pristinamycine)." },
+      { dci: "Amoxicilline-acide clavulanique (dentaire/frontale/échec)", dz: "AUGMENTIN® 1 g/125 mg", dose: "1 g/125 mg per os 3 fois/j pendant 7 jours", voie: "Per os, début de repas", rythme: "Toutes les 8 h", precautions: "Diarrhée, cytolyse hépatique rare ; réévaluer à 48-72 h." },
+      { dci: "Chlorure de sodium 0,9 %", dz: "Sérum physiologique / eau de mer", dose: "Lavage nasal abondant", voie: "Nasale", rythme: "Plusieurs fois par jour", precautions: "Éviter vasoconstricteurs oraux, surtout si HTA/cardiopathie." }
+    ],
+    orientation: "Domicile si maxillaire simple. ORL urgent/hospitalisation si signe orbitaire, neurologique ou sinusite non maxillaire grave.",
+    pieges: ["Purulence nasale isolée ≠ sinusite bactérienne", "Sinusite maxillaire unilatérale récidivante = chercher foyer dentaire", "Ethmoïdite de l'enfant : œdème palpébral fébrile = urgence"],
+    sources: ["HAS — Sinusite de l'adulte : choix et durées d'antibiothérapies"]
+  },
+  {
+    id: "bronchite-aigue", frequent: true,
+    titre: "Bronchite aiguë",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Virale : pas d'antibiotique chez le sujet sain. Écarter pneumonie (constantes, auscultation focale, SpO2).",
+    motsCles: "bronchite toux crachats râles bronchiques DOLIPRANE pneumonie",
+    signesGravite: ["Dyspnée, SpO2 < 94 %, tachypnée, douleur thoracique", "Fièvre > 38,5 °C persistante > 3 jours, foyer auscultatoire", "Hémoptysie, terrain fragile (BPCO, immunodépression, grand âge)"],
+    examen: ["Constantes complètes, SpO2, auscultation (râles diffus vs foyer)", "Toux, expectoration, durée ; tabac, asthme/BPCO, vaccinations", "Signes de pneumonie : crépitants focaux, matité, souffle tubaire"],
+    bilan: ["Aucun si sujet sain sans signe de gravité", "Radio thorax si foyer, fièvre persistante, SpO2 basse ou terrain à risque", "CRP/procalcitonine seulement si doute diagnostique réel"],
+    differentiels: ["Pneumonie", "Exacerbation de BPCO/asthme", "Grippe/COVID", "Coqueluche si toux prolongée paroxystique", "Reflux / toux post-virale"],
+    cat: ["Rassurer : toux 2-3 semaines possible après l'épisode aigu", "Paracétamol, hydratation, arrêt du tabac, miel si toux gênante (adulte)", "Pas d'antibiotique, pas de corticoïde, pas de mucolytique systématique", "Bronchodilatateur seulement si sibilants/hyperréactivité documentée", "Consignes : dyspnée, fièvre persistante, hémoptysie, aggravation = reconsulter"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne pas cumuler les spécialités au paracétamol." },
+      { dci: "Salbutamol (si sibilants)", dz: "VENTOLINE® spray", dose: "100 µg par bouffée, 2 bouffées inhalées, renouvelable selon réponse", voie: "Inhalée avec chambre si possible", rythme: "Si besoin, réévaluer", precautions: "Tremblements, tachycardie ; technique d'inhalation à vérifier." },
+      { dci: "Ibuprofène (alternative antalgique)", dz: "Ibuprofène générique", dose: "400 mg per os q8 h, max 1 200 mg/j en automédication", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h, courte durée", precautions: "Éviter si ulcère, IR, anticoagulant, grossesse, asthme aux AINS." }
+    ],
+    orientation: "Domicile si constantes normales. Réévaluation/hospitalisation si pneumonie suspectée ou terrain fragile décompensé.",
+    pieges: ["Crachats verts ≠ bactérien : ne justifient pas un antibiotique", "Toux > 8 semaines : bilan (asthme, reflux, IEC, tuberculose selon contexte)", "Penser coqueluche si toux quinteuse et entourage nourrisson"],
+    sources: ["HAS/SPILF — Bronchite aiguë : pas d'antibiothérapie systématique"]
+  },
+  {
+    id: "gastro-enterite-adulte", frequent: true,
+    titre: "Gastro-entérite aiguë de l'adulte",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Réhydratation d'abord. Sang dans les selles, fièvre élevée ou déshydratation = bilan et avis, pas d'antidiarrhéique.",
+    motsCles: "gastro-entérite diarrhée vomissements déshydratation SMECTA lopéramide dysenterie",
+    signesGravite: ["Hypotension, tachycardie, pli cutané, oligurie, confusion = déshydratation sévère", "Selles sanglantes/glairo-sanglantes, fièvre > 38,5 °C, douleurs abdominales intenses", "Terrain fragile : grand âge, immunodépression, IR, diabète, grossesse"],
+    examen: ["Constantes, hydratation, diurèse, examen abdominal", "Nombre/aspect des selles, vomissements, fièvre, contage, repas suspect, voyage, antibiotiques récents", "Traitements en cours : metformine, IEC/ARA2, diurétiques, AINS"],
+    bilan: ["Aucun si forme simple hydratée", "Ionogramme, créatinine, NFS/CRP si déshydratation, fièvre ou terrain fragile", "Coproculture/PCR selles si dysenterie, voyage, immunodépression ou épidémie ; C. difficile si antibiotique récent"],
+    differentiels: ["Colite infectieuse invasive (Salmonella, Shigella, Campylobacter)", "Appendicite / pathologie chirurgicale", "Colite à C. difficile", "Paludisme si voyage", "Intoxication alimentaire"],
+    cat: ["Réhydratation orale fractionnée (eau, bouillon, SRO) ; IV si vomissements/déshydratation", "Réalimentation précoce légère ; suspendre temporairement metformine/IEC/diurétiques si déshydratation/IR aiguë (avis)", "Pas d'antibiotique systématique ; ciblé si dysenterie fébrile, terrain fragile ou documentation", "Lopéramide seulement si diarrhée non sanglante, sans fièvre élevée", "Consignes : sang, fièvre persistante, oligurie, vomissements incoercibles = reconsulter"],
+    medicaments: [
+      { dci: "Soluté de réhydratation orale", dz: "SRO sachets", dose: "1 sachet dans 1 L d'eau, boire par petites gorgées selon soif et pertes", voie: "Per os", rythme: "Fractionné sur la journée", precautions: "Réévaluer hydratation et diurèse ; IV si échec oral." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter AINS si déshydratation/IR." },
+      { dci: "Lopéramide (si diarrhée non sanglante, apyrétique)", dz: "IMODIUM® / générique", dose: "4 mg per os puis 2 mg après chaque selle liquide, max 16 mg/j", voie: "Per os", rythme: "Après chaque selle liquide, 48 h max sans avis", precautions: "Contre-indiqué si selles sanglantes, fièvre élevée, colite pseudomembraneuse suspectée." },
+      { dci: "Diosmectite (symptomatique)", dz: "SMECTA®", dose: "3 g per os 3 fois/j", voie: "Per os", rythme: "Toutes les 8 h, courte durée", precautions: "Espacer des autres médicaments (adsorption) ; ne remplace pas la réhydratation." }
+    ],
+    orientation: "Domicile si hydratation orale efficace. Hospitalisation si déshydratation, IR aiguë, dysenterie grave ou terrain fragile.",
+    pieges: ["Antidiarrhéique sur diarrhée sanglante fébrile = danger", "Diarrhée post-antibiotique : penser C. difficile, isolement et test", "Rechercher foyer chirurgical si douleur localisée/défense"],
+    sources: ["SPILF/HAS — Diarrhées infectieuses aiguës"]
+  },
+  {
+    id: "cystite-simple", frequent: true,
+    titre: "Cystite simple",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Femme, brûlures + pollakiurie sans fièvre ni douleur lombaire : bandelette, traitement probabiliste court, pas d'ECBU systématique.",
+    motsCles: "cystite brûlures urinaires pollakiurie fosfomycine MONURIL pivmécillinam nitrofurantoïne",
+    signesGravite: ["Fièvre, frissons, douleur lombaire = pyélonéphrite (voir fiche dédiée)", "Vomissements, rétention urinaire, hématurie macroscopique persistante", "Grossesse, homme, immunodépression, anomalie urologique = pas une cystite simple"],
+    examen: ["Température, TA, douleur lombaire, globe vésical", "Brûlures, pollakiurie, urgences, hématurie ; leucorrhées/irritation vaginale associée", "Grossesse possible, diabète, IR, infections récidivantes, antibiotiques récents"],
+    bilan: ["Bandelette urinaire (leucocytes/nitrites)", "ECBU si grossesse, récidive, échec à 48-72 h, facteur de complication ou homme", "Test de grossesse si doute"],
+    differentiels: ["Pyélonéphrite aiguë", "Vaginite / urétrite IST", "Lithiase urinaire", "Cystite interstitielle si récidives stériles"],
+    cat: ["Traitement probabiliste court selon disponibilité locale, hydratation", "Pas de fluoroquinolone en cystite simple (épargne)", "Antalgique si douleur ; AINS non systématique", "Si échec/persistance à 48-72 h : ECBU et réévaluation", "Conseils : mictions post-coïtales, hydratation, traiter constipation ; bilan si récidives"],
+    medicaments: [
+      { dci: "Fosfomycine-trométamol (1re intention)", dz: "MONURIL® / générique", dose: "3 g per os en prise unique, le soir après miction, à jeun si possible", voie: "Per os", rythme: "Dose unique", precautions: "Disponibilité à vérifier localement ; symptômes peuvent persister 2-3 jours malgré efficacité." },
+      { dci: "Pivmécillinam (2e intention)", dz: "SELEXID® / générique", dose: "400 mg per os 2 fois/j pendant 3 jours", voie: "Per os", rythme: "Toutes les 12 h", precautions: "Disponibilité à vérifier localement ; allergie aux pénicillines à vérifier." },
+      { dci: "Nitrofurantoïne (alternative selon contexte)", dz: "FURADANTINE® / générique", dose: "100 mg per os 3 fois/j pendant 5-7 jours selon situation", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h", precautions: "Contre-indiquée si DFG < 45 ml/min ; jamais si fièvre/pyélonéphrite (pas de diffusion tissulaire)." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne masque pas une fièvre de pyélonéphrite : réévaluer si fièvre." }
+    ],
+    orientation: "Domicile. Réévaluation si fièvre, douleur lombaire, vomissements ou persistance > 48-72 h.",
+    pieges: ["Cystite chez l'homme = infection à risque de complication : ECBU et traitement adapté, jamais dose unique", "Bandelette négative (ni leucocytes ni nitrites) : chercher autre cause", "Grossesse : ECBU systématique et traitement adapté, contrôle après"],
+    sources: ["HAS/SPILF — Cystite aiguë simple de la femme"]
+  },
+  {
+    id: "oeil-rouge", frequent: true,
+    titre: "Œil rouge / conjonctivite",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Douleur, baisse de vision, photophobie ou lentilles = avis ophtalmo urgent. Sinon, lavage et traitement symptomatique.",
+    motsCles: "œil rouge conjonctivite sécrétions purulentes kératite uvéite glaucome lentilles",
+    signesGravite: ["Douleur oculaire, photophobie, baisse d'acuité visuelle", "Pupille en mydriase, œil dur, nausées/vomissements = glaucome aigu", "Porteur de lentilles, traumatisme, corps étranger, produit chimique, nouveau-né"],
+    examen: ["Acuité visuelle de chaque œil, pupilles, mobilité, douleur à la palpation douce", "Type de rougeur (diffuse vs périkératique), sécrétions, paupières, cornée (opacité, ulcère)", "Lentilles, contage, allergie, rhinopharyngite, herpès, traumatisme"],
+    bilan: ["Aucun si conjonctivite simple sans signe de gravité", "Test à la fluorescéine si douleur/kératite suspectée et matériel disponible", "Prélèvement conjonctival si forme grave, nouveau-né, échec ou terrain fragile (avis ophtalmo)"],
+    differentiels: ["Kératite (herpétique, bactérienne, lentilles)", "Uvéite antérieure", "Glaucome aigu par fermeture de l'angle", "Corps étranger / traumatisme", "Conjonctivite allergique"],
+    cat: ["Retirer les lentilles, ne pas les remettre jusqu'à guérison + avis si douleur", "Lavage au sérum physiologique, hygiène des mains, ne pas partager serviettes", "Conjonctivite virale/allergique : pas d'antibiotique ; compresses froides, antihistaminique si allergie", "Conjonctivite bactérienne purulente : collyre antibiotique selon avis/local, réévaluer à 48-72 h", "Jamais de corticoïde collyre sans avis ophtalmo ; pas de pansement occlusif"],
+    medicaments: [
+      { dci: "Chlorure de sodium 0,9 %", dz: "Sérum physiologique unidoses", dose: "Lavage oculaire doux, de l'angle interne vers l'externe", voie: "Oculaire", rythme: "Plusieurs fois par jour", precautions: "Unidose à usage unique ; ne pas frotter l'œil." },
+      { dci: "Cétirizine (si allergique)", dz: "ZYRTEC® / générique", dose: "10 mg per os 1 fois/j", voie: "Per os", rythme: "Toutes les 24 h", precautions: "Somnolence possible ; prudence conduite/alcool." },
+      { dci: "Tobramycine collyre (si bactérienne purulente)", dz: "TOBREX® / générique", dose: "1 goutte dans l'œil atteint 4 fois/j pendant 5-7 jours", voie: "Oculaire", rythme: "Toutes les 6 h environ", precautions: "Arrêter et avis ophtalmo si douleur, vision trouble ou pas d'amélioration à 48-72 h." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Une douleur oculaire vraie n'est pas une simple conjonctivite." }
+    ],
+    orientation: "Domicile si vision normale et pas de douleur. Ophtalmologie urgente si douleur, photophobie, baisse de vision, lentilles ou traumatisme.",
+    pieges: ["Corticoïde sur kératite herpétique = aggravation majeure", "Œil rouge douloureux unilatéral chez porteur de lentilles = kératite jusqu'à preuve contraire", "Brûlure chimique : rinçage abondant immédiat prolongé avant tout examen"],
+    sources: ["SFO — Œil rouge : conduite à tenir"]
+  },
+  {
+    id: "urticaire", frequent: true,
+    titre: "Urticaire aiguë",
+    specialite: "Toxico & allergie",
+    gravite: "courant",
+    reflexe: "Chercher anaphylaxie (respiration, TA, œdème de langue) : si présente, adrénaline IM (voir fiche anaphylaxie). Sinon antihistaminique.",
+    motsCles: "urticaire plaques prurit angioœdème cétirizine AERIUS allergie adrénaline",
+    signesGravite: ["Dyspnée, sibilants, stridor, œdème langue/lèvres, voix rauque", "Hypotension, malaise, troubles digestifs intenses = anaphylaxie", "Lésions douloureuses, purpuriques, persistantes > 24 h au même endroit (vascularite ?)"],
+    examen: ["ABCDE, TA, SpO2, auscultation, examen oropharynx/langue", "Plaques érythémateuses prurigineuses migratrices, angioœdème, déclencheur (aliment, médicament, piqûre, infection)", "Antécédents allergie, asthme, traitement en cours, heure d'apparition"],
+    bilan: ["Aucun si urticaire simple sans gravité", "Tryptase si anaphylaxie (sans retarder l'adrénaline)", "Bilan allergologique différé si déclencheur suspecté ou récidives"],
+    differentiels: ["Anaphylaxie", "Angioœdème bradykinique (IEC, héréditaire) sans urticaire", "Érythème polymorphe / vascularite", "Cellulite si plaque unique chaude douloureuse fébrile"],
+    cat: ["Arrêter le déclencheur suspecté, surveiller au moins le temps de l'amélioration", "Antihistaminique H1 de 2e génération à dose standard, renouvelable selon réponse/avis", "Corticoïde oral non systématique ; réservé aux formes étendues/récidivantes sur avis", "Si anaphylaxie : adrénaline IM immédiate, appel réanimation, surveillance biphasique", "Consignes et, si anaphylaxie, stylo d'adrénaline + éducation avant sortie"],
+    medicaments: [
+      { dci: "Cétirizine", dz: "ZYRTEC® / générique", dose: "10 mg per os 1 fois/j (dose pouvant être augmentée sur avis spécialisé)", voie: "Per os", rythme: "Toutes les 24 h", precautions: "Somnolence possible ; adapter si IR sévère." },
+      { dci: "Desloratadine (alternative)", dz: "AERIUS®", dose: "5 mg per os 1 fois/j", voie: "Per os", rythme: "Toutes les 24 h", precautions: "Moins sédative ; prudence si insuffisance hépatique/rénale sévère." },
+      { dci: "Adrénaline (si anaphylaxie uniquement)", dz: "Adrénaline 1 mg/ml ampoules", dose: "0,5 mg IM face externe de cuisse (adulte), renouvelable q5-15 min si besoin", voie: "IM", rythme: "Toutes les 5-15 min selon réponse", precautions: "Ne pas retarder ; voir fiche anaphylaxie pour la conduite complète." },
+      { dci: "Prednisolone (formes étendues, sur avis)", dz: "SOLUPRED®", dose: "40 mg per os 1 fois/j pendant 3-5 jours si prescrite", voie: "Per os, le matin", rythme: "Toutes les 24 h, courte durée", precautions: "Hyperglycémie, HTA, insomnie ; pas de bénéfice prouvé en urticaire simple." }
+    ],
+    orientation: "Domicile si résolution et aucun signe respiratoire/hémodynamique. Surveillance/hospitalisation si anaphylaxie ou angioœdème des voies aériennes.",
+    pieges: ["Angioœdème sans urticaire sous IEC = bradykinique : antihistaminique/corticoïde inefficaces, avis urgent", "Ne pas donner d'antihistaminique sédatif IV en routine", "Noter le médicament/aliment suspecté et le signaler au patient par écrit"],
+    sources: ["EAACI — Urticaire et anaphylaxie", "SFMU — Anaphylaxie aux urgences"]
+  },
+  {
+    id: "migraine", frequent: true,
+    titre: "Crise de migraine",
+    specialite: "Neurologie",
+    gravite: "courant",
+    reflexe: "Écarter une céphalée secondaire, puis traiter tôt : AINS et/ou triptan + antiémétique, au calme dans l'obscurité.",
+    motsCles: "migraine céphalée aura sumatriptan kétoprofène PROFENID métoclopramide photophobie",
+    signesGravite: ["Céphalée brutale en coup de tonnerre, fièvre/méningisme, déficit neurologique", "Première crise après 50 ans, changement de caractère, céphalée progressive", "Vomissements incoercibles, déshydratation, crise > 72 h (état de mal migraineux)"],
+    examen: ["Constantes, examen neurologique complet, fond d'œil si indiqué", "Caractère : unilatérale, pulsatile, photophobie/phonophobie, nausées, aura, durée 4-72 h", "Crises habituelles identiques ? Traitements de crise déjà pris et doses, abus médicamenteux"],
+    bilan: ["Aucun si migraine connue typique et examen normal", "Scanner cérébral ± PL selon drapeaux rouges (voir fiche céphalée grave)", "Glycémie si doute, grossesse test si traitement à adapter"],
+    differentiels: ["Hémorragie méningée", "Méningite", "AVC / dissection artérielle cervicale", "Algie vasculaire de la face", "Sinusite / glaucome aigu"],
+    cat: ["Repos au calme, obscurité, hydratation si vomissements", "Traitement précoce dès le début de la céphalée (pas pendant l'aura pour le triptan)", "Crise légère : AINS ; modérée-sévère ou échec AINS : triptan ± AINS", "Antiémétique si nausées ; éviter opioïdes et codéine", "Agenda des crises, limiter les traitements de crise (< 10-15 j/mois selon classe), avis neurologie si fréquentes"],
+    medicaments: [
+      { dci: "Kétoprofène", dz: "PROFENID®", dose: "100 mg per os en prise unique, renouvelable après 8 h si besoin, max 200 mg/j", voie: "Per os (IV 100 mg en 20 min si vomissements, en milieu surveillé)", rythme: "Prise précoce, max 2 prises/j", precautions: "Éviter si ulcère, IR, anticoagulant, grossesse (surtout ≥ 24 SA), asthme aux AINS." },
+      { dci: "Sumatriptan (si AINS insuffisant/crise sévère)", dz: "IMIGRANE® / générique", dose: "50 mg per os dès le début de la céphalée ; 2e prise ≥ 2 h si récidive, max 200 mg/j", voie: "Per os", rythme: "Renouvelable 1 fois si récidive, pas si inefficace", precautions: "Disponibilité à vérifier localement ; contre-indiqué si coronaropathie, AVC/AIT, HTA non contrôlée, aura hémiplégique/basilaire." },
+      { dci: "Métoclopramide (nausées)", dz: "PRIMPERAN® / générique", dose: "10 mg per os ou IV lent", voie: "Per os / IV lente", rythme: "Toutes les 6-8 h, max 30 mg/j, ≤ 5 jours", precautions: "Syndrome extrapyramidal/akathisie ; prudence adolescent, sujet âgé, Parkinson." },
+      { dci: "Paracétamol (si AINS contre-indiqué)", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Efficacité moindre dans la migraine ; ne pas cumuler les spécialités." }
+    ],
+    orientation: "Domicile si crise habituelle résolutive. Urgences/neurologie si drapeau rouge, état de mal migraineux ou vomissements incoercibles.",
+    pieges: ["Toute céphalée inhabituelle n'est pas une migraine : drapeaux rouges d'abord", "Triptan pendant l'aura = inefficace ; attendre la céphalée", "Abus d'antalgiques/triptans = céphalées chroniques quotidiennes"],
+    sources: ["SFEMC — Recommandations migraine de l'adulte"]
+  },
+  {
+    id: "douleur-dentaire", frequent: true,
+    titre: "Douleur dentaire / abcès dentaire",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Antalgie efficace + avis dentiste rapide. Tuméfaction faciale, trismus, fièvre ou dysphagie = urgence (cellulite).",
+    motsCles: "dent douleur pulpite abcès dentaire cellulite faciale amoxicilline FLAGYL trismus",
+    signesGravite: ["Tuméfaction faciale/cervicale, trismus, dysphagie, hypersialorrhée, dyspnée", "Fièvre, altération de l'état général, œdème palpébral", "Immunodépression, diabète déséquilibré, anticoagulant avec saignement"],
+    examen: ["Constantes, ouverture buccale, tuméfaction, plancher buccal, œil", "Dent causale, carie, douleur spontanée/nocturne, percussion, abcès gingival, fistule", "Allergies, anticoagulants, diabète, grossesse, dernier soin dentaire"],
+    bilan: ["Aucun si douleur simple sans tuméfaction", "Radio panoramique/dentaire chez le dentiste", "NFS/CRP, scanner cervico-facial si cellulite suspectée"],
+    differentiels: ["Pulpite / parodontite apicale", "Cellulite faciale d'origine dentaire", "Sinusite maxillaire d'origine dentaire", "Névralgie du trijumeau", "Articulation temporo-mandibulaire"],
+    cat: ["Paracétamol + AINS si pas de contre-indication (association efficace en douleur dentaire)", "Bains de bouche tièdes salés, hygiène douce, éviter chaleur locale sur tuméfaction", "Antibiotique seulement si abcès avec tuméfaction/fièvre ou terrain fragile, en attendant le dentiste", "Cellulite : antibiothérapie IV, avis maxillo-facial/ORL, scanner, surveillance voies aériennes", "Rendez-vous dentiste en urgence (24-48 h, immédiat si tuméfaction) : le traitement est le soin dentaire/drainage"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h", precautions: "Ne pas cumuler les spécialités au paracétamol." },
+      { dci: "Ibuprofène (si pas de contre-indication)", dz: "Ibuprofène générique", dose: "400 mg per os q8 h, max 1 200 mg/j en automédication", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h, courte durée", precautions: "Éviter si ulcère, IR, anticoagulant, grossesse, cellulite étendue sans antibiothérapie." },
+      { dci: "Amoxicilline (si abcès/tuméfaction)", dz: "CLAMOXYL® / générique", dose: "1 g per os 3 fois/j pendant 7 jours, réévaluer avec le dentiste", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Ne remplace pas drainage/soin dentaire ; allergie aux pénicillines à vérifier." },
+      { dci: "Métronidazole (association si forme sévère/anaérobies, sur avis)", dz: "FLAGYL®", dose: "500 mg per os 3 fois/j pendant 7 jours si prescrit", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Pas d'alcool ; nausées, neuropathie si prolongé ; interactions AVK." }
+    ],
+    orientation: "Dentiste en urgence. Hospitalisation/maxillo-facial si cellulite, trismus, dysphagie ou signe orbitaire.",
+    pieges: ["Antibiotique sans soin dentaire = récidive assurée", "AINS seul sur cellulite peut masquer l'extension : réévaluer vite", "Douleur dentaire + douleur thoracique à l'effort : penser SCA projeté"],
+    sources: ["HAS — Infections bucco-dentaires : antibiothérapie"]
+  },
+  {
+    id: "abces-cutane", frequent: true,
+    titre: "Abcès cutané",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Collection fluctuante = incision-drainage, c'est le traitement. Antibiotique seulement si signes généraux, terrain fragile ou zone à risque.",
+    motsCles: "abcès furoncle anthrax incision drainage staphylocoque AUGMENTIN clindamycine",
+    signesGravite: ["Fièvre, frissons, hypotension, extension rapide, traînée lymphangitique", "Localisation visage (zone médio-faciale), main, périnée, articulation", "Diabète, immunodépression, abcès récidivants, taille > 5 cm"],
+    examen: ["Constantes, taille, fluctuation, érythème péri-lésionnel, douleur", "Porte d'entrée, corps étranger, morsure, injection, tatouage", "Diabète, immunodépression, anticoagulants, vaccination tétanos"],
+    bilan: ["Aucun si abcès simple drainé chez sujet sain", "Prélèvement bactériologique du pus si terrain fragile, récidive, échec ou épidémie", "Glycémie si diabète suspecté ; échographie si doute collection profonde"],
+    differentiels: ["Cellulite / érysipèle sans collection", "Kyste sébacé surinfecté", "Hidradénite suppurée", "Fasciite nécrosante si douleur disproportionnée/crépitation"],
+    cat: ["Antalgie, anesthésie locale, incision-drainage large, évacuation et méchage selon taille", "Pansement, consignes d'hygiène, réévaluation à 48 h", "Antibiotique si fièvre, cellulite étendue, terrain fragile, zone à risque ou drainage incomplet", "Vérifier vaccination antitétanique (voir fiche plaie/tétanos)", "Chercher diabète/immunodépression si récidives"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter AINS si cellulite étendue sans drainage/antibiothérapie." },
+      { dci: "Amoxicilline-acide clavulanique (si antibiotique indiqué)", dz: "AUGMENTIN® 1 g/125 mg", dose: "1 g/125 mg per os 3 fois/j pendant 5-7 jours", voie: "Per os, début de repas", rythme: "Toutes les 8 h", precautions: "Diarrhée ; adapter au prélèvement si réalisé." },
+      { dci: "Clindamycine (alternative, allergie ou suspicion staphylocoque)", dz: "DALACINE® / générique", dose: "600 mg per os 3 fois/j pendant 5-7 jours si prescrite", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Risque de colite à C. difficile ; arrêter et consulter si diarrhée." },
+      { dci: "Lidocaïne 1 % (anesthésie locale du drainage)", dz: "XYLOCAINE® 1 %", dose: "Infiltration locale, max 3 mg/kg sans adrénaline (adulte)", voie: "Sous-cutanée locale", rythme: "Dose unique pour le geste", precautions: "Aspirer avant injection, éviter zone infectée nécrosée ; allergie aux anesthésiques locaux." }
+    ],
+    orientation: "Domicile après drainage avec contrôle 48 h. Chirurgie si abcès profond, visage/main/périnée, sepsis ou terrain fragile.",
+    pieges: ["Antibiotique seul sur collection fluctuante = échec", "Douleur intense, bulles, crépitation, hypotension = fasciite nécrosante, urgence chirurgicale", "Furoncle médio-facial : ne pas manipuler, avis spécialisé"],
+    sources: ["SPILF/SFD — Infections cutanées bactériennes courantes"]
+  },
+  {
+    id: "constipation-fecalome", frequent: true,
+    titre: "Constipation / fécalome",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Écarter occlusion (vomissements, arrêt des gaz, douleur, météorisme). Sinon laxatif osmotique + lavement si fécalome.",
+    motsCles: "constipation fécalome laxatif macrogol FORLAX lavement occlusion morphine",
+    signesGravite: ["Vomissements, arrêt des matières et des gaz, météorisme, douleur intense = occlusion", "Sang dans les selles, amaigrissement, anémie, masse abdominale", "Rétention urinaire associée, confusion chez le sujet âgé"],
+    examen: ["Constantes, abdomen (météorisme, sensibilité, bruits), orifices herniaires", "Toucher rectal si fécalome suspecté (avec consentement) : selles dures dans l'ampoule", "Causes : opioïdes, anticholinergiques, fer, hypothyroïdie, immobilité, déshydratation, cancer colorectal"],
+    bilan: ["Aucun si constipation simple", "Radio abdomen/scanner si occlusion suspectée", "Ionogramme, calcémie, TSH selon contexte ; bilan colique si signes d'alarme"],
+    differentiels: ["Occlusion intestinale", "Cancer colorectal", "Iléus paralytique", "Hypothyroïdie / hypercalcémie", "Effet médicamenteux (opioïdes)"],
+    cat: ["Hydratation, mobilisation, fibres si pas d'occlusion", "Macrogol en première intention, dose selon sévérité", "Fécalome : lavement évacuateur, extraction manuelle douce si nécessaire et tolérée, puis laxatif d'entretien", "Si opioïdes : laxatif systématique associé dès la prescription", "Signes d'alarme ou occlusion : avis chirurgical, jeûne, sonde nasogastrique selon avis"],
+    medicaments: [
+      { dci: "Macrogol 4000", dz: "FORLAX® / générique", dose: "10 g per os 1-2 fois/j ; fécalome : schéma renforcé selon avis (jusqu'à 8 sachets/j en 6 h, max 3 jours)", voie: "Per os dans un verre d'eau", rythme: "Toutes les 12-24 h", precautions: "Contre-indiqué si occlusion/perforation suspectée ; hydratation associée." },
+      { dci: "Lavement au phosphate ou à l'eau tiède (fécalome)", dz: "NORMACOL® lavement / générique", dose: "1 lavement rectal, renouvelable selon résultat et tolérance", voie: "Rectale", rythme: "Dose unique, réévaluer", precautions: "Prudence si IR, sujet âgé fragile (phosphates) ; ne pas forcer si douleur/saignement." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter opioïdes et antispasmodiques qui aggravent la constipation." },
+      { dci: "Suppositoire à la glycérine (appoint)", dz: "Suppositoires glycérine adulte", dose: "1 suppositoire rectal", voie: "Rectale", rythme: "Si besoin, le matin", precautions: "Irritation locale ; ne traite pas un fécalome haut situé." }
+    ],
+    orientation: "Domicile si évacuation obtenue et pas de signe d'alarme. Chirurgie/gastro si occlusion, saignement ou suspicion tumorale.",
+    pieges: ["Fausse diarrhée du fécalome : selles liquides qui débordent autour du bouchon", "Confusion du sujet âgé : chercher fécalome et rétention urinaire", "Constipation récente après 50 ans + signes d'alarme = bilan colique"],
+    sources: ["SNFGE — Constipation de l'adulte"]
+  },
+  {
+    id: "crise-angoisse", frequent: true,
+    titre: "Crise d'angoisse / attaque de panique",
+    specialite: "Motifs fréquents",
+    gravite: "courant",
+    reflexe: "Éliminer d'abord SCA, EP, hypoglycémie, thyrotoxicose. Puis rassurer, respiration lente, pas de benzodiazépine systématique.",
+    motsCles: "angoisse panique palpitations oppression hyperventilation tétanie hydroxyzine ATARAX",
+    signesGravite: ["Douleur thoracique, dyspnée réelle, SpO2 basse, syncope", "Idées suicidaires, agitation majeure, confusion", "Première crise après 40 ans, facteurs de risque cardiovasculaire"],
+    examen: ["Constantes, SpO2, auscultation, glycémie capillaire", "Symptômes : palpitations, oppression, paresthésies, peur de mourir, hyperventilation", "Antécédents psychiatriques/cardio, toxiques (cocaïne, cannabis), caféine, sevrage alcool/benzodiazépines"],
+    bilan: ["ECG si douleur thoracique, palpitations ou terrain à risque", "Glycémie, ionogramme/TSH selon contexte", "Troponine/D-dimères seulement si suspicion clinique réelle de SCA/EP"],
+    differentiels: ["Syndrome coronarien aigu", "Embolie pulmonaire", "Hypoglycémie", "Hyperthyroïdie / phéochromocytome (rare)", "Sevrage alcoolique ou aux benzodiazépines"],
+    cat: ["Environnement calme, expliquer le mécanisme, respiration lente guidée (expirer longuement)", "Ne pas faire respirer dans un sac en papier", "Surveillance jusqu'à résolution, réévaluer les constantes", "Anxiolytique seulement si crise intense persistante, en dose unique", "Orienter vers médecin traitant/psychiatre, thérapie si récidives ; évaluer risque suicidaire"],
+    medicaments: [
+      { dci: "Hydroxyzine (si anxiété intense persistante)", dz: "ATARAX®", dose: "25 mg per os en prise unique (max 100 mg/j)", voie: "Per os", rythme: "Dose unique aux urgences", precautions: "Sédation, allongement QT ; éviter si glaucome, rétention urinaire, sujet âgé fragile." },
+      { dci: "Alprazolam (exceptionnel, dose unique)", dz: "XANAX® / générique", dose: "0,25-0,5 mg per os en prise unique si prescrite", voie: "Per os", rythme: "Dose unique, pas de renouvellement systématique", precautions: "Dépendance, sédation, chutes ; éviter alcool, sujet âgé, insuffisance respiratoire." },
+      { dci: "Paracétamol (céphalée/tensions associées)", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne traite pas la panique elle-même." }
+    ],
+    orientation: "Domicile accompagné si résolution et bilan étiologique rassurant. Psychiatrie si risque suicidaire, récidives invalidantes ou doute diagnostique.",
+    pieges: ["Étiqueter angoisse sans ECG chez un patient à risque thoracique", "Hyperventilation peut masquer une acidose (acidocétose, sepsis) : vérifier le contexte", "Benzodiazépine au long cours = dépendance et rebond anxieux"],
+    sources: ["HAS — Troubles anxieux, attaque de panique"]
+  },
+  {
+    id: "entorse-cheville", frequent: true,
+    titre: "Entorse de cheville",
+    specialite: "Traumatologie",
+    gravite: "courant",
+    reflexe: "Critères d'Ottawa pour la radio. RICE, antalgie, appui précoce protégé ; pas d'immobilisation prolongée rigide si entorse simple.",
+    motsCles: "entorse cheville Ottawa malléole radio attelle RICE hématome",
+    signesGravite: ["Déformation, plaie, trouble vasculo-nerveux, douleur intense", "Impossibilité d'appui immédiat et aux urgences, douleur malléolaire postérieure", "Douleur du 5e métatarsien, du scaphoïde, du genou (fibula haute)"],
+    examen: ["Inspection (œdème, hématome), palpation malléoles, base 5e métatarsien, scaphoïde, fibula entière", "Appui possible ? Stabilité, tiroir antérieur différé si douleur", "Mécanisme (inversion/éversion), craquement, antécédents d'entorse/instabilité"],
+    bilan: ["Radio cheville si critères d'Ottawa positifs", "Radio pied si douleur médio-pied (5e métatarsien/scaphoïde)", "Échographie/IRM différée seulement si évolution défavorable ou instabilité"],
+    differentiels: ["Fracture malléolaire / du 5e métatarsien", "Rupture du tendon d'Achille", "Luxation / fracture-luxation", "Entorse de la syndesmose (douleur haute, éversion)"],
+    cat: ["Repos relatif, glace 15-20 min plusieurs fois/j, compression, surélévation (RICE) les 48 premières heures", "Antalgie paracétamol ± AINS courte durée si pas de contre-indication", "Attelle amovible ou strapping, béquilles si appui douloureux, reprise d'appui précoce selon douleur", "Kinésithérapie proprioceptive pour éviter récidive/instabilité", "Consignes : douleur persistante > 5-7 jours, instabilité, blocage = réévaluation"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Ne pas cumuler les spécialités au paracétamol." },
+      { dci: "Ibuprofène (si pas de contre-indication)", dz: "Ibuprofène générique", dose: "400 mg per os q8 h, max 1 200 mg/j en automédication, 3-5 jours", voie: "Per os, pendant un repas", rythme: "Toutes les 8 h", precautions: "Éviter si ulcère, IR, anticoagulant, grossesse ; gel AINS possible en appoint." },
+      { dci: "Diclofénac gel (appoint local)", dz: "VOLTARENE® gel / générique", dose: "Application locale 3-4 fois/j sur peau intacte", voie: "Cutanée", rythme: "Toutes les 6-8 h", precautions: "Ne pas appliquer sur plaie ; photosensibilisation possible." }
+    ],
+    orientation: "Domicile avec attelle et consignes. Orthopédie si fracture, luxation, syndesmose suspectée ou instabilité majeure.",
+    pieges: ["Ne pas oublier la base du 5e métatarsien et la fibula haute", "Entorse grave répétée sans rééducation = instabilité chronique", "Hématome en œuf de pigeon et douleur du tendon d'Achille : tester la flexion plantaire"],
+    sources: ["Critères d'Ottawa — cheville et pied", "HAS — Entorse de cheville"]
+  },
+  {
+    id: "fievre-enfant", frequent: true,
+    titre: "Fièvre de l'enfant",
+    specialite: "Pédiatrie",
+    gravite: "courant",
+    reflexe: "Chercher les signes de gravité et un foyer. Paracétamol à dose-poids pour le confort, pas pour normaliser la température.",
+    motsCles: "fièvre enfant nourrisson paracétamol DOLIPRANE ibuprofène purpura méningite",
+    signesGravite: ["Purpura, teint gris/marbré, trouble de conscience, geignement, fontanelle bombée", "Détresse respiratoire, déshydratation, convulsions, raideur de nuque", "Âge < 3 mois, immunodépression, drépanocytose, fièvre > 5 jours"],
+    examen: ["Température, constantes adaptées à l'âge, comportement, hydratation, éruption/purpura (test du verre)", "Foyer : ORL, poumons, abdomen, urines, peau, articulations, méninges", "Poids, vaccinations, contage, traitements déjà donnés et doses"],
+    bilan: ["Aucun systématique si enfant > 3 mois, bon état général et foyer viral évident", "Bandelette/ECBU si fièvre sans foyer, surtout < 2 ans", "NFS/CRP, hémoculture, PL selon âge et gravité (voir fiche fièvre du nourrisson)"],
+    differentiels: ["Virose ORL / grippe / COVID", "Infection urinaire", "Pneumonie", "Méningite / sepsis", "Maladie de Kawasaki si fièvre > 5 jours + signes mucocutanés"],
+    cat: ["Découvrir modérément, proposer à boire souvent, ne pas forcer", "Paracétamol 15 mg/kg si inconfort ; ibuprofène en alternative si > 3 mois et bien hydraté", "Pas d'alternance systématique, pas d'aspirine, pas de bain froid/alcool", "Traiter le foyer identifié selon fiche dédiée", "Consignes écrites : purpura, somnolence, dyspnée, déshydratation, fièvre > 3 jours sans foyer = reconsulter"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® sirop/suppositoire enfant", dose: "15 mg/kg per os q6 h, max 60 mg/kg/j", voie: "Per os (rectal si vomissements)", rythme: "Toutes les 6 h si inconfort", precautions: "Dose au poids réel ; noter heure et dose données aux parents." },
+      { dci: "Ibuprofène (alternative, > 3 mois)", dz: "Ibuprofène sirop enfant", dose: "10 mg/kg per os q8 h, max 30 mg/kg/j", voie: "Per os", rythme: "Toutes les 8 h si besoin", precautions: "Éviter si déshydratation, varicelle, IR, vomissements importants." },
+      { dci: "Soluté de réhydratation orale (si pertes/déshydratation légère)", dz: "SRO sachets enfant", dose: "Petites gorgées fréquentes selon soif et pertes", voie: "Per os", rythme: "Fractionné", precautions: "Réévaluer poids, diurèse, muqueuses ; avis si vomissements persistants." }
+    ],
+    orientation: "Domicile si bon état général et parents informés. Pédiatrie si < 3 mois, signe de gravité, déshydratation ou fièvre sans foyer prolongée.",
+    pieges: ["L'objectif est le confort, pas 37 °C : ne pas surdoser pour faire baisser le chiffre", "Purpura fébrile = urgence absolue même si l'enfant semble aller mieux après paracétamol", "Dose à l'âge au lieu du poids = sous/surdosage"],
+    sources: ["HAS — Fièvre chez l'enfant", "GPIP/SFP — Prise en charge de la fièvre de l'enfant"]
+  },
+  {
+    id: "erysipele", frequent: true,
+    titre: "Érysipèle / dermohypodermite bactérienne",
+    specialite: "Infectiologie",
+    gravite: "grave",
+    reflexe: "Plaque rouge chaude douloureuse + fièvre : amoxicilline précoce, marquer la limite, chercher porte d'entrée et nécrose.",
+    motsCles: "érysipèle dermohypodermite jambe rouge amoxicilline streptocoque fasciite",
+    signesGravite: ["Douleur disproportionnée, bulles, nécrose, crépitation = fasciite nécrosante", "Hypotension, confusion, fièvre élevée persistante = sepsis", "Atteinte du visage/œil, immunodépression, diabète, lymphœdème"],
+    examen: ["Constantes, extension et limite de la plaque (marquage daté), douleur, bulles/nécrose", "Porte d'entrée : intertrigo, plaie, ulcère, piqûre ; adénopathie satellite", "Terrain : diabète, obésité, insuffisance veineuse/lymphatique, immunodépression"],
+    bilan: ["Aucun systématique si forme simple ambulatoire", "NFS, CRP, créatinine, glycémie si forme grave/terrain fragile", "Hémocultures si fièvre élevée/sepsis ; écho-Doppler seulement si doute TVP associé"],
+    differentiels: ["Thrombose veineuse profonde", "Cellulite / abcès", "Fasciite nécrosante", "Eczéma de stase / lipodermatosclérose", "Goutte si articulation"],
+    cat: ["Amoxicilline orale d'emblée si pas de gravité ; IV et hospitalisation si forme grave ou voie orale impossible", "Repos, jambe surélevée, antalgie ; traiter la porte d'entrée (intertrigo, plaie)", "Pas d'AINS ni corticoïde ; pas d'anticoagulation systématique", "Réévaluer à 48-72 h : fièvre et douleur doivent régresser avant la rougeur", "Prévention récidive : soins de peau, contention si insuffisance veineuse après phase aiguë, avis si récidives"],
+    medicaments: [
+      { dci: "Amoxicilline", dz: "CLAMOXYL® / générique", dose: "50 mg/kg/j per os en 3 prises (environ 1 g 3 fois/j), max 6 g/j, pendant 7 jours", voie: "Per os (IV si forme grave)", rythme: "Toutes les 8 h", precautions: "Prolonger seulement si évolution lente/terrain fragile après réévaluation ; allergie aux pénicillines à vérifier." },
+      { dci: "Clindamycine (allergie vraie à la pénicilline)", dz: "DALACINE® / générique", dose: "600 mg per os 3 fois/j pendant 7 jours (4 fois/j si > 100 kg)", voie: "Per os", rythme: "Toutes les 8 h", precautions: "Risque de colite à C. difficile ; arrêter et consulter si diarrhée." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter AINS : masquent et aggravent les infections cutanées." }
+    ],
+    orientation: "Ambulatoire si forme simple et réévaluation assurée. Hospitalisation si sepsis, nécrose suspectée, visage, terrain fragile ou échec à 72 h.",
+    pieges: ["La rougeur persiste 2-3 semaines : ne pas prolonger l'antibiotique pour la couleur seule", "Douleur disproportionnée = fasciite jusqu'à preuve contraire, chirurgie urgente", "Jambe rouge bilatérale chronique sans fièvre : rarement un érysipèle"],
+    sources: ["HAS/SPILF/SFD — Infections cutanées bactériennes courantes"]
+  },
+  {
+    id: "suspicion-tvp", frequent: true,
+    titre: "Suspicion de thrombose veineuse profonde",
+    specialite: "Cardiologie",
+    gravite: "grave",
+    reflexe: "Score de Wells + D-dimères si probabilité faible/intermédiaire ; écho-Doppler urgent, anticoaguler sans attendre si probabilité forte et délai.",
+    motsCles: "TVP thrombose veineuse jambe gonflée Wells D-dimères écho-Doppler LOVENOX apixaban rivaroxaban",
+    signesGravite: ["Dyspnée, douleur thoracique, hémoptysie, syncope = embolie pulmonaire associée", "Phlegmatia : jambe très gonflée, cyanosée, douleur intense, pouls aboli", "Saignement actif ou risque hémorragique majeur avant anticoagulation"],
+    examen: ["Constantes, SpO2, examen cardiopulmonaire", "Circonférence des mollets, œdème unilatéral, douleur du trajet veineux, circulation collatérale", "Score de Wells, facteurs de risque : cancer, chirurgie/immobilisation, antécédent MTEV, grossesse, œstrogènes"],
+    bilan: ["D-dimères seulement si probabilité faible/intermédiaire (négatifs = TVP exclue)", "Écho-Doppler veineux des membres inférieurs = examen de référence", "NFS, créatinine/clairance, bilan hépatique avant anticoagulant ; pas de thrombophilie en urgence"],
+    differentiels: ["Érysipèle / cellulite", "Rupture de kyste poplité (Baker)", "Hématome musculaire / déchirure du mollet", "Insuffisance veineuse / lymphœdème"],
+    cat: ["Probabilité forte ou intermédiaire avec délai d'imagerie : anticoagulation immédiate si pas de contre-indication", "Mobilisation précoce, pas d'alitement systématique ; contention si symptomatique", "Rechercher signes d'EP et cause : cancer, immobilisation, voyage, hormones", "Éviter AINS et injections IM sous anticoagulation", "Durée au moins 3 mois si TVP proximale confirmée, réévaluation spécialisée"],
+    medicaments: [
+      { dci: "Énoxaparine (en attendant confirmation/relais)", dz: "LOVENOX®", dose: "1 mg/kg SC 2 fois/j (ou 1,5 mg/kg 1 fois/j selon protocole)", voie: "SC", rythme: "Toutes les 12 h", precautions: "Adapter si IR sévère, poids extrême, grossesse ; surveiller plaquettes et saignements." },
+      { dci: "Apixaban (TVP confirmée, relais oral possible)", dz: "ELIQUIS® / générique", dose: "10 mg per os 2 fois/j pendant 7 jours, puis 5 mg 2 fois/j", voie: "Per os", rythme: "Toutes les 12 h", precautions: "Disponibilité à vérifier localement ; prudence si clairance < 30 ml/min, interactions CYP3A4/P-gp, risque hémorragique." },
+      { dci: "Rivaroxaban (alternative orale)", dz: "XARELTO® / générique", dose: "15 mg per os 2 fois/j avec repas pendant 21 jours, puis 20 mg 1 fois/j avec repas", voie: "Per os, avec nourriture", rythme: "Toutes les 12 h puis 24 h", precautions: "Disponibilité à vérifier localement ; éviter si clairance < 15 ml/min, prudence 15-29 ; risque hémorragique." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os q6 h, max 4 g/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter AINS sous anticoagulant." }
+    ],
+    orientation: "Ambulatoire possible si TVP confirmée sans EP, douleur contrôlée et suivi assuré. Hospitalisation si EP, phlegmatia, risque hémorragique ou terrain fragile.",
+    pieges: ["D-dimères positifs ne confirment rien ; négatifs n'excluent que si probabilité non forte", "Signe de Homans non fiable", "Jambe rouge fébrile unilatérale : érysipèle et TVP peuvent coexister"],
+    sources: ["ESC — Maladie thromboembolique veineuse", "HAS — Thrombose veineuse profonde"]
+  },
+  {
+    id: "torsion-testiculaire", frequent: true,
+    titre: "Torsion testiculaire",
+    specialite: "Digestif & uro",
+    gravite: "grave",
+    reflexe: "Douleur testiculaire brutale = torsion jusqu'à preuve contraire. Avis urologique immédiat, jeûne, ne pas retarder pour l'échographie.",
+    motsCles: "torsion testicule douleur scrotale aiguë urologie détorsion orchidopexie",
+    signesGravite: ["Douleur brutale intense, nausées/vomissements, testicule ascensionné/horizontalisé", "Délai > 6 h : risque de nécrose, mais explorer quand même", "Fièvre, écoulement urétral, douleur progressive = infection possible sans exclure torsion"],
+    examen: ["Constantes, examen scrotal comparatif : position, réflexe crémastérien, douleur, œdème", "Heure exacte de début, épisodes antérieurs de douleur brève (torsion-détorsion)", "Abdomen, orifices herniaires, signes urinaires/IST"],
+    bilan: ["Écho-Doppler scrotal seulement s'il ne retarde pas l'avis urologique/exploration", "Bandelette/ECBU si signes infectieux", "Bilan préopératoire si exploration envisagée, groupe sanguin"],
+    differentiels: ["Épididymite / orchi-épididymite", "Torsion d'hydatide (appendice testiculaire)", "Hernie inguinale étranglée", "Traumatisme / hématocèle", "Colique néphrétique projetée"],
+    cat: ["Jeûne strict, antalgie IV, antiémétique si vomissements", "Appel urologie/chirurgie immédiat : exploration chirurgicale si suspicion clinique", "Détorsion manuelle seulement si geste maîtrisé et sans retarder la chirurgie, puis orchidopexie bilatérale", "Ne pas rassurer sur un Doppler normal si clinique évocatrice (torsion intermittente)", "Informer patient/parents du risque de perte testiculaire et du délai"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "PARALGAN® IV / DOLIPRANE®", dose: "Adulte 1 g IV/per os q6 h max 4 g/j ; enfant 15 mg/kg q6 h max 60 mg/kg/j", voie: "IV 15 min / per os", rythme: "Toutes les 6 h", precautions: "Adapter au poids chez l'enfant et l'adolescent." },
+      { dci: "Kétoprofène (si pas de contre-indication)", dz: "PROFENID®", dose: "100 mg IV en 20 min ou per os (adulte), max 300 mg/j courte durée", voie: "IV / per os", rythme: "Toutes les 8 h", precautions: "Éviter si IR, ulcère, anticoagulant ; informer le chirurgien de la prise." },
+      { dci: "Morphine (douleur intense)", dz: "Morphine ampoules hospitalier", dose: "Titration IV 2-3 mg toutes les 5-10 min selon douleur (adulte), surveillance", voie: "IV titrée", rythme: "Titration, puis réévaluation", precautions: "Naloxone disponible, surveillance respiratoire ; adapter enfant/poids selon protocole." },
+      { dci: "Ondansétron (vomissements)", dz: "ZOPHREN® / générique", dose: "4 mg IV lent (adulte)", voie: "IV lente", rythme: "Dose unique, renouvelable selon avis", precautions: "Allongement QT ; prudence si traitement QT-associé." }
+    ],
+    orientation: "Bloc opératoire/urologie en urgence. Aucun retour à domicile sans avis urologique si suspicion persiste.",
+    pieges: ["Âge typique adolescent mais possible à tout âge, y compris nouveau-né", "Douleur abdominale basse chez l'adolescent : examiner systématiquement les testicules", "Chaque heure compte : pronostic testiculaire lié au délai"],
+    sources: ["EAU — Urologie pédiatrique : scrotum aigu", "AFU — Torsion du cordon spermatique"]
+  },
+  {
+    id: "intoxication-alcoolique", frequent: true,
+    titre: "Intoxication alcoolique aiguë",
+    specialite: "Toxico & allergie",
+    gravite: "grave",
+    reflexe: "Protéger les voies aériennes, glycémie capillaire, chercher trauma et co-intoxication. Thiamine avant glucose prolongé chez le dénutri.",
+    motsCles: "alcool ivresse éthanol coma glycémie thiamine vitamine B1 sevrage delirium",
+    signesGravite: ["Coma, bradypnée, vomissements avec inhalation, hypothermie", "Hypoglycémie, convulsions, trauma crânien associé", "Agitation majeure, signes de sevrage (tremblements, sueurs, hallucinations)"],
+    examen: ["ABCDE, Glasgow, pupilles, glycémie capillaire immédiate, température", "Traumatismes, odeur d'alcool, co-ingestions (benzodiazépines, opioïdes, paracétamol)", "Consommation habituelle, dernier verre, antécédents de sevrage/convulsions, nutrition"],
+    bilan: ["Glycémie, ionogramme, fonction rénale/hépatique, NFS si forme grave", "Alcoolémie seulement si utile au diagnostic différentiel/médicolégal, ne guide pas seule la conduite", "Scanner cérébral si trauma, déficit, coma inexpliqué ou non-réveil ; ECG si co-intoxication"],
+    differentiels: ["Hypoglycémie", "Trauma crânien / hémorragie intracrânienne", "Co-intoxication médicamenteuse ou aux opioïdes", "Encéphalopathie de Wernicke / hépatique", "Sepsis / méningite"],
+    cat: ["Position latérale de sécurité si conscience altérée, aspiration si besoin, O2 titré, surveillance rapprochée", "Corriger hypoglycémie sans retard ; thiamine IV chez alcoolique/dénutri avant ou avec le glucose", "Hydratation si déshydratation, réchauffement si hypothermie, thiamine et vitamines", "Agitation : environnement calme, contention seulement si danger, benzodiazépine titrée sous surveillance", "Surveiller l'apparition du sevrage à la baisse de l'alcoolémie ; orientation addictologie"],
+    medicaments: [
+      { dci: "Thiamine (vitamine B1)", dz: "Vitamine B1 ampoules", dose: "500 mg IV 1 fois aux urgences chez alcoolique/dénutri ; si Wernicke suspecté : 500 mg IV 3 fois/j", voie: "IV lente/perfusion", rythme: "Dose unique puis selon avis", precautions: "Donner avant ou avec tout apport glucosé prolongé ; ne jamais retarder le glucose d'une hypoglycémie grave." },
+      { dci: "Glucose 30 % (si hypoglycémie)", dz: "Glucosé 30 % ampoules", dose: "30-60 ml IV selon glycémie, puis relais glucosé si besoin", voie: "IV", rythme: "Renouvelable après contrôle capillaire", precautions: "Recontrôler glycémie et conscience ; thiamine associée." },
+      { dci: "Diazépam (agitation/sevrage, sous surveillance)", dz: "VALIUM®", dose: "5-10 mg IV lent ou per os, titré selon agitation (adulte)", voie: "IV lente / per os", rythme: "Renouvelable selon protocole de sevrage", precautions: "Dépression respiratoire surtout si co-intoxication ; surveillance SpO2 et conscience." },
+      { dci: "Chlorure de sodium 0,9 % (si déshydratation)", dz: "Sérum salé isotonique", dose: "500-1 000 ml IV selon hémodynamique et terrain", voie: "IV", rythme: "Perfusion, réévaluer", precautions: "Prudence si insuffisance cardiaque/hépatique ; corriger K+/Mg2+ si dosés bas." }
+    ],
+    orientation: "Surveillance aux urgences jusqu'à réveil et marche stable. Réanimation si coma, inhalation ou instabilité ; addictologie/psychiatrie selon contexte.",
+    pieges: ["Ne jamais attribuer un coma à l'alcool sans glycémie et examen traumatique", "Alcoolémie basse avec coma profond = chercher autre cause", "Sortie seulement accompagné, sans conduite, avec consignes de sevrage"],
+    sources: ["SFMU — Ivresse éthylique aiguë aux urgences", "HAS — Troubles de l'usage de l'alcool"]
+  },
+  {
+    id: "chute-sujet-age", frequent: true,
+    titre: "Chute du sujet âgé",
+    specialite: "Motifs fréquents",
+    gravite: "grave",
+    reflexe: "Chercher la cause (syncope, infection, médicament) et les lésions (hanche, crâne sous anticoagulant). ECG et glycémie systématiques.",
+    motsCles: "chute personne âgée fracture col fémur anticoagulant syncope hypotension orthostatique",
+    signesGravite: ["Douleur de hanche, membre raccourci/en rotation externe = fracture du col", "Trauma crânien sous anticoagulant/antiagrégant, vomissements, trouble de conscience", "Syncope, douleur thoracique, dyspnée, déficit neurologique, station au sol prolongée"],
+    examen: ["ABCDE, constantes, glycémie, température, examen traumatique complet (crâne, rachis, bassin, hanches, poignets)", "Circonstances : malaise, prodromes, témoin, temps au sol, rhabdomyolyse possible", "Médicaments : anticoagulants, antihypertenseurs, psychotropes, hypoglycémiants ; autonomie habituelle"],
+    bilan: ["ECG systématique ; TA couché/debout si possible sans danger", "Radio bassin/hanche si douleur ; scanner cérébral si trauma crânien à risque (anticoagulant, signes neurologiques)", "NFS, ionogramme, créatinine, CPK si station au sol prolongée ; bilan infectieux si fièvre/confusion"],
+    differentiels: ["Syncope cardiaque / hypotension orthostatique", "AVC / AIT", "Infection (urinaire, pulmonaire) avec confusion", "Hypoglycémie / iatrogénie médicamenteuse", "Fracture ostéoporotique sans chute majeure"],
+    cat: ["Antalgie adaptée, immobilisation si fracture suspectée, ne pas faire marcher sur une hanche douloureuse", "Traiter la cause : infection, déshydratation, trouble du rythme, médicament", "Réévaluer ordonnance : déprescrire psychotropes/hypotenseurs si possible avec le médecin traitant", "Évaluation gériatrique : cognition, nutrition, vision, domicile, aides, kinésithérapie", "Vitamine D et bilan ostéoporose différés selon avis ; prévention des rechutes"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os/IV q6 h, max 3 g/j chez le sujet âgé fragile ou < 50 kg", voie: "Per os / IV 15 min", rythme: "Toutes les 6 h", precautions: "Adapter au poids et à la fonction hépatique." },
+      { dci: "Morphine (fracture douloureuse)", dz: "Morphine ampoules hospitalier", dose: "Titration IV 1-2 mg toutes les 5-10 min chez le sujet âgé, surveillance", voie: "IV titrée", rythme: "Titration selon douleur", precautions: "Confusion, constipation, dépression respiratoire ; naloxone disponible, laxatif associé." },
+      { dci: "Chlorure de sodium 0,9 % (si déshydratation/hypotension)", dz: "Sérum salé isotonique", dose: "250-500 ml IV en bolus prudent, réévaluer", voie: "IV", rythme: "Bolus puis réévaluation", precautions: "Prudence si insuffisance cardiaque ; surveiller dyspnée et SpO2." },
+      { dci: "Kétoprofène (seulement si pas de contre-indication)", dz: "PROFENID®", dose: "50-100 mg per os/IV, courte durée, dose minimale efficace", voie: "Per os / IV 20 min", rythme: "Toutes les 8-12 h", precautions: "Souvent à éviter : IR, ulcère, anticoagulant, insuffisance cardiaque, grand âge." }
+    ],
+    orientation: "Orthopédie si fracture ; médecine/gériatrie si cause médicale, confusion ou retour domicile impossible. Sortie seulement si cause traitée et environnement sécurisé.",
+    pieges: ["Chute = symptôme : l'infection urinaire et la iatrogénie sont des causes fréquentes", "Station au sol prolongée : rhabdomyolyse, IRA, hypothermie, escarres", "Scanner cérébral différé possible sous anticoagulant même si examen initial normal, selon protocole"],
+    sources: ["HAS — Chute de la personne âgée", "SFMU — Traumatologie du sujet âgé"]
+  },
+  {
+    id: "fievre-sans-foyer", frequent: true,
+    titre: "Fièvre sans foyer (adulte)",
+    specialite: "Infectiologie",
+    gravite: "grave",
+    reflexe: "Évaluer sepsis (qSOFA, lactates si grave), chercher foyer caché : urines, poumons, peau, méninges, abdomen, voyage/paludisme.",
+    motsCles: "fièvre sans foyer sepsis hémocultures ECBU paludisme procalcitonine antibiotique",
+    signesGravite: ["Hypotension, tachypnée, confusion, marbrures, lactates élevés = sepsis", "Purpura, méningisme, raideur de nuque, photophobie", "Immunodépression, neutropénie, grossesse, grand âge fragile, retour de zone palustre"],
+    examen: ["Constantes complètes, SpO2, examen complet : ORL, poumons, cœur (souffle), abdomen, lombes, peau, articulations, neurologie", "Voyages, contages, animaux, piqûres, médicaments récents, dispositifs (cathéter, prothèse)", "Durée de la fièvre, frissons, sueurs nocturnes, amaigrissement, signes urinaires/digestifs"],
+    bilan: ["NFS, CRP, ionogramme, créatinine, bilan hépatique ; lactates si gravité", "Hémocultures avant antibiotique si fièvre élevée/gravité, ECBU, bandelette", "Radio thorax si signes respiratoires ou pas de foyer ; frottis/goutte épaisse urgents si voyage en zone d'endémie palustre"],
+    differentiels: ["Infection urinaire / pyélonéphrite débutante", "Pneumonie", "Paludisme", "Endocardite infectieuse", "Infection virale (grippe, COVID, EBV) ou cause non infectieuse (inflammatoire, cancer, médicament)"],
+    cat: ["Si sepsis : remplissage, oxygène, hémocultures puis antibiothérapie probabiliste rapide selon foyer suspecté (voir fiche sepsis)", "Si stable sans foyer : paracétamol, hydratation, bilan orienté, réévaluation programmée", "Ne pas donner d'antibiotique aveugle chez le patient stable sans foyer : documenter d'abord", "Frottis palustre en urgence si retour de zone d'endémie, même sans autre signe", "Consignes strictes : frissons, dyspnée, confusion, purpura, fièvre > 3 jours = reconsulter"],
+    medicaments: [
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "1 g per os/IV q6 h, max 4 g/j (3 g/j si fragile)", voie: "Per os / IV 15 min", rythme: "Toutes les 6 h si inconfort", precautions: "Ne pas masquer l'évolution sans réévaluation programmée." },
+      { dci: "Ceftriaxone (seulement si sepsis/foyer bactérien grave suspecté)", dz: "ROCEPHINE® / générique", dose: "1-2 g IV 1 fois/j selon foyer et gravité, après hémocultures", voie: "IV lente/perfusion", rythme: "Toutes les 24 h", precautions: "Adapter au foyer suspecté et à l'antibiogramme ; allergie aux bêta-lactamines à vérifier." },
+      { dci: "Chlorure de sodium 0,9 % (si hypotension/déshydratation)", dz: "Sérum salé isotonique", dose: "500 ml IV en bolus, renouvelable selon réponse (sepsis : voir fiche dédiée)", voie: "IV", rythme: "Bolus, réévaluer TA/diurèse", precautions: "Prudence si insuffisance cardiaque ; surveiller SpO2." }
+    ],
+    orientation: "Hospitalisation si sepsis, terrain fragile, neutropénie ou doute palustre. Ambulatoire seulement si stable, bilan rassurant et réévaluation assurée sous 24-48 h.",
+    pieges: ["Fièvre au retour d'Afrique subsaharienne = paludisme jusqu'à preuve contraire", "Endocardite : fièvre prolongée + souffle + porte d'entrée, hémocultures répétées avant antibiotique", "Antibiotique avant hémocultures chez le patient grave mais stable fait perdre le diagnostic"],
+    sources: ["SPILF — Fièvre aiguë de l'adulte", "Surviving Sepsis Campaign"]
+  },
+  {
+    id: "morsure-risque-rabique", frequent: true,
+    titre: "Morsure animale / risque rabique",
+    specialite: "Infectiologie",
+    gravite: "grave",
+    reflexe: "Laver immédiatement 15 min à l'eau savonneuse, ne pas suturer, adresser le jour même au centre antirabique : la rage est mortelle mais évitable.",
+    motsCles: "morsure chien chat rage vaccin antirabique immunoglobuline sérum antirabique centre antirabique AUGMENTIN tétanos",
+    signesGravite: ["Morsure face/tête/cou/mains/pieds/organes génitaux, plaies multiples ou saignantes = catégorie III", "Animal errant, sauvage, comportement anormal, chauve-souris, animal introuvable/mort", "Plaie profonde, main, articulation, immunodépression, signes d'infection (cellulite, lymphangite)"],
+    examen: ["Constantes, plaies : nombre, siège, profondeur, saignement, fonction tendineuse/nerveuse", "Animal : espèce, connu/errant, vacciné, vivant, comportement, possibilité d'observation vétérinaire 15 jours", "Délai depuis l'exposition, soins déjà faits, vaccination antirabique/tétanos antérieure, allergies, grossesse"],
+    bilan: ["Aucun bilan ne doit retarder lavage ni centre antirabique", "Radio si morsure main/articulation, corps étranger ou fracture suspectée", "Prélèvement si infection ; glycémie/NFS seulement si terrain ou cellulite"],
+    differentiels: ["Cellulite / abcès post-morsure (Pasteurella, staphylocoque, anaérobies)", "Tétanos", "Lésion tendineuse/nerveuse/articulaire", "Griffure de chat : bartonellose différée"],
+    cat: ["Lavage immédiat et prolongé 15 min à l'eau et au savon, rinçage, antiseptique iodé ; ne pas suturer (suture seulement en milieu chirurgical après immunoglobulines si indispensable)", "Catégorie I (contact, léchage peau intacte) : pas de prophylaxie si anamnèse fiable", "Catégorie II (morsure/griffure sans saignement, hors tête/extrémités/génitaux) : vaccination antirabique immédiate au centre antirabique", "Catégorie III (saignement, face/tête/cou/mains/pieds/génitaux, muqueuses, animal sauvage/chauve-souris) : immunoglobulines + vaccination, le plus tôt possible", "Antibioprophylaxie par amoxicilline-acide clavulanique si morsure à risque infectieux, prophylaxie tétanos selon statut, déclaration et suivi de l'animal par les services vétérinaires"],
+    medicaments: [
+      { dci: "Vaccin antirabique (centre antirabique)", dz: "Vaccin antirabique sur culture cellulaire", dose: "Schéma selon centre : Zagreb 2-1-1 (2 doses J0, puis J7 et J21) ou Essen 1-1-1-1-1 (J0, J3, J7, J14, J28)", voie: "IM (deltoïde ; cuisse chez le nourrisson)", rythme: "Selon schéma du centre antirabique", precautions: "Disponibilité à vérifier localement : adresser au centre antirabique sans délai, même des semaines après l'exposition ; ne pas interrompre sans avis du centre." },
+      { dci: "Immunoglobulines antirabiques (catégorie III)", dz: "Sérum antirabique / immunoglobulines antirabiques", dose: "Équines 40 UI/kg (min 800 UI, max 3 000 UI) infiltrées autour des plaies, reste IM à distance du vaccin", voie: "Infiltration péri-lésionnelle + IM", rythme: "Dose unique, idéalement avec la 1re dose de vaccin, au plus tard 7 jours après son début", precautions: "Disponibilité à vérifier localement ; administrer au centre antirabique, surveillance allergique/anaphylaxie, jamais dans la même seringue ni au même site que le vaccin." },
+      { dci: "Amoxicilline-acide clavulanique (prophylaxie infectieuse)", dz: "AUGMENTIN® 1 g/125 mg", dose: "Adulte 1 g/125 mg per os 3 fois/j pendant 5 jours ; enfant 50 mg/kg/j (amoxicilline) en 3 prises, 5 jours", voie: "Per os, début de repas", rythme: "Toutes les 8 h", precautions: "Indiquée surtout main, plaie profonde, terrain fragile, délai de prise en charge ; réévaluer si cellulite." },
+      { dci: "Paracétamol", dz: "DOLIPRANE® / PARALGAN®", dose: "Adulte 1 g q6 h max 4 g/j ; enfant 15 mg/kg q6 h max 60 mg/kg/j", voie: "Per os", rythme: "Toutes les 6 h si besoin", precautions: "Éviter AINS si plaie infectée sans antibiothérapie." }
+    ],
+    orientation: "Centre antirabique le jour même pour toute catégorie II/III. Chirurgie de la main/face si plaie profonde, fonctionnelle ou infectée ; hospitalisation si cellulite grave.",
+    pieges: ["Ne jamais suturer d'emblée une plaie à risque rabique ni appliquer de produits traditionnels/cautérisation", "Animal connu vivant : observation vétérinaire 15 jours (certificats J0, J7, J14) sans retarder le début de la prophylaxie", "Délai long depuis la morsure ne contre-indique pas la prophylaxie : traiter comme un contact récent"],
+    sources: ["Instruction ministérielle algérienne — Conduite devant un risque rabique (2024)", "OMS — Prophylaxie post-exposition de la rage"]
+  }
+];
+var PROTOCOLES = [].concat(PART1,PART2,PART3,PART4,PART5,PART6);
 
 var SPECIALITES = ["Cardiologie","Pneumologie","Neurologie","Infectiologie","Métabolique","Digestif & uro","Traumatologie","Pédiatrie","Obstétrique","Toxico & allergie","Motifs fréquents"];
 var TRIAGE = {
@@ -1734,7 +2398,8 @@ var ECG_SVG = '<svg class="ecg-bg" viewBox="0 0 600 64" preserveAspectRatio="non
 var QUICK_MOTIFS = [
   ["Anaphylaxie","Toxico & allergie"],["Douleur thoracique","Cardiologie"],["Dyspnée","Pneumologie"],
   ["AVC","Neurologie"],["Fièvre","Infectiologie"],["Convulsion","Neurologie"],
-  ["Hémorragie","Digestif & uro"],["Hypoglycémie","Métabolique"],["Syncope","Motifs fréquents"]
+  ["Syndrome grippal","Motifs fréquents"],["Rhinopharyngite","Motifs fréquents"],["Angine","Motifs fréquents"],
+  ["Migraine","Neurologie"],["Lombalgie","Motifs fréquents"],["Gastro-entérite","Motifs fréquents"]
 ];
 
 /* ---------- Stockage local (cet appareil uniquement) ---------- */
@@ -1753,6 +2418,7 @@ if(!store.favs) store.favs = [];
 if(!store.recents) store.recents = [];
 if(!store.notes) store.notes = {};
 if(!store.checks) store.checks = {};
+if(!store.pharma) store.pharma = [];
 function saveStore(){
   try{ window.localStorage.setItem(LS_KEY, JSON.stringify(store)); }
   catch(e){ memoryStore = store; }
@@ -1790,7 +2456,8 @@ var calc = {poids:"",fc:"",pas:""};
 function filtered(){
   var q = normalize(state.query.trim());
   return PROTOCOLES.filter(function(p){
-    if(state.specialite !== "Toutes" && p.specialite !== state.specialite) return false;
+    if(state.specialite === "Motifs fréquents"){ if(!p.frequent) return false; }
+    else if(state.specialite !== "Toutes" && p.specialite !== state.specialite) return false;
     if(state.population !== "Tous" && populationOf(p) !== state.population) return false;
     if(state.gravite !== "toutes" && p.gravite !== state.gravite) return false;
     if(state.favOnly && !isFav(p.id)) return false;
@@ -1917,6 +2584,9 @@ function homeHtml(){
         '<div><b>' + SPECIALITES.length + '</b><span>spécialités</span></div>' +
       '</div></section>';
 
+    html += '<button type="button" class="ivse-entry" id="open-ivse"><span><b>Calculateur IVSE — préparer un traitement</b>' +
+      '<span>Seringue électrique, IV directe, perfusion, paliers et titration. Depuis chaque molécule aussi, bouton « Préparer ».</span></span>' +
+      '<span class="go">→</span></button>';
     html += '<section class="quick" aria-label="Accès rapide aux motifs fréquents">' +
       '<h2>Accès rapide — motifs fréquents</h2><div class="chips">' +
       QUICK_MOTIFS.map(function(q){
@@ -1965,7 +2635,7 @@ function homeHtml(){
   html += '<div class="chips" role="group" aria-label="Filtrer par spécialité" style="margin-top:12px">' +
     ["Toutes"].concat(SPECIALITES).map(function(s){
       var n = s === "Toutes" ? PROTOCOLES.length :
-        PROTOCOLES.filter(function(p){ return p.specialite === s; }).length;
+        PROTOCOLES.filter(function(p){ return s === "Motifs fréquents" ? p.frequent : p.specialite === s; }).length;
       var st = s === "Toutes" ? null : specStyle(s);
       return '<button type="button" class="chip" data-spec="' + esc(s) + '" aria-pressed="' +
         (state.specialite === s) + '"' + (st ? ' style="--spec:' + st.c + '"' : '') + '>' +
@@ -1995,7 +2665,7 @@ function homeHtml(){
 
   html += '<div class="offline-bar"><div><b>Version HTML autonome</b><br>' +
     '<span class="muted small">' + PROTOCOLES.length + ' fiches dans un seul fichier, utilisable hors ligne. ' +
-    'Favoris, récents, notes et cases cochées restent sur cet appareil. Design v2.</span></div>' +
+    'Favoris, récents, notes, cases cochées et présentations pharmaceutiques restent sur cet appareil (localStorage). Design v2 + calculateur IVSE.</span></div>' +
     '<button type="button" class="btn secondary" id="download">Télécharger ce fichier HTML</button></div>';
 
   html += '</main>';
@@ -2053,7 +2723,7 @@ function detailHtml(p){
   '<button type="button" class="btn secondary" id="reset-checks">Réinitialiser les cases</button></div>';
   html += sectionHtml("Conduite à tenir — cocher au fur et à mesure", cat, 5, SECTION_ICONS.cat);
 
-  var meds = p.medicaments.map(function(m){
+  var meds = p.medicaments.map(function(m, mi){
     return '<article class="med"><h3>' + ICONS.pill + '<span>' + esc(m.dci) +
       '<span class="dz">' + esc(m.dz) + '</span></span></h3>' +
       '<dl>' +
@@ -2061,7 +2731,9 @@ function detailHtml(p){
         '<div><dt>Voie</dt><dd>' + esc(m.voie) + '</dd></div>' +
         '<div><dt>Rythme / horaires</dt><dd>' + esc(m.rythme) + '</dd></div>' +
         '<div><dt>Précautions</dt><dd>' + esc(m.precautions) + '</dd></div>' +
-      '</dl></article>';
+      '</dl>' +
+      '<button type="button" class="prep-btn" data-prep="' + mi + '">💉 Préparer le traitement</button>' +
+      '</article>';
   }).join("") +
   '<p class="muted small" style="margin:12px 0 0">Noms commerciaux usuels en Algérie, à confirmer selon le stock de ton établissement. ' +
   'Vérifier dose, concentration et contre-indications avant chaque administration.</p>';
@@ -2101,8 +2773,9 @@ function render(){
   var p = m ? byId(decodeURIComponent(m[1])) : null;
   currentId = p ? p.id : null;
   document.title = p ? p.titre + " — Conduites aux urgences" : "Conduites aux urgences";
-  app.innerHTML = p ? detailHtml(p) : homeHtml();
+  app.innerHTML = (p ? detailHtml(p) : homeHtml()) + ivseFabHtml();
   bind(p);
+  bindIvseFab();
   if(typeof startClock === "function") startClock();
 }
 function openFiche(id){
@@ -2167,6 +2840,8 @@ function bind(p){
     });
     var clearG = document.getElementById("clear-gravite");
     if(clearG) clearG.addEventListener("click", function(){ state.gravite = "toutes"; render(); });
+    var ivseBtn = document.getElementById("open-ivse");
+    if(ivseBtn) ivseBtn.addEventListener("click", function(){ openIvse(); });
     var dl = document.getElementById("download");
     if(dl) dl.addEventListener("click", downloadSelf);
 
@@ -2205,6 +2880,12 @@ function bind(p){
       store.checks[p.id] = [];
       saveStore();
       render();
+    });
+    Array.prototype.forEach.call(app.querySelectorAll("[data-prep]"), function(btn){
+      btn.addEventListener("click", function(){
+        var mi = parseInt(btn.getAttribute("data-prep"), 10);
+        openAssistant(p.medicaments[mi], p);
+      });
     });
     document.getElementById("save-note").addEventListener("click", function(){
       store.notes[p.id] = document.getElementById("note").value;
@@ -2245,6 +2926,1268 @@ function startClock(){
   if(clockTimer) clearInterval(clockTimer);
   tickClock();
   clockTimer = setInterval(tickClock, 1000);
+}
+
+/* =====================================================================
+   IVSE — moteur de calcul (sans DOM) + présentations + assistant UI
+   Vanilla JS, aucune ressource externe. Précision pleine en interne,
+   arrondis uniquement dans IVSE.fmt (virgule française).
+   ===================================================================== */
+
+/* ---------- Moteur pur ---------- */
+var IVSE = (function(){
+  var EPS = 1e-9;
+
+  function parseNum(x){
+    if(x === null || x === undefined || x === "") return NaN;
+    if(typeof x === "number") return x;
+    return parseFloat(String(x).replace(/\s+/g,"").replace(",","."));
+  }
+  function isPos(x){ return typeof x === "number" && isFinite(x) && x > 0; }
+
+  /* fmt(8.3333,2) -> "8,33" ; fmt(10,2) -> "10,00" ; décimales auto si omises */
+  function fmt(n, dec){
+    n = parseNum(n);
+    if(!isFinite(n)) return "—";
+    var auto = (dec === undefined || dec === null);
+    if(auto){
+      var a = Math.abs(n);
+      dec = a >= 100 ? 1 : (a >= 0.1 ? 2 : 3);
+    }
+    var s = n.toFixed(dec).replace(".", ",");
+    if(auto && s.indexOf(",") !== -1) s = s.replace(/0+$/,"").replace(/,$/,"");
+    return s;
+  }
+
+  function normUnit(u){
+    return String(u == null ? "" : u).toLowerCase()
+      .replace(/μ/g,"µ").replace(/\bug\b/g,"µg").replace(/mcg/g,"µg")
+      .replace(/\s+/g,"").replace(/heure/g,"h").replace(/min\./g,"min");
+  }
+  /* Facteur vers mg pour une quantité simple */
+  function qtyToMg(qty, unit){
+    var u = normUnit(unit);
+    if(u === "mg") return qty;
+    if(u === "g") return qty * 1000;
+    if(u === "µg") return qty / 1000;
+    return NaN;
+  }
+  function needsWeight(unit){ return normUnit(unit).indexOf("/kg") !== -1; }
+
+  var UNITS = [
+    {value:"mg/h", label:"mg/h"}, {value:"µg/h", label:"µg/h"},
+    {value:"g/h", label:"g/h"}, {value:"mg/min", label:"mg/min"},
+    {value:"µg/min", label:"µg/min"}, {value:"mg/kg/h", label:"mg/kg/h"},
+    {value:"µg/kg/h", label:"µg/kg/h"}, {value:"mg/kg/min", label:"mg/kg/min"},
+    {value:"µg/kg/min", label:"µg/kg/min"}, {value:"mmol/h", label:"mmol/h"}
+  ];
+
+  /* dose + unité -> mg/h. Refuse si poids manquant pour /kg,
+     masse molaire manquante pour mmol/h, unité inconnue, dose <= 0. */
+  function doseToMgH(dose, unit, poidsKg, molarMass){
+    var errors = [], u = normUnit(unit), d = parseNum(dose), p = parseNum(poidsKg);
+    if(!isPos(d)) errors.push("Dose manquante ou ≤ 0.");
+    if(needsWeight(u) && !isPos(p))
+      errors.push("Poids du patient requis (et > 0) pour une dose en " + u + ".");
+    if(errors.length) return {ok:false, errors:errors, mgH:NaN};
+    var mgH;
+    switch(u){
+      case "mg/h":      mgH = d; break;
+      case "µg/h":      mgH = d / 1000; break;
+      case "g/h":       mgH = d * 1000; break;
+      case "mg/min":    mgH = d * 60; break;
+      case "µg/min":    mgH = d * 60 / 1000; break;
+      case "mg/kg/h":   mgH = d * p; break;
+      case "µg/kg/h":   mgH = d * p / 1000; break;
+      case "mg/kg/min": mgH = d * 60 * p; break;
+      case "µg/kg/min": mgH = d * 60 * p / 1000; break;
+      case "mmol/h":
+        if(!isPos(parseNum(molarMass))){
+          return {ok:false, mgH:NaN, errors:["Masse molaire (mg/mmol) requise pour convertir des mmol/h — la saisir ou changer d'unité."]};
+        }
+        mgH = d * parseNum(molarMass); break;
+      default:
+        return {ok:false, mgH:NaN, errors:["Unité de dose incompatible : « " + String(unit) + " »."]};
+    }
+    return {ok:true, errors:[], mgH:mgH};
+  }
+
+  function alertLevel(errors, warnings, diluentVerified){
+    if(errors && errors.length) return "rouge";
+    if((warnings && warnings.length) || diluentVerified !== true) return "orange";
+    return "vert";
+  }
+  function flowWarnings(debitMlH, warnings){
+    if(isFinite(debitMlH) && debitMlH < 0.1)
+      warnings.push("Débit très faible (< 0,1 ml/h) : vérifier dose et concentration.");
+    if(isFinite(debitMlH) && debitMlH > 100)
+      warnings.push("Débit très élevé (> 100 ml/h) : vérifier dose et concentration.");
+  }
+  function delivered(mgH, poidsKg){
+    var p = parseNum(poidsKg), hasP = isPos(p);
+    return {
+      doseMgH: mgH, doseUgH: mgH * 1000, doseGH: mgH / 1000,
+      doseMgMin: mgH / 60, doseUgMin: mgH * 1000 / 60,
+      doseUgKgMin: hasP ? mgH * 1000 / 60 / p : null,
+      doseMgKgH: hasP ? mgH / p : null,
+      doseUgKgH: hasP ? mgH * 1000 / p : null
+    };
+  }
+
+  /* Préparation seringue.
+     Entrées : ampouleQty, ampouleUnit (mg|g|µg), ampouleVolMl,
+     nbAmpoules OU totalQtyMg, finalVolMl, diluent, diluentVerified. */
+  function prepare(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var ampQty = parseNum(o.ampouleQty), ampVol = parseNum(o.ampouleVolMl);
+    var finalVol = parseNum(o.finalVolMl);
+    var ampMg = qtyToMg(ampQty, o.ampouleUnit || "mg");
+    if(!isPos(ampQty) || !isFinite(ampMg))
+      errors.push("Quantité par ampoule manquante, ≤ 0 ou unité incompatible (mg, g ou µg).");
+    if(!isPos(ampVol)) errors.push("Volume par ampoule manquant ou ≤ 0.");
+    if(!isPos(finalVol)) errors.push("Volume final de la seringue manquant ou ≤ 0.");
+
+    var nb = parseNum(o.nbAmpoules), totalMg = parseNum(o.totalQtyMg);
+    var hasNb = isFinite(nb), hasTotal = isFinite(totalMg);
+    if(hasNb && (!isPos(nb) || Math.abs(nb - Math.round(nb)) > EPS))
+      errors.push("Nombre d'ampoules : entier > 0 requis.");
+    if(hasTotal && !isPos(totalMg)) errors.push("Quantité totale manquante ou ≤ 0.");
+    if(!hasNb && !hasTotal)
+      errors.push("Indiquer le nombre d'ampoules ou la quantité totale à mettre dans la seringue.");
+
+    var concInit = (isPos(ampMg) && isPos(ampVol)) ? ampMg / ampVol : NaN;
+    var reliquatMg = 0;
+    if(!errors.length){
+      if(hasTotal){
+        nb = Math.ceil(totalMg / ampMg - EPS);
+        reliquatMg = nb * ampMg - totalMg;
+        if(reliquatMg < EPS) reliquatMg = 0;
+      }else{
+        totalMg = nb * ampMg;
+      }
+    }
+    var volMed = (isPos(totalMg) && isPos(concInit)) ? totalMg / concInit : NaN;
+    var volDil = (isFinite(volMed) && isPos(finalVol)) ? finalVol - volMed : NaN;
+    if(!errors.length && volMed > finalVol + EPS)
+      errors.push("Volume de médicament (" + fmt(volMed,2) + " ml) supérieur au volume final (" +
+        fmt(finalVol,2) + " ml) : augmenter le volume final ou réduire la quantité.");
+    if(!errors.length && Math.abs(volDil) <= EPS)
+      warnings.push("Aucun diluant : seringue remplie de médicament pur.");
+    if(finalVol > 60) warnings.push("Volume final > 60 ml : vérifier la capacité de la seringue.");
+    if(!o.diluent) warnings.push("Diluant non précisé.");
+    if(o.diluentVerified !== true)
+      warnings.push("Compatibilité du diluant non vérifiée : la contrôler sur la notice/RCP avant préparation.");
+
+    var ok = errors.length === 0;
+    return {
+      ok: ok, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, o.diluentVerified === true),
+      concInitialeMgMl: concInit,
+      totalMg: ok ? totalMg : NaN,
+      volMedMl: ok ? volMed : NaN,
+      volDiluantMl: ok ? Math.max(0, volDil) : NaN,
+      concFinaleMgMl: ok ? totalMg / finalVol : NaN,
+      concFinaleUgMl: ok ? totalMg * 1000 / finalVol : NaN,
+      nbAmpoules: ok ? nb : NaN,
+      reliquatMg: ok ? reliquatMg : NaN,
+      finalVolMl: finalVol, diluent: o.diluent || "",
+      diluentVerified: o.diluentVerified === true
+    };
+  }
+
+  /* Dose prescrite -> débit ml/h */
+  function flow(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var conc = parseNum(o.concFinaleMgMl), poids = parseNum(o.poidsKg);
+    if(!isPos(conc)) errors.push("Concentration finale manquante ou ≤ 0 (préparer d'abord la seringue).");
+    if(isFinite(poids) && !isPos(poids)) errors.push("Poids ≤ 0 : le corriger ou le laisser vide.");
+    var conv = doseToMgH(o.dose, o.unit, o.poidsKg, o.molarMass);
+    errors = errors.concat(conv.errors);
+    var debit = (!errors.length) ? conv.mgH / conc : NaN;
+    if(!errors.length) flowWarnings(debit, warnings);
+    if(o.diluentVerified === false)
+      warnings.push("Compatibilité du diluant non vérifiée.");
+    var d = delivered(errors.length ? NaN : conv.mgH, o.poidsKg);
+    var finalVol = parseNum(o.finalVolMl);
+    return {
+      ok: errors.length === 0, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, o.diluentVerified !== false),
+      debitMlH: debit,
+      doseMgH: d.doseMgH, doseUgH: d.doseUgH, doseGH: d.doseGH,
+      doseMgMin: d.doseMgMin, doseUgMin: d.doseUgMin,
+      doseUgKgMin: d.doseUgKgMin, doseMgKgH: d.doseMgKgH, doseUgKgH: d.doseUgKgH,
+      dureeSeringueH: (isPos(finalVol) && isPos(debit)) ? finalVol / debit : null
+    };
+  }
+
+  /* Débit réglé -> doses réellement délivrées */
+  function inverse(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var conc = parseNum(o.concFinaleMgMl), debit = parseNum(o.debitMlH), poids = parseNum(o.poidsKg);
+    if(!isPos(conc)) errors.push("Concentration finale manquante ou ≤ 0.");
+    if(!isPos(debit)) errors.push("Débit manquant ou ≤ 0.");
+    if(isFinite(poids) && !isPos(poids)) errors.push("Poids ≤ 0 : le corriger ou le laisser vide.");
+    if(!errors.length) flowWarnings(debit, warnings);
+    var mgH = errors.length ? NaN : conc * debit;
+    var d = delivered(mgH, o.poidsKg);
+    return {
+      ok: errors.length === 0, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, true),
+      debitMlH: debit, doseMgH: d.doseMgH, doseUgH: d.doseUgH, doseGH: d.doseGH,
+      doseMgMin: d.doseMgMin, doseUgMin: d.doseUgMin,
+      doseUgKgMin: d.doseUgKgMin, doseMgKgH: d.doseMgKgH, doseUgKgH: d.doseUgKgH
+    };
+  }
+
+  function parseClock(s){
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(s == null ? "" : s).trim());
+    if(!m) return NaN;
+    var h = parseInt(m[1],10), min = parseInt(m[2],10);
+    if(h > 23 || min > 59) return NaN;
+    return h * 60 + min;
+  }
+  function fmtClock(totalMin){
+    var t = ((Math.round(totalMin) % 1440) + 1440) % 1440;
+    var h = Math.floor(t / 60), m = t % 60;
+    return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+  }
+
+  /* Paliers de titration : steps [{dose, dureeMin}], startTime "HH:MM" */
+  function paliers(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var conc = parseNum(o.concFinaleMgMl);
+    if(!isPos(conc)) errors.push("Concentration finale manquante ou ≤ 0.");
+    var start = parseClock(o.startTime);
+    if(!isFinite(start)) errors.push("Heure de début invalide (format HH:MM).");
+    var steps = o.steps || [];
+    if(!steps.length) errors.push("Ajouter au moins un palier.");
+    var out = [], cursor = start, totalVol = 0, totalDuree = 0;
+    for(var i = 0; i < steps.length; i++){
+      var duree = parseNum(steps[i].dureeMin);
+      var conv = doseToMgH(steps[i].dose, o.unit, o.poidsKg, o.molarMass);
+      if(conv.errors.length)
+        errors.push("Palier " + (i+1) + " : " + conv.errors.join(" "));
+      if(!isPos(duree)) errors.push("Palier " + (i+1) + " : durée manquante ou ≤ 0.");
+      if(errors.length) continue;
+      var debit = conv.mgH / conc;
+      flowWarnings(debit, warnings);
+      var vol = debit * duree / 60;
+      out.push({
+        dose: parseNum(steps[i].dose), unit: o.unit, dureeMin: duree,
+        doseMgH: conv.mgH, debitMlH: debit, volumeMl: vol,
+        debut: fmtClock(cursor), fin: fmtClock(cursor + duree),
+        debutMin: cursor, finMin: cursor + duree
+      });
+      cursor += duree; totalVol += vol; totalDuree += duree;
+    }
+    var finalVol = parseNum(o.finalVolMl);
+    if(!errors.length && isPos(finalVol) && totalVol > finalVol + EPS)
+      warnings.push("Volume total des paliers (" + fmt(totalVol,2) + " ml) supérieur au volume de la seringue (" +
+        fmt(finalVol,2) + " ml) : prévoir un renouvellement.");
+    return {
+      ok: errors.length === 0, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, true),
+      steps: out, totalVolumeMl: errors.length ? NaN : totalVol,
+      totalDureeMin: errors.length ? NaN : totalDuree,
+      heureDebut: isFinite(start) ? fmtClock(start) : "—",
+      heureFin: errors.length ? "—" : fmtClock(cursor),
+      jourSuivant: !errors.length && cursor >= 1440
+    };
+  }
+
+  /* Perfusion gravité : volume + durée -> ml/h et gouttes/min */
+  function perfusion(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var vol = parseNum(o.volumeMl);
+    var dureeH = isPos(parseNum(o.dureeH)) ? parseNum(o.dureeH)
+      : (isPos(parseNum(o.dureeMin)) ? parseNum(o.dureeMin) / 60 : NaN);
+    var gtt = isPos(parseNum(o.gouttesParMl)) ? parseNum(o.gouttesParMl) : 20;
+    if(!isPos(vol)) errors.push("Volume de perfusion manquant ou ≤ 0.");
+    if(!isPos(dureeH)) errors.push("Durée de perfusion manquante ou ≤ 0.");
+    var mlH = errors.length ? NaN : vol / dureeH;
+    if(!errors.length) flowWarnings(mlH, warnings);
+    var qtyMg = parseNum(o.drugQtyMg);
+    var conc = (isPos(qtyMg) && isPos(vol)) ? qtyMg / vol : null;
+    var d = conc !== null && isFinite(mlH) ? delivered(conc * mlH, o.poidsKg) : null;
+    return {
+      ok: errors.length === 0, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, true),
+      volumeMl: vol, dureeH: dureeH, gouttesParMl: gtt,
+      debitMlH: mlH, gouttesMin: isFinite(mlH) ? mlH * gtt / 60 : NaN,
+      concMgMl: conc, concUgMl: conc === null ? null : conc * 1000,
+      doseMgH: d ? d.doseMgH : null, doseUgMin: d ? d.doseUgMin : null,
+      doseUgKgMin: d ? d.doseUgKgMin : null, doseMgKgH: d ? d.doseMgKgH : null
+    };
+  }
+
+  /* Concentration simple : quantité totale / volume */
+  function concentration(totalMg, volumeMl){
+    var t = parseNum(totalMg), v = parseNum(volumeMl);
+    if(!isPos(t) || !isPos(v))
+      return {ok:false, errors:["Quantité et volume > 0 requis."], mgMl:NaN, ugMl:NaN, gL:NaN};
+    return {ok:true, errors:[], mgMl:t/v, ugMl:t*1000/v, gL:t/v};
+  }
+
+  /* IV directe : dose à injecter depuis des ampoules */
+  function direct(o){
+    o = o || {};
+    var errors = [], warnings = [];
+    var doseMg = isFinite(parseNum(o.doseMg)) ? parseNum(o.doseMg)
+      : qtyToMg(parseNum(o.dose), o.doseUnit || "mg");
+    if(isPos(parseNum(o.poidsKg)) && o.parKg === true && isFinite(doseMg))
+      doseMg = doseMg * parseNum(o.poidsKg);
+    if(o.parKg === true && !isPos(parseNum(o.poidsKg)))
+      errors.push("Poids requis pour une dose par kg.");
+    var ampMg = qtyToMg(parseNum(o.ampouleQty), o.ampouleUnit || "mg");
+    var ampVol = parseNum(o.ampouleVolMl);
+    if(!isPos(doseMg)) errors.push("Dose manquante ou ≤ 0.");
+    if(!isPos(ampMg)) errors.push("Quantité par ampoule manquante, ≤ 0 ou unité incompatible.");
+    if(!isPos(ampVol)) errors.push("Volume par ampoule manquant ou ≤ 0.");
+    var concInit = (isPos(ampMg) && isPos(ampVol)) ? ampMg / ampVol : NaN;
+    var nb = errors.length ? NaN : Math.ceil(doseMg / ampMg - EPS);
+    var volDraw = errors.length ? NaN : doseMg / concInit;
+    var reliquat = errors.length ? NaN : Math.max(0, nb * ampMg - doseMg);
+    var dureeMin = parseNum(o.dureeMin), dilMl = parseNum(o.dilutionMl);
+    var volTotal = isFinite(volDraw) ? volDraw + (isPos(dilMl) ? dilMl : 0) : NaN;
+    return {
+      ok: errors.length === 0, errors: errors, warnings: warnings,
+      alert: alertLevel(errors, warnings, true),
+      doseMg: doseMg, concInitialeMgMl: concInit, nbAmpoules: nb,
+      volumeAPreleverMl: volDraw, reliquatMg: reliquat,
+      volumeTotalMl: volTotal,
+      concApresDilutionMgMl: (isPos(volTotal) && isPos(doseMg)) ? doseMg / volTotal : null,
+      debitMlH: (isPos(dureeMin) && isPos(volTotal)) ? volTotal / (dureeMin / 60) : null,
+      debitMlMin: (isPos(dureeMin) && isPos(volTotal)) ? volTotal / dureeMin : null,
+      doseMgMin: (isPos(dureeMin) && isPos(doseMg)) ? doseMg / dureeMin : null
+    };
+  }
+
+  return {
+    UNITS: UNITS, fmt: fmt, parseNum: parseNum, normUnit: normUnit,
+    qtyToMg: qtyToMg, needsWeight: needsWeight, doseToMgH: doseToMgH,
+    prepare: prepare, flow: flow, inverse: inverse, paliers: paliers,
+    perfusion: perfusion, concentration: concentration, direct: direct,
+    alertLevel: alertLevel, fmtClock: fmtClock
+  };
+})();
+
+/* ---------- Présentations pharmaceutiques ----------
+   Défauts : UNIQUEMENT nicardipine et sulfate de magnésium, marqués
+   aVerifier (source RCP) — toujours confirmer sur l'ampoule en main.
+   Aucune autre présentation n'est inventée : l'utilisateur saisit
+   l'ampoule qu'il a en main, persistée dans store.pharma. */
+var PHARMA_DEFAUT = [
+  { id:"def-nicardipine", dci:"Nicardipine", nom:"LOXEN IV",
+    qty:10, unit:"mg", volMl:10,
+    diluants:["Glucosé 5 %"], diluantDefaut:"Glucosé 5 %",
+    notes:"Diluant par défaut : glucosé 5 %. Divergence entre sources : NaCl 0,9 % aussi cité — vérifier la notice/RCP du produit en main avant de cocher « diluant vérifié ».",
+    source:"RCP", aVerifier:true },
+  { id:"def-magnesium", dci:"Sulfate de magnésium", nom:"Sulfate de magnésium (ampoule hospitalière)",
+    qty:1.5, unit:"g", volMl:10,
+    diluants:[], diluantDefaut:"",
+    notes:"Présentation 1,5 g/10 ml à vérifier sur l'ampoule en main (charge 4 g = 26,67 ml = 3 ampoules ; entretien usuel 6 g/50 ml). Diluant : vérifier sur la notice.",
+    source:"RCP", aVerifier:true }
+];
+function pharmaStore(){
+  if(typeof store === "undefined" || !store) return null;
+  if(!store.pharma || Object.prototype.toString.call(store.pharma) !== "[object Array]")
+    store.pharma = [];
+  return store.pharma;
+}
+function pharmaAll(){
+  var user = pharmaStore() || [];
+  return PHARMA_DEFAUT.concat(user);
+}
+function ivseNorm(s){
+  if(typeof normalize === "function") return normalize(s);
+  return String(s == null ? "" : s).toLowerCase();
+}
+function pharmaForDci(dci){
+  var q = ivseNorm(dci), out = [], all = pharmaAll();
+  for(var i = 0; i < all.length; i++){
+    var d = ivseNorm(all[i].dci);
+    if(q && (q.indexOf(d) !== -1 || d.indexOf(q) !== -1)) out.push(all[i]);
+  }
+  return out;
+}
+function pharmaById(id){
+  var all = pharmaAll();
+  for(var i = 0; i < all.length; i++) if(all[i].id === id) return all[i];
+  return null;
+}
+function pharmaAdd(p){
+  var list = pharmaStore();
+  if(!list) return null;
+  var item = {
+    id: "user-" + Date.now() + "-" + Math.floor(Math.random() * 100000),
+    dci: String(p.dci || "").trim(), nom: String(p.nom || "").trim(),
+    qty: IVSE.parseNum(p.qty), unit: p.unit || "mg",
+    volMl: IVSE.parseNum(p.volMl),
+    diluants: p.diluants || [], diluantDefaut: p.diluantDefaut || "",
+    notes: String(p.notes || ""), source:"Saisie utilisateur (ampoule en main)",
+    aVerifier:false
+  };
+  list.push(item);
+  if(typeof saveStore === "function") saveStore();
+  return item;
+}
+function pharmaDelete(id){
+  var list = pharmaStore();
+  if(!list) return false;
+  for(var i = 0; i < list.length; i++){
+    if(list[i].id === id){
+      list.splice(i,1);
+      if(typeof saveStore === "function") saveStore();
+      return true;
+    }
+  }
+  return false;
+}
+
+/* ---------- Assistant UI (DOM, navigateur uniquement) ---------- */
+var asst = null;          /* état courant de l'assistant */
+var ivseOverlayEl = null; /* élément overlay créé une fois */
+
+function ivseEsc(s){
+  if(typeof esc === "function") return esc(s);
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+function ivseFmt(n, dec){ return IVSE.fmt(n, dec); }
+function ivseIsMg(dci){ return ivseNorm(dci).indexOf("magnesium") !== -1; }
+function ivseIsNicardipine(dci){ return ivseNorm(dci).indexOf("nicardipine") !== -1; }
+function ivseNowClock(){
+  var d = new Date();
+  return IVSE.fmtClock(d.getHours() * 60 + d.getMinutes());
+}
+
+function ivseDefaultState(med, fiche){
+  var dci = med ? (med.dci || "") : "";
+  var voie = med ? ivseNorm(med.voie || "") : "";
+  var tab = "ivse";
+  if(voie.indexOf("ivse") === -1 && /(^|[^a-z])iv([^a-z]|$)|intraveineuse|bolus/.test(voie)) tab = "direct";
+  if(voie.indexOf("perfusion") !== -1 && voie.indexOf("ivse") === -1) tab = "perfusion";
+  var st = {
+    med: med || null, fiche: fiche || null, molecule: dci, tab: tab,
+    presId: "manuel", ampQty:"", ampUnit:"mg", ampVol:"",
+    presNom:"", presDiluants:"", presNotes:"",
+    mode: "total", nbAmp:"", totalQty:"", totalUnit:"mg",
+    finalVol:"50", finalCustom:"", diluent:"", diluentAutre:"", diluentVerified:false,
+    poids:"", dose:"", doseUnit:"mg/h", molarMass:"",
+    directDose:"", directUnit:"mg", directParKg:false,
+    directDuree:"", directDilution:"",
+    perfVol:"", perfDureeH:"", perfGouttes:"20", perfQty:"", perfQtyUnit:"mg",
+    invDebit:"",
+    palierStart: ivseNowClock(),
+    paliers: [{dose:"", duree:"30"}, {dose:"", duree:"30"}],
+    searchQ: "", showAddPres: false
+  };
+  /* Présentation connue pour cette DCI ? (défauts ou saisie utilisateur) */
+  var known = dci ? pharmaForDci(dci) : [];
+  if(known.length) ivseApplyPresentation(st, known[0]);
+  /* Préremplissages spécifiques — uniquement les deux molécules documentées */
+  if(ivseIsNicardipine(dci)){
+    st.tab = "ivse"; st.mode = "total";
+    st.totalQty = "10"; st.totalUnit = "mg"; st.finalVol = "50";
+    st.dose = "2"; st.doseUnit = "mg/h";
+    st.paliers = [{dose:"1", duree:"30"}, {dose:"2", duree:"30"}];
+  }
+  if(ivseIsMg(dci)){
+    st.tab = "ivse"; st.mode = "total";
+    st.totalQty = "6"; st.totalUnit = "g"; st.finalVol = "50";
+    st.dose = "1"; st.doseUnit = "g/h";
+    st.directDose = "4"; st.directUnit = "g"; st.directDuree = "20";
+    st.perfVol = "100"; st.perfQty = "4"; st.perfQtyUnit = "g";
+  }
+  return st;
+}
+function ivseApplyPresentation(st, p){
+  st.presId = p.id;
+  st.ampQty = String(p.qty).replace(".", ",");
+  st.ampUnit = p.unit; st.ampVol = String(p.volMl).replace(".", ",");
+  st.presNom = p.nom || "";
+  st.presDiluants = (p.diluants || []).join(", ");
+  st.presNotes = p.notes || "";
+  if(p.diluantDefaut){ st.diluent = p.diluantDefaut; st.diluentVerified = false; }
+}
+function ivseDiluentValue(st){
+  return st.diluent === "Autre" ? st.diluentAutre : st.diluent;
+}
+function ivseFinalVol(st){
+  return st.finalVol === "custom" ? IVSE.parseNum(st.finalCustom) : IVSE.parseNum(st.finalVol);
+}
+function ivsePrepareFromState(st){
+  var totalMg = st.mode === "total"
+    ? IVSE.qtyToMg(IVSE.parseNum(st.totalQty), st.totalUnit) : NaN;
+  return IVSE.prepare({
+    ampouleQty: st.ampQty, ampouleUnit: st.ampUnit, ampouleVolMl: st.ampVol,
+    nbAmpoules: st.mode === "nb" ? st.nbAmp : undefined,
+    totalQtyMg: st.mode === "total" ? totalMg : undefined,
+    finalVolMl: ivseFinalVol(st),
+    diluent: ivseDiluentValue(st), diluentVerified: st.diluentVerified
+  });
+}
+
+/* ---------- Points d'entrée publics ---------- */
+function openAssistant(med, fiche){
+  asst = ivseDefaultState(med, fiche);
+  ivseShowOverlay();
+}
+function openIvse(){
+  asst = ivseDefaultState(null, null);
+  ivseShowOverlay();
+}
+function ivseFabHtml(){
+  var icon = (typeof ICONS !== "undefined" && ICONS && ICONS.calc) ? ICONS.calc : "";
+  return '<button type="button" class="ivse-fab" data-ivse-fab aria-label="Ouvrir le calculateur IVSE">' +
+    icon + '<span>IVSE</span></button>';
+}
+function bindIvseFab(){
+  if(typeof document === "undefined") return;
+  var btns = document.querySelectorAll("[data-ivse-fab]");
+  for(var i = 0; i < btns.length; i++){
+    if(btns[i].dataset.ivseBound) continue;
+    btns[i].dataset.ivseBound = "1";
+    btns[i].addEventListener("click", function(){ openIvse(); });
+  }
+}
+function ivseClose(){
+  if(ivseOverlayEl) ivseOverlayEl.hidden = true;
+  document.body.style.overflow = "";
+}
+function ivseShowOverlay(){
+  if(typeof document === "undefined") return;
+  if(!ivseOverlayEl){
+    ivseOverlayEl = document.createElement("div");
+    ivseOverlayEl.className = "ivse-overlay";
+    ivseOverlayEl.setAttribute("role", "dialog");
+    ivseOverlayEl.setAttribute("aria-modal", "true");
+    ivseOverlayEl.setAttribute("aria-label", "Assistant préparation IVSE");
+    document.body.appendChild(ivseOverlayEl);
+    ivseOverlayEl.addEventListener("input", ivseOnInput);
+    ivseOverlayEl.addEventListener("change", ivseOnInput);
+    ivseOverlayEl.addEventListener("click", ivseOnClick);
+    document.addEventListener("keydown", function(e){
+      if((e.key === "Escape" || e.keyCode === 27) && ivseOverlayEl && !ivseOverlayEl.hidden)
+        ivseClose();
+    });
+  }
+  ivseOverlayEl.hidden = false;
+  document.body.style.overflow = "hidden";
+  ivseRenderAll();
+  ivseOverlayEl.scrollTop = 0;
+}
+
+/* ---------- Rendu : squelette + champs ---------- */
+function ivseField(label, field, value, opts){
+  opts = opts || {};
+  var type = opts.type || "text";
+  var im = opts.inputmode ? ' inputmode="' + opts.inputmode + '"' : "";
+  var ph = opts.placeholder ? ' placeholder="' + ivseEsc(opts.placeholder) + '"' : "";
+  return '<div class="ivse-field' + (opts.wide ? " wide" : "") + '"><label>' + ivseEsc(label) +
+    '</label><input type="' + type + '"' + im + ph + ' data-field="' + field +
+    '" value="' + ivseEsc(value == null ? "" : value) + '"></div>';
+}
+function ivseNumField(label, field, value, placeholder){
+  return ivseField(label, field, value, {inputmode:"decimal", placeholder:placeholder || ""});
+}
+function ivseSelect(label, field, value, options, wide){
+  var h = '<div class="ivse-field' + (wide ? " wide" : "") + '"><label>' + ivseEsc(label) +
+    '</label><select data-field="' + field + '">';
+  for(var i = 0; i < options.length; i++){
+    var o = options[i], v = (typeof o === "string") ? o : o.value, l = (typeof o === "string") ? o : o.label;
+    h += '<option value="' + ivseEsc(v) + '"' + (String(value) === String(v) ? " selected" : "") +
+      '>' + ivseEsc(l) + '</option>';
+  }
+  return h + '</select></div>';
+}
+function ivseAlertHtml(alert, errors, warnings, okText){
+  var titles = {rouge:"⛔ Calcul refusé — corriger :", orange:"⚠ À vérifier avant préparation",
+    vert:"✓ Cohérent — dernière vérification par le professionnel"};
+  var items = (errors || []).concat(warnings || []);
+  var h = '<div class="ivse-alert ' + alert + '"><b>' + titles[alert] + '</b>';
+  if(items.length){
+    h += "<ul>";
+    for(var i = 0; i < items.length; i++) h += "<li>" + ivseEsc(items[i]) + "</li>";
+    h += "</ul>";
+  }else if(okText) h += ivseEsc(okText);
+  return h + "</div>";
+}
+function ivseStat(k, v, unit){
+  return '<div class="ivse-stat"><div class="k">' + ivseEsc(k) + '</div><div class="v">' +
+    ivseEsc(v) + (unit ? ' <small>' + ivseEsc(unit) + '</small>' : "") + '</div></div>';
+}
+var IVSE_VERIFY_HTML = '<div class="ivse-verify"><span aria-hidden="true">⚠</span><span>' +
+  'Aide au calcul uniquement : vérifier dose, présentation, diluant et débit par le professionnel ' +
+  'avant toute préparation ou administration.</span></div>';
+
+function ivseStepsHtml(){
+  var steps = ["Molécule","Présentation","Patient","Prescription","Préparation"];
+  var h = '<div class="ivse-steps" aria-hidden="true">';
+  for(var i = 0; i < steps.length; i++)
+    h += '<div class="ivse-step' + (i < 4 ? " on" : "") + '"><b>' + (i+1) + '</b>' + steps[i] + '</div>';
+  return h + '</div>';
+}
+function ivsePresetsHtml(){
+  if(!asst || !ivseIsMg(asst.molecule)) return "";
+  return '<button type="button" class="ivse-btn small primary" data-act="preset-mg-charge">' +
+    'Charge 4 g / 20 min</button>' +
+    '<button type="button" class="ivse-btn small" data-act="preset-mg-entretien">' +
+    'Entretien 1 g/h IVSE</button>';
+}
+function ivseTabsHtml(){
+  var tabs = [["direct","IV directe"],["ivse","Seringue électrique"],
+    ["perfusion","Perfusion"],["surveillance","Surveillance"]];
+  var h = '<div class="ivse-tabs" role="tablist">';
+  for(var i = 0; i < tabs.length; i++)
+    h += '<button type="button" role="tab" class="ivse-tab' + (asst.tab === tabs[i][0] ? " on" : "") +
+      '" data-act="tab" data-tab="' + tabs[i][0] + '">' + tabs[i][1] + '</button>';
+  return h + '</div>';
+}
+
+function ivseMoleculeCardHtml(){
+  var med = asst.med;
+  var h = '<section class="ivse-card"><h3><span class="ivse-stepno">1</span>Molécule</h3>';
+  if(med){
+    h += '<div style="font-size:17px;font-weight:800">' + ivseEsc(med.dci || asst.molecule) + '</div>';
+    if(med.dz) h += '<div class="ivse-note">' + ivseEsc(med.dz) + '</div>';
+    if(med.dose) h += '<div class="ivse-note"><b>Dose fiche :</b> ' + ivseEsc(med.dose) +
+      (med.voie ? ' — <b>Voie :</b> ' + ivseEsc(med.voie) : "") +
+      (med.rythme ? ' — <b>Rythme :</b> ' + ivseEsc(med.rythme) : "") + '</div>';
+    if(asst.fiche && asst.fiche.titre)
+      h += '<div class="ivse-note">Fiche : ' + ivseEsc(asst.fiche.titre) + '</div>';
+  }
+  h += '<div class="ivse-grid" style="margin-top:10px">' +
+    ivseField(med ? "Changer de molécule (recherche ou saisie libre)" : "Molécule (recherche dans les fiches ou saisie libre)",
+      "searchQ", asst.searchQ, {wide:true, placeholder:"Ex. nicardipine, magnésium…"}) + '</div>' +
+    '<div id="ivse-searchres"></div></section>';
+  return h;
+}
+function ivseSearchResultsHtml(){
+  var q = ivseNorm(asst.searchQ || "").trim();
+  if(q.length < 2 || typeof PROTOCOLES === "undefined") return "";
+  var seen = {}, out = [];
+  for(var i = 0; i < PROTOCOLES.length && out.length < 8; i++){
+    var meds = PROTOCOLES[i].medicaments || [];
+    for(var j = 0; j < meds.length && out.length < 8; j++){
+      var m = meds[j], key = ivseNorm(m.dci);
+      if(seen[key]) continue;
+      if(ivseNorm(m.dci + " " + (m.dz || "")).indexOf(q) !== -1){
+        seen[key] = 1;
+        out.push({med:m, fiche:PROTOCOLES[i]});
+      }
+    }
+  }
+  var h = '<div class="ivse-searchres">';
+  for(var k = 0; k < out.length; k++)
+    h += '<button type="button" data-act="pick-med" data-fiche="' + ivseEsc(out[k].fiche.id || "") +
+      '" data-dci="' + ivseEsc(out[k].med.dci) + '">' + ivseEsc(out[k].med.dci) +
+      '<small>' + ivseEsc(out[k].fiche.titre || "") + '</small></button>';
+  h += '<button type="button" data-act="pick-free">Utiliser « ' + ivseEsc(asst.searchQ) +
+    ' » en saisie libre<small>Présentation à saisir depuis l\'ampoule en main</small></button></div>';
+  return h;
+}
+
+function ivsePresentationCardHtml(){
+  var all = pharmaAll(), opts = [{value:"manuel", label:"Saisie manuelle (ampoule en main)"}];
+  for(var i = 0; i < all.length; i++){
+    var p = all[i];
+    opts.push({value:p.id, label:p.dci + " — " + (p.nom || "") + " " +
+      ivseFmt(p.qty) + " " + p.unit + "/" + ivseFmt(p.volMl) + " ml" + (p.aVerifier ? " (à vérifier)" : "")});
+  }
+  var sel = pharmaById(asst.presId);
+  var h = '<section class="ivse-card"><h3><span class="ivse-stepno">2</span>Présentation — ampoule en main</h3>' +
+    '<div class="ivse-grid">' +
+    ivseSelect("Présentation connue ou saisie manuelle", "presId", asst.presId, opts, true) +
+    '</div>';
+  if(sel && sel.aVerifier)
+    h += '<p class="ivse-note"><span class="ivse-badge">À vérifier sur l\'ampoule</span> ' +
+      ivseEsc(sel.notes || "") + ' <span class="ivse-badge ok">Source : ' + ivseEsc(sel.source || "RCP") + '</span></p>';
+  else if(sel && sel.notes)
+    h += '<p class="ivse-note">' + ivseEsc(sel.notes) + '</p>';
+  if(!sel)
+    h += '<p class="ivse-note">Aucune présentation préenregistrée pour cette molécule : recopier quantité et volume lus sur l\'ampoule.</p>';
+  h += '<div class="ivse-grid3" style="margin-top:10px">' +
+    ivseNumField("Quantité / ampoule", "ampQty", asst.ampQty, "Ex. 10") +
+    ivseSelect("Unité", "ampUnit", asst.ampUnit, ["mg","g","µg"]) +
+    ivseNumField("Volume / ampoule (ml)", "ampVol", asst.ampVol, "Ex. 10") +
+    '</div>';
+  /* CRUD présentations utilisateur */
+  h += '<details class="ivse-details"' + (asst.showAddPres ? " open" : "") + '>' +
+    '<summary>Enregistrer / gérer mes présentations</summary>' +
+    '<div class="ivse-grid" style="margin-top:8px">' +
+    ivseField("DCI", "molecule", asst.molecule) +
+    ivseField("Nom commercial", "presNom", asst.presNom, {placeholder:"Ex. LOXEN IV"}) +
+    ivseField("Diluants compatibles (séparés par des virgules)", "presDiluants", asst.presDiluants, {wide:true}) +
+    ivseField("Notes", "presNotes", asst.presNotes, {wide:true}) +
+    '</div><div class="ivse-btnrow">' +
+    '<button type="button" class="ivse-btn small primary" data-act="pres-save">Enregistrer cette présentation</button>' +
+    '</div><div id="ivse-presmsg"></div>';
+  var user = pharmaStore() || [];
+  if(user.length){
+    h += '<div class="ivse-preslist">';
+    for(var u = 0; u < user.length; u++){
+      var it = user[u];
+      h += '<div class="ivse-presitem"><div class="grow"><b>' + ivseEsc(it.dci) + '</b> ' +
+        ivseEsc(it.nom || "") + ' — ' + ivseFmt(it.qty) + ' ' + ivseEsc(it.unit) + '/' +
+        ivseFmt(it.volMl) + ' ml</div>' +
+        '<button type="button" class="ivse-btn small danger" data-act="pres-del" data-id="' +
+        ivseEsc(it.id) + '">Supprimer</button></div>';
+    }
+    h += '</div>';
+  }
+  return h + '</details></section>';
+}
+
+function ivsePatientCardHtml(){
+  return '<section class="ivse-card"><h3><span class="ivse-stepno">3</span>Patient</h3>' +
+    '<div class="ivse-grid">' +
+    ivseNumField("Poids (kg) — requis si dose /kg", "poids", asst.poids, "Ex. 70") +
+    '</div></section>';
+}
+
+function ivseDirectTabHtml(){
+  return '<section class="ivse-card"><h3><span class="ivse-stepno">4</span>Prescription — IV directe</h3>' +
+    '<div class="ivse-grid">' +
+    ivseNumField("Dose à injecter", "directDose", asst.directDose, "Ex. 4") +
+    ivseSelect("Unité", "directUnit", asst.directUnit, ["mg","g","µg"]) +
+    '<div class="ivse-field"><label>Dose par kg ?</label><label class="ivse-check">' +
+      '<input type="checkbox" data-field="directParKg"' + (asst.directParKg ? " checked" : "") +
+      '> Dose exprimée par kg de poids</label></div>' +
+    ivseNumField("Durée d'administration (min)", "directDuree", asst.directDuree, "Ex. 20") +
+    ivseNumField("Dilution ajoutée (ml, optionnel)", "directDilution", asst.directDilution, "Ex. 80") +
+    '</div></section>' +
+    '<section class="ivse-card"><h3><span class="ivse-stepno">5</span>Préparation — IV directe</h3>' +
+    '<div id="ivse-direct-result"></div></section>';
+}
+
+function ivseIvseTabHtml(){
+  var h = '<section class="ivse-card"><h3><span class="ivse-stepno">4</span>Prescription — seringue électrique</h3>' +
+    '<div class="ivse-radios" role="radiogroup" aria-label="Mode de quantité">' +
+    '<label class="ivse-check"><input type="radio" name="ivse-mode" data-field="mode" value="total"' +
+      (asst.mode === "total" ? " checked" : "") + '> Quantité totale</label>' +
+    '<label class="ivse-check"><input type="radio" name="ivse-mode" data-field="mode" value="nb"' +
+      (asst.mode === "nb" ? " checked" : "") + '> Nombre d\'ampoules</label></div>' +
+    '<div class="ivse-grid" style="margin-top:10px">';
+  if(asst.mode === "total")
+    h += ivseNumField("Quantité totale dans la seringue", "totalQty", asst.totalQty, "Ex. 10") +
+      ivseSelect("Unité totale", "totalUnit", asst.totalUnit, ["mg","g","µg"]);
+  else
+    h += ivseNumField("Nombre d'ampoules entières", "nbAmp", asst.nbAmp, "Ex. 1") + '<div></div>';
+  h += ivseSelect("Volume final (ml)", "finalVol", asst.finalVol,
+      [{value:"20",label:"20 ml"},{value:"30",label:"30 ml"},{value:"50",label:"50 ml"},
+       {value:"custom",label:"Autre…"}]);
+  if(asst.finalVol === "custom")
+    h += ivseNumField("Volume final personnalisé (ml)", "finalCustom", asst.finalCustom, "Ex. 40");
+  else h += '<div></div>';
+  h += ivseSelect("Diluant", "diluent", asst.diluent,
+      [{value:"",label:"— choisir —"},"NaCl 0,9 %","Glucosé 5 %","Autre"]);
+  if(asst.diluent === "Autre")
+    h += ivseField("Diluant (préciser)", "diluentAutre", asst.diluentAutre);
+  else h += '<div></div>';
+  h += '<div class="ivse-field wide"><label>Compatibilité</label><label class="ivse-check">' +
+    '<input type="checkbox" data-field="diluentVerified"' + (asst.diluentVerified ? " checked" : "") +
+    '> Diluant vérifié sur la notice / le RCP du produit en main</label></div>' +
+    ivseNumField("Dose prescrite", "dose", asst.dose, "Ex. 2") +
+    ivseSelect("Unité de dose", "doseUnit", asst.doseUnit, IVSE.UNITS);
+  if(asst.doseUnit === "mmol/h")
+    h += ivseNumField("Masse molaire (mg/mmol) — obligatoire", "molarMass", asst.molarMass, "Ex. 74,55");
+  h += '</div></section>' +
+    '<section class="ivse-card"><h3><span class="ivse-stepno">5</span>Préparation — seringue électrique</h3>' +
+    '<div id="ivse-ivse-result"></div></section>' +
+    /* Paliers */
+    '<section class="ivse-card"><h3>Paliers de titration</h3>' +
+    '<div class="ivse-grid">' +
+    ivseField("Heure de début (HH:MM)", "palierStart", asst.palierStart, {inputmode:"numeric"}) +
+    '<div class="ivse-field"><label>Unité des paliers</label><div class="ivse-check">' +
+      ivseEsc(asst.doseUnit) + ' (celle de la prescription)</div></div></div>' +
+    '<div id="ivse-paliers-inputs" style="margin-top:10px">' + ivsePaliersInputsHtml() + '</div>' +
+    '<div class="ivse-btnrow"><button type="button" class="ivse-btn small" data-act="palier-add">' +
+    '+ Ajouter un palier</button></div>' +
+    '<div id="ivse-paliers-result" style="margin-top:10px"></div></section>' +
+    /* Simulateur + inverse */
+    '<section class="ivse-card"><h3>Simulateur de titration</h3>' +
+    '<div id="ivse-sim-result"></div></section>' +
+    '<section class="ivse-card"><h3>Calcul inverse — débit réglé → dose délivrée</h3>' +
+    '<div class="ivse-grid">' +
+    ivseNumField("Débit réglé sur la pompe (ml/h)", "invDebit", asst.invDebit, "Ex. 10") +
+    '</div><div id="ivse-inverse-result" style="margin-top:10px"></div></section>';
+  return h;
+}
+function ivsePaliersInputsHtml(){
+  var h = "";
+  for(var i = 0; i < asst.paliers.length; i++){
+    var p = asst.paliers[i];
+    h += '<div class="ivse-palier">' +
+      ivseNumField("Palier " + (i+1) + " — dose (" + asst.doseUnit + ")", "palier-dose-" + i, p.dose) +
+      ivseNumField("Durée (min)", "palier-duree-" + i, p.duree) +
+      '<button type="button" class="del" data-act="palier-del" data-i="' + i +
+      '" aria-label="Retirer le palier ' + (i+1) + '">×</button></div>';
+  }
+  return h;
+}
+
+function ivsePerfusionTabHtml(){
+  return '<section class="ivse-card"><h3><span class="ivse-stepno">4</span>Prescription — perfusion</h3>' +
+    '<div class="ivse-grid">' +
+    ivseNumField("Volume à perfuser (ml)", "perfVol", asst.perfVol, "Ex. 500") +
+    ivseNumField("Durée (heures)", "perfDureeH", asst.perfDureeH, "Ex. 4") +
+    ivseSelect("Perfuseur (gouttes/ml)", "perfGouttes", asst.perfGouttes,
+      [{value:"20",label:"20 gtt/ml (standard)"},{value:"15",label:"15 gtt/ml"},
+       {value:"60",label:"60 gtt/ml (pédiatrique)"}]) +
+    '<div></div>' +
+    ivseNumField("Médicament dans la poche (optionnel)", "perfQty", asst.perfQty, "Ex. 4") +
+    ivseSelect("Unité médicament", "perfQtyUnit", asst.perfQtyUnit, ["mg","g","µg"]) +
+    '</div></section>' +
+    '<section class="ivse-card"><h3><span class="ivse-stepno">5</span>Préparation — perfusion</h3>' +
+    '<div id="ivse-perf-result"></div></section>';
+}
+
+function ivseSurveillanceTabHtml(){
+  var items = [], med = asst.med, dci = asst.molecule || "";
+  if(ivseIsMg(dci)){
+    items.push("Réflexes rotuliens : présents avant chaque dose / en continu — leur abolition = signe précoce de surdosage, arrêter et doser la magnésémie.");
+    items.push("Fréquence respiratoire et conscience : dépression respiratoire si surdosage.");
+    items.push("Diurèse horaire : oligurie = accumulation (élimination rénale), adapter/arrêter selon avis spécialisé.");
+    items.push("TA et scope : hypotension possible, surtout si injection rapide.");
+    items.push("Antidote en cas de toxicité : gluconate de calcium 1 g IV (lent), à portée de main.");
+  }else if(ivseIsNicardipine(dci)){
+    items.push("TA toutes les 15 min pendant la titration (q15 min), puis espacer une fois la cible stable.");
+    items.push("Baisse contrôlée : éviter une chute brutale de TA ; ajuster par paliers selon la cible prescrite.");
+    items.push("FC / scope : tachycardie réflexe possible ; céphalées, flush.");
+    items.push("Voie veineuse : irritation locale — surveiller le point de perfusion, changer de site si douleur/rougeur.");
+  }
+  if(med && med.precautions) items.push("Précautions de la fiche : " + med.precautions);
+  if(!items.length)
+    items.push("Surveillance selon la fiche du médicament et la prescription : constantes (TA, FC, FR, SpO2), conscience, point de perfusion, effet recherché et signes de surdosage propres à la molécule.");
+  items.push("Vérifier en continu : débit réglé = débit prescrit, seringue/poche identifiée (molécule, concentration, heure), voie dédiée si requis.");
+  var h = '<section class="ivse-card"><h3>Surveillance — ' + ivseEsc(dci || "molécule") + '</h3><ul class="ivse-surv">';
+  for(var i = 0; i < items.length; i++) h += "<li>" + ivseEsc(items[i]) + "</li>";
+  return h + '</ul></section>';
+}
+
+function ivseSummaryCardHtml(){
+  return '<section class="ivse-card ivse-summary"><h3>RÉCAPITULATIF</h3>' +
+    '<pre id="ivse-summary-text"></pre>' +
+    '<div class="ivse-btnrow">' +
+    '<button type="button" class="ivse-btn primary" data-act="copy">Copier</button>' +
+    '<button type="button" class="ivse-btn" data-act="download">Télécharger .txt</button>' +
+    '<button type="button" class="ivse-btn" data-act="print">Imprimer</button>' +
+    '</div><div id="ivse-copymsg" class="ivse-note" role="status"></div></section>';
+}
+
+function ivseRenderAll(){
+  if(!ivseOverlayEl || !asst) return;
+  var title = asst.molecule || "Calculateur IVSE universel";
+  var sub = asst.fiche && asst.fiche.titre ? asst.fiche.titre
+    : "IV directe · seringue électrique · perfusion";
+  var body = "";
+  if(asst.tab === "direct") body = ivseDirectTabHtml();
+  else if(asst.tab === "perfusion") body = ivsePerfusionTabHtml();
+  else if(asst.tab === "surveillance") body = ivseSurveillanceTabHtml();
+  else body = ivseIvseTabHtml();
+  ivseOverlayEl.innerHTML =
+    '<div class="ivse-wrap">' +
+    '<div class="ivse-head"><div class="ivse-head-row">' +
+    '<div class="ivse-title">' + ivseEsc(title) + '<small>' + ivseEsc(sub) + '</small></div>' +
+    '<button type="button" class="ivse-close" data-act="close" aria-label="Fermer">×</button></div>' +
+    ivseStepsHtml() +
+    '<div class="ivse-presets">' + ivsePresetsHtml() + '</div></div>' +
+    IVSE_VERIFY_HTML +
+    ivseMoleculeCardHtml() + ivsePresentationCardHtml() + ivsePatientCardHtml() +
+    ivseTabsHtml() + body + ivseSummaryCardHtml() +
+    '</div>';
+  ivseRenderResults();
+}
+
+/* ---------- Résultats (mise à jour ciblée : le focus est conservé) ---------- */
+function ivseSetHtml(id, html){
+  var el = document.getElementById(id);
+  if(el) el.innerHTML = html;
+}
+function ivseSyringeHtml(prep){
+  var finalVol = prep.finalVolMl;
+  var pctMed = Math.max(0, Math.min(100, prep.volMedMl / finalVol * 100));
+  return '<div class="ivse-syringe"><div class="bar" role="img" aria-label="Seringue : ' +
+    ivseFmt(prep.volMedMl,2) + ' ml de médicament, ' + ivseFmt(prep.volDiluantMl,2) + ' ml de diluant">' +
+    '<div class="med" style="width:' + pctMed + '%"></div>' +
+    '<div class="dil" style="width:' + (100 - pctMed) + '%"></div></div>' +
+    '<div class="legend"><span><i class="i-med"></i>Médicament : ' + ivseFmt(prep.volMedMl,2) + ' ml</span>' +
+    '<span><i class="i-dil"></i>Diluant' + (prep.diluent ? " (" + ivseEsc(prep.diluent) + ")" : "") +
+    ' : ' + ivseFmt(prep.volDiluantMl,2) + ' ml</span>' +
+    '<span>Volume final : ' + ivseFmt(finalVol,2) + ' ml</span></div></div>';
+}
+function ivseDeliveredStatsHtml(d, poids){
+  var h = ivseStat("Dose délivrée", ivseFmt(d.doseMgH,3), "mg/h") +
+    ivseStat("Dose délivrée", ivseFmt(d.doseUgMin,2), "µg/min");
+  if(d.doseUgKgMin !== null && d.doseUgKgMin !== undefined)
+    h += ivseStat("Par kg (" + ivseFmt(IVSE.parseNum(poids)) + " kg)", ivseFmt(d.doseUgKgMin,3), "µg/kg/min") +
+      ivseStat("Par kg", ivseFmt(d.doseMgKgH,4), "mg/kg/h");
+  return h;
+}
+
+function ivseDirectResultHtml(){
+  var st = asst;
+  var r = IVSE.direct({
+    dose: st.directDose, doseUnit: st.directUnit, parKg: st.directParKg,
+    poidsKg: st.poids, ampouleQty: st.ampQty, ampouleUnit: st.ampUnit,
+    ampouleVolMl: st.ampVol, dureeMin: st.directDuree, dilutionMl: st.directDilution
+  });
+  var h = ivseAlertHtml(r.alert, r.errors, r.warnings);
+  if(r.ok){
+    h += '<div class="ivse-big"><div class="lbl">Volume à prélever</div>' +
+      '<div class="val">' + ivseFmt(r.volumeAPreleverMl,2) + ' <small>ml</small></div>' +
+      '<div class="sub">' + ivseFmt(r.nbAmpoules,0) + ' ampoule(s) · dose ' +
+      ivseFmt(r.doseMg,3) + ' mg · reliquat ' + ivseFmt(r.reliquatMg,3) + ' mg</div></div>' +
+      '<div class="ivse-stats">' +
+      ivseStat("Concentration ampoule", ivseFmt(r.concInitialeMgMl,3), "mg/ml") +
+      ivseStat("Volume total injecté", ivseFmt(r.volumeTotalMl,2), "ml");
+    if(r.concApresDilutionMgMl !== null)
+      h += ivseStat("Concentration après dilution", ivseFmt(r.concApresDilutionMgMl,3), "mg/ml");
+    if(r.debitMlH !== null)
+      h += ivseStat("Débit sur " + ivseEsc(st.directDuree) + " min", ivseFmt(r.debitMlH,2), "ml/h") +
+        ivseStat("Soit", ivseFmt(r.debitMlMin,2), "ml/min") +
+        ivseStat("Dose par minute", ivseFmt(r.doseMgMin,3), "mg/min");
+    h += '</div>';
+  }
+  return {html:h, result:r};
+}
+
+function ivseIvseResultHtml(){
+  var st = asst, prep = ivsePrepareFromState(st);
+  var fl = prep.ok ? IVSE.flow({
+    dose: st.dose, unit: st.doseUnit, poidsKg: st.poids,
+    concFinaleMgMl: prep.concFinaleMgMl, molarMass: st.molarMass,
+    finalVolMl: prep.finalVolMl, diluentVerified: st.diluentVerified
+  }) : null;
+  var errors = prep.errors.concat(fl ? fl.errors : []);
+  var warnings = prep.warnings.concat(fl ? fl.warnings.filter(function(w){
+    return prep.warnings.indexOf(w) === -1; }) : []);
+  var alert = IVSE.alertLevel(errors, warnings, st.diluentVerified);
+  var h = ivseAlertHtml(alert, errors, warnings,
+    alert === "vert" ? "Préparation et débit cohérents, diluant vérifié." : "");
+  if(prep.ok){
+    h += ivseSyringeHtml(prep) + '<div class="ivse-stats">' +
+      ivseStat("Quantité totale", ivseFmt(prep.totalMg), "mg") +
+      ivseStat("Ampoules à ouvrir", ivseFmt(prep.nbAmpoules,0), "") +
+      ivseStat("Reliquat", ivseFmt(prep.reliquatMg), "mg") +
+      ivseStat("Concentration initiale", ivseFmt(prep.concInitialeMgMl,3), "mg/ml") +
+      ivseStat("Concentration finale", ivseFmt(prep.concFinaleMgMl,4), "mg/ml") +
+      ivseStat("Concentration finale", ivseFmt(prep.concFinaleUgMl,1), "µg/ml") +
+      '</div>';
+  }
+  if(fl && fl.ok){
+    h += '<div class="ivse-big"><div class="lbl">Débit seringue électrique</div>' +
+      '<div class="val">' + ivseFmt(fl.debitMlH,2) + ' <small>ml/h</small></div>' +
+      '<div class="sub">pour ' + ivseEsc(st.dose) + ' ' + ivseEsc(st.doseUnit) +
+      (fl.dureeSeringueH !== null ? ' · seringue théorique ≈ ' + ivseFmt(fl.dureeSeringueH,2) + ' h' : "") +
+      '</div></div><div class="ivse-stats">' + ivseDeliveredStatsHtml(fl, st.poids) + '</div>';
+  }
+  return {html:h, prep:prep, flow:fl, alert:alert};
+}
+
+function ivsePaliersResultHtml(prep){
+  var st = asst;
+  if(!prep || !prep.ok)
+    return '<p class="ivse-note">Préparation de la seringue à valider ci-dessus pour calculer les paliers.</p>';
+  var r = IVSE.paliers({
+    concFinaleMgMl: prep.concFinaleMgMl, unit: st.doseUnit, poidsKg: st.poids,
+    molarMass: st.molarMass, startTime: st.palierStart,
+    steps: st.paliers.map(function(p){ return {dose:p.dose, dureeMin:p.duree}; }),
+    finalVolMl: prep.finalVolMl
+  });
+  var h = ivseAlertHtml(r.alert, r.errors, r.warnings);
+  if(r.ok){
+    var totalDuree = r.totalDureeMin, tl = '<div class="ivse-timeline">';
+    var shades = ["var(--accent)","var(--accent-strong)"];
+    for(var i = 0; i < r.steps.length; i++){
+      var s = r.steps[i], pct = totalDuree > 0 ? s.dureeMin / totalDuree * 100 : 0;
+      tl += '<div style="width:' + pct + '%;background:' + shades[i % 2] +
+        (i % 2 ? ';color:var(--bg)' : '') + '">' + ivseFmt(s.dose) + '</div>';
+    }
+    h += tl + '</div><div class="ivse-tablewrap"><table class="ivse-table"><thead><tr>' +
+      '<th>Palier</th><th>Dose</th><th>Débit</th><th>Horaire</th><th>Volume</th></tr></thead><tbody>';
+    for(var j = 0; j < r.steps.length; j++){
+      var p = r.steps[j];
+      h += '<tr><td>' + (j+1) + '</td><td>' + ivseFmt(p.dose) + ' ' + ivseEsc(st.doseUnit) +
+        '</td><td>' + ivseFmt(p.debitMlH,2) + ' ml/h</td><td>' + p.debut + ' → ' + p.fin +
+        '</td><td>' + ivseFmt(p.volumeMl,2) + ' ml</td></tr>';
+    }
+    h += '</tbody></table></div><div class="ivse-stats">' +
+      ivseStat("Volume total paliers", ivseFmt(r.totalVolumeMl,2), "ml") +
+      ivseStat("Fin des paliers", r.heureFin + (r.jourSuivant ? " (lendemain)" : ""), "") +
+      '</div>';
+  }
+  return h;
+}
+
+function ivseSimResultHtml(prep){
+  var st = asst, dose = IVSE.parseNum(st.dose);
+  if(!prep || !prep.ok || !isFinite(dose) || dose <= 0)
+    return '<p class="ivse-note">Renseigner préparation et dose prescrite : les débits des doses voisines s\'afficheront ici.</p>';
+  var mults = [0.5, 0.75, 1, 1.5, 2, 3], h =
+    '<div class="ivse-tablewrap"><table class="ivse-table"><thead><tr><th>Dose (' +
+    ivseEsc(st.doseUnit) + ')</th><th>Débit (ml/h)</th><th>Délivré (mg/h)</th></tr></thead><tbody>';
+  for(var i = 0; i < mults.length; i++){
+    var d = dose * mults[i];
+    var fl = IVSE.flow({dose:d, unit:st.doseUnit, poidsKg:st.poids,
+      concFinaleMgMl:prep.concFinaleMgMl, molarMass:st.molarMass});
+    h += '<tr' + (mults[i] === 1 ? ' style="font-weight:800"' : '') + '><td>' +
+      ivseFmt(d,3) + (mults[i] === 1 ? " (prescrite)" : "") + '</td><td>' +
+      (fl.ok ? ivseFmt(fl.debitMlH,2) : "—") + '</td><td>' +
+      (fl.ok ? ivseFmt(fl.doseMgH,3) : "—") + '</td></tr>';
+  }
+  return h + '</tbody></table></div>';
+}
+
+function ivseInverseResultHtml(prep){
+  var st = asst;
+  if(!prep || !prep.ok)
+    return '<p class="ivse-note">Préparation de la seringue à valider ci-dessus.</p>';
+  if(!st.invDebit)
+    return '<p class="ivse-note">Saisir le débit lu sur la pompe pour retrouver la dose réellement délivrée.</p>';
+  var r = IVSE.inverse({concFinaleMgMl:prep.concFinaleMgMl, debitMlH:st.invDebit, poidsKg:st.poids});
+  var h = ivseAlertHtml(r.alert, r.errors, r.warnings);
+  if(r.ok) h += '<div class="ivse-stats">' + ivseDeliveredStatsHtml(r, st.poids) + '</div>';
+  return h;
+}
+
+function ivsePerfResultHtml(){
+  var st = asst;
+  var qtyMg = st.perfQty ? IVSE.qtyToMg(IVSE.parseNum(st.perfQty), st.perfQtyUnit) : NaN;
+  var r = IVSE.perfusion({
+    volumeMl: st.perfVol, dureeH: st.perfDureeH, gouttesParMl: st.perfGouttes,
+    drugQtyMg: isFinite(qtyMg) ? qtyMg : undefined, poidsKg: st.poids
+  });
+  var h = ivseAlertHtml(r.alert, r.errors, r.warnings);
+  if(r.ok){
+    h += '<div class="ivse-big"><div class="lbl">Débit perfusion</div>' +
+      '<div class="val">' + ivseFmt(r.debitMlH,1) + ' <small>ml/h</small></div>' +
+      '<div class="sub">soit ' + ivseFmt(r.gouttesMin,1) + ' gouttes/min (' +
+      ivseFmt(r.gouttesParMl,0) + ' gtt/ml)</div></div><div class="ivse-stats">' +
+      ivseStat("Gouttes / min", ivseFmt(r.gouttesMin,1), "gtt/min") +
+      ivseStat("Durée", ivseFmt(r.dureeH,2), "h");
+    if(r.concMgMl !== null)
+      h += ivseStat("Concentration poche", ivseFmt(r.concMgMl,4), "mg/ml") +
+        ivseStat("Dose délivrée", ivseFmt(r.doseMgH,3), "mg/h") +
+        ivseStat("Dose délivrée", ivseFmt(r.doseUgMin,2), "µg/min");
+    if(r.doseUgKgMin !== null && r.doseUgKgMin !== undefined)
+      h += ivseStat("Par kg", ivseFmt(r.doseUgKgMin,3), "µg/kg/min");
+    h += '</div>';
+  }
+  return {html:h, result:r};
+}
+
+function ivseSummaryText(){
+  var st = asst, L = [];
+  var mode = {direct:"IV directe", ivse:"Seringue électrique (IVSE)",
+    perfusion:"Perfusion", surveillance:"Surveillance"}[st.tab];
+  L.push("RÉCAPITULATIF — " + (st.molecule || "Molécule non précisée") + " — " + mode);
+  if(st.fiche && st.fiche.titre) L.push("Fiche : " + st.fiche.titre);
+  if(st.ampQty && st.ampVol)
+    L.push("Présentation : " + st.ampQty + " " + st.ampUnit + " / " + st.ampVol + " ml" +
+      (st.presNom ? " (" + st.presNom + ")" : ""));
+  if(st.poids) L.push("Poids : " + st.poids + " kg");
+  if(st.tab === "direct"){
+    var d = ivseDirectResultHtml().result;
+    L.push("Dose : " + st.directDose + " " + st.directUnit + (st.directParKg ? "/kg" : "") +
+      (st.directDuree ? " en " + st.directDuree + " min" : ""));
+    if(d.ok) L.push("Prélever " + ivseFmt(d.volumeAPreleverMl,2) + " ml (" +
+      ivseFmt(d.nbAmpoules,0) + " ampoule(s), reliquat " + ivseFmt(d.reliquatMg,3) + " mg)" +
+      (d.debitMlH !== null ? " — débit " + ivseFmt(d.debitMlH,2) + " ml/h" : ""));
+    else L.push("⚠ " + d.errors.join(" "));
+  }else if(st.tab === "ivse"){
+    var r = ivseIvseResultHtml(), prep = r.prep, fl = r.flow;
+    if(prep.ok) L.push("Seringue : " + ivseFmt(prep.totalMg) + " mg dans " +
+      ivseFmt(prep.finalVolMl,2) + " ml (" + ivseFmt(prep.volMedMl,2) + " ml médicament + " +
+      ivseFmt(prep.volDiluantMl,2) + " ml " + (prep.diluent || "diluant") + ") — concentration " +
+      ivseFmt(prep.concFinaleMgMl,4) + " mg/ml — " + ivseFmt(prep.nbAmpoules,0) + " ampoule(s)");
+    L.push("Dose prescrite : " + st.dose + " " + st.doseUnit);
+    if(fl && fl.ok) L.push("Débit : " + ivseFmt(fl.debitMlH,2) + " ml/h" +
+      (fl.dureeSeringueH !== null ? " (seringue ≈ " + ivseFmt(fl.dureeSeringueH,2) + " h)" : ""));
+    if(!prep.ok || (fl && !fl.ok))
+      L.push("⚠ " + prep.errors.concat(fl ? fl.errors : []).join(" "));
+    L.push("Diluant vérifié : " + (st.diluentVerified ? "oui" : "NON — à vérifier"));
+  }else if(st.tab === "perfusion"){
+    var p = ivsePerfResultHtml().result;
+    L.push("Volume " + st.perfVol + " ml en " + st.perfDureeH + " h" +
+      (st.perfQty ? " — médicament " + st.perfQty + " " + st.perfQtyUnit : ""));
+    if(p.ok) L.push("Débit : " + ivseFmt(p.debitMlH,1) + " ml/h = " +
+      ivseFmt(p.gouttesMin,1) + " gouttes/min");
+    else L.push("⚠ " + p.errors.join(" "));
+  }else{
+    if(st.med && st.med.precautions) L.push("Précautions : " + st.med.precautions);
+    L.push("Voir onglet Surveillance de l'assistant.");
+  }
+  L.push("À vérifier par le professionnel avant préparation/administration.");
+  return L.join("\n");
+}
+
+function ivseRenderResults(){
+  if(!asst || typeof document === "undefined") return;
+  ivseSetHtml("ivse-searchres", ivseSearchResultsHtml());
+  if(asst.tab === "direct") ivseSetHtml("ivse-direct-result", ivseDirectResultHtml().html);
+  if(asst.tab === "ivse"){
+    var r = ivseIvseResultHtml();
+    ivseSetHtml("ivse-ivse-result", r.html);
+    ivseSetHtml("ivse-paliers-result", ivsePaliersResultHtml(r.prep));
+    ivseSetHtml("ivse-sim-result", ivseSimResultHtml(r.prep));
+    ivseSetHtml("ivse-inverse-result", ivseInverseResultHtml(r.prep));
+  }
+  if(asst.tab === "perfusion") ivseSetHtml("ivse-perf-result", ivsePerfResultHtml().html);
+  var sum = document.getElementById("ivse-summary-text");
+  if(sum) sum.textContent = ivseSummaryText();
+}
+
+/* ---------- Événements ---------- */
+var IVSE_STRUCTURAL = {presId:1, mode:1, finalVol:1, diluent:1, doseUnit:1};
+function ivseOnInput(e){
+  if(!asst) return;
+  var t = e.target, field = t.getAttribute && t.getAttribute("data-field");
+  if(!field) return;
+  var val = (t.type === "checkbox") ? t.checked : t.value;
+  var m = /^palier-(dose|duree)-(\d+)$/.exec(field);
+  if(m){
+    var idx = parseInt(m[2],10);
+    if(asst.paliers[idx]) asst.paliers[idx][m[1] === "dose" ? "dose" : "duree"] = val;
+    ivseRenderResults();
+    return;
+  }
+  asst[field] = val;
+  if(field === "presId"){
+    var p = pharmaById(val);
+    if(p){ ivseApplyPresentation(asst, p); asst.molecule = asst.molecule || p.dci; }
+  }
+  if(field === "molecule" && !asst.med) asst.molecule = val;
+  if(IVSE_STRUCTURAL[field]) ivseRenderAll(); /* champs qui changent la structure */
+  else ivseRenderResults();                  /* sinon : résultats seuls, focus conservé */
+}
+function ivseFindMed(ficheId, dci){
+  if(typeof PROTOCOLES === "undefined") return null;
+  for(var i = 0; i < PROTOCOLES.length; i++){
+    if(ficheId && PROTOCOLES[i].id !== ficheId) continue;
+    var meds = PROTOCOLES[i].medicaments || [];
+    for(var j = 0; j < meds.length; j++)
+      if(meds[j].dci === dci) return {med:meds[j], fiche:PROTOCOLES[i]};
+  }
+  return null;
+}
+function ivseOnClick(e){
+  if(!asst) return;
+  var t = e.target;
+  while(t && t !== ivseOverlayEl && !(t.getAttribute && t.getAttribute("data-act")))
+    t = t.parentNode;
+  if(!t || t === ivseOverlayEl) return;
+  var act = t.getAttribute("data-act");
+  if(act === "close"){ ivseClose(); return; }
+  if(act === "tab"){ asst.tab = t.getAttribute("data-tab"); ivseRenderAll(); return; }
+  if(act === "preset-mg-charge"){
+    asst.tab = "direct"; asst.directDose = "4"; asst.directUnit = "g";
+    asst.directParKg = false; asst.directDuree = "20";
+    asst.perfQty = "4"; asst.perfQtyUnit = "g";
+    ivseRenderAll(); return;
+  }
+  if(act === "preset-mg-entretien"){
+    asst.tab = "ivse"; asst.mode = "total"; asst.totalQty = "6"; asst.totalUnit = "g";
+    asst.finalVol = "50"; asst.dose = "1"; asst.doseUnit = "g/h";
+    ivseRenderAll(); return;
+  }
+  if(act === "pick-med"){
+    var found = ivseFindMed(t.getAttribute("data-fiche"), t.getAttribute("data-dci"));
+    if(found){
+      var poids = asst.poids;
+      asst = ivseDefaultState(found.med, found.fiche);
+      asst.poids = poids;
+      ivseRenderAll();
+    }
+    return;
+  }
+  if(act === "pick-free"){
+    var name = asst.searchQ, poids2 = asst.poids;
+    asst = ivseDefaultState({dci:name, dz:"", dose:"", voie:"", rythme:"", precautions:""}, null);
+    asst.poids = poids2; asst.searchQ = "";
+    ivseRenderAll(); return;
+  }
+  if(act === "palier-add"){
+    asst.paliers.push({dose:"", duree:"30"});
+    ivseSetHtml("ivse-paliers-inputs", ivsePaliersInputsHtml());
+    ivseRenderResults(); return;
+  }
+  if(act === "palier-del"){
+    var i = parseInt(t.getAttribute("data-i"),10);
+    if(asst.paliers.length > 1) asst.paliers.splice(i,1);
+    ivseSetHtml("ivse-paliers-inputs", ivsePaliersInputsHtml());
+    ivseRenderResults(); return;
+  }
+  if(act === "pres-save"){
+    var msg = document.getElementById("ivse-presmsg");
+    if(!asst.molecule || !IVSE.parseNum(asst.ampQty) || !IVSE.parseNum(asst.ampVol)){
+      if(msg) msg.innerHTML = '<p class="ivse-note">DCI, quantité et volume par ampoule requis pour enregistrer.</p>';
+      return;
+    }
+    var diluants = String(asst.presDiluants || "").split(",")
+      .map(function(s){ return s.trim(); }).filter(function(s){ return s; });
+    var item = pharmaAdd({
+      dci: asst.molecule, nom: asst.presNom, qty: asst.ampQty, unit: asst.ampUnit,
+      volMl: asst.ampVol, diluants: diluants,
+      diluantDefaut: diluants[0] || "", notes: asst.presNotes
+    });
+    if(item){ asst.presId = item.id; asst.showAddPres = true; ivseRenderAll(); }
+    return;
+  }
+  if(act === "pres-del"){
+    pharmaDelete(t.getAttribute("data-id"));
+    if(asst.presId === t.getAttribute("data-id")) asst.presId = "manuel";
+    asst.showAddPres = true; ivseRenderAll(); return;
+  }
+  if(act === "copy"){ ivseCopySummary(); return; }
+  if(act === "download"){ ivseDownloadSummary(); return; }
+  if(act === "print"){
+    document.body.classList.add("ivse-printing");
+    var cleanup = function(){ document.body.classList.remove("ivse-printing"); };
+    if(window.addEventListener) window.addEventListener("afterprint", cleanup, {once:true});
+    window.print();
+    setTimeout(cleanup, 1000);
+    return;
+  }
+}
+function ivseCopySummary(){
+  var text = ivseSummaryText(), msg = document.getElementById("ivse-copymsg");
+  function done(ok){
+    if(msg) msg.textContent = ok ? "Récapitulatif copié." :
+      "Copie impossible automatiquement : sélectionner le texte ci-dessus et le copier manuellement.";
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ done(true); },
+      function(){ ivseCopyFallback(text, done); });
+  }else ivseCopyFallback(text, done);
+}
+function ivseCopyFallback(text, done){
+  try{
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    var ok = document.execCommand("copy");
+    document.body.removeChild(ta); done(!!ok);
+  }catch(e){ done(false); }
+}
+function ivseDownloadSummary(){
+  try{
+    var blob = new Blob([ivseSummaryText()], {type:"text/plain;charset=utf-8"});
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "recapitulatif-ivse.txt";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }catch(e){
+    var msg = document.getElementById("ivse-copymsg");
+    if(msg) msg.textContent = "Téléchargement impossible : utiliser le bouton Copier.";
+  }
 }
 
 window.addEventListener("hashchange", function(){ render(); window.scrollTo(0,0); });
